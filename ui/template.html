@@ -1,0 +1,1221 @@
+<title>Pump Network Viewer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a control-room schematic. Time controls and gauges on top, one wide
+   left-to-right flow (steel -> parts -> lines -> customers) in the middle, the week's
+   log beside it, and a drill-down for the selected node underneath. */
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #f6f8fa; --ink: #15212c; --muted: #5a6977;
+  --rule: #d3dbe3; --accent: #0b6a85; --accent-soft: #d8ecf2;
+  --ok: #23845a; --ok-soft: #e1f2e9; --low: #b97a06; --low-soft: #fbefd6;
+  --short: #c03d2a; --short-soft: #f8e1dc; --excess: #5f52c9; --excess-soft: #e8e5fa;
+  --flow: #7f93a6; --band: rgba(11, 106, 133, 0.10);
+  --font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1419; --surface: #172029; --surface-2: #1c2731; --ink: #e4ebf1; --muted: #93a3b2;
+  --rule: #2b3946; --accent: #4fb3cf; --accent-soft: #163847;
+  --ok: #4cc38a; --ok-soft: #133426; --low: #e5b045; --low-soft: #3a2e12;
+  --short: #f0715a; --short-soft: #3d1c17; --excess: #a397ff; --excess-soft: #2a2550;
+  --flow: #6d8396; --band: rgba(79, 179, 207, 0.14); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e1419; --surface: #172029; --surface-2: #1c2731; --ink: #e4ebf1; --muted: #93a3b2;
+  --rule: #2b3946; --accent: #4fb3cf; --accent-soft: #163847;
+  --ok: #4cc38a; --ok-soft: #133426; --low: #e5b045; --low-soft: #3a2e12;
+  --short: #f0715a; --short-soft: #3d1c17; --excess: #a397ff; --excess-soft: #2a2550;
+  --flow: #6d8396; --band: rgba(79, 179, 207, 0.14); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.45; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-block: 16px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 14px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 15px; font-weight: 600; }
+.num, .mono { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* header */
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
+.top .sub { color: var(--muted); max-width: 62ch; }
+.seedpick { display: grid; gap: 4px; }
+.seedpick select { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 10px; min-width: 0; max-width: 100%; }
+
+/* time controls */
+.time { padding: 14px 16px 10px; display: grid; gap: 10px; }
+.time-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.weekread { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.weekread .wk { font-family: var(--font-display); font-size: 26px; font-weight: 700; }
+.weekread .meta { color: var(--muted); }
+.btns { display: flex; gap: 6px; margin-left: auto; }
+.btn { background: var(--surface-2); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 600; min-width: 74px; }
+.slider { width: 100%; accent-color: var(--accent); margin: 0; }
+.strip { width: 100%; height: auto; display: block; cursor: pointer; }
+.strip text { fill: var(--muted); font-size: 9px; font-family: var(--font-body); }
+.hint { color: var(--muted); font-size: 12px; }
+
+/* KPI tiles */
+.kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.tile { padding: 10px 12px; display: grid; gap: 2px; min-width: 0; }
+.tile .v { font-family: var(--font-data); font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .v.small { font-size: 17px; padding-top: 4px; }
+.tile .d { font-size: 12px; color: var(--muted); font-family: var(--font-data); }
+.tile .d.good { color: var(--ok); } .tile .d.bad { color: var(--short); }
+@media (max-width: 980px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* main area */
+.main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.mapbox { padding: 12px; overflow-x: auto; }
+.maphead { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; margin-bottom: 6px; }
+.stage-wrap { position: relative; }
+.stage { position: relative; transform-origin: 0 0; }
+.stage svg.edges { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.stage svg.edges .edge { pointer-events: stroke; }
+.colhead { position: absolute; top: -2px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.edge { fill: none; stroke: var(--flow); stroke-linecap: round; opacity: 0.55; }
+.edge.zero { stroke-dasharray: 3 5; opacity: 0.35; }
+.edge.hot { stroke: var(--accent); opacity: 0.85; }
+.elabel rect { fill: var(--surface); stroke: var(--rule); }
+.elabel text { fill: var(--ink); font-family: var(--font-data); font-size: 11px; }
+.linebox { position: absolute; border: 1.5px dashed var(--rule); border-radius: 14px; background: var(--surface-2); padding: 8px 10px; }
+.linebox.sel { outline: 2px solid var(--accent); outline-offset: 2px; }
+.linebox.busy { border-color: var(--low); } .linebox.short, .linebox.stopped { border-color: var(--short); }
+.linebox .lh { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.linebox .lt { font-family: var(--font-display); font-weight: 600; font-size: 13px; cursor: pointer; }
+.gauge { height: 6px; border-radius: 3px; background: var(--rule); margin-top: 6px; position: relative; overflow: hidden; }
+.gauge span { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 3px; }
+.linebox.busy .gauge span { background: var(--low); } .linebox.short .gauge span, .linebox.stopped .gauge span { background: var(--short); }
+.gauge .cut { position: absolute; top: 0; bottom: 0; right: 0; background: repeating-linear-gradient(135deg, var(--short) 0 3px, transparent 3px 6px); opacity: 0.6; }
+.lsub { font-size: 11px; color: var(--muted); font-family: var(--font-data); margin-top: 3px; white-space: nowrap; }
+.badge { font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.card { position: absolute; width: 180px; height: 104px; background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 10px; padding: 7px 9px; cursor: pointer; display: grid; gap: 1px; align-content: start; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.stage.compact .card { height: 58px; padding: 5px 8px; }
+.stage.compact .card .sub { display: none; }
+.stage.compact .card .big { font-size: 15px; }
+.stage.compact .linebox .lsub + .lsub { display: none; }
+.card.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
+.card .ch { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.card .code { font-family: var(--font-display); font-weight: 700; font-size: 13px; }
+.card .nm { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.card .big { font-family: var(--font-data); font-size: 18px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.card .big small { font-family: var(--font-body); font-size: 11px; color: var(--muted); }
+.card .sub { font-size: 11px; color: var(--muted); font-family: var(--font-data); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meter { height: 5px; border-radius: 3px; background: var(--rule); position: relative; margin: 3px 0 2px; }
+.meter span { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--ok); }
+.meter i { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); opacity: 0.7; }
+.st-ok .badge, .badge.st-ok, .st-served .badge { background: var(--ok-soft); color: var(--ok); }
+.st-low .badge, .badge.st-low, .st-busy .badge, .badge.st-busy, .st-watch .badge, .badge.st-watch { background: var(--low-soft); color: var(--low); }
+.st-short .badge, .badge.st-short, .st-stopped .badge, .badge.st-stopped, .st-late .badge, .badge.st-late { background: var(--short-soft); color: var(--short); }
+.st-excess .badge, .badge.st-excess { background: var(--excess-soft); color: var(--excess); }
+.card.st-low { border-color: color-mix(in srgb, var(--low) 45%, var(--rule)); }
+.card.st-short, .card.st-late { border-color: color-mix(in srgb, var(--short) 55%, var(--rule)); }
+.card.st-excess { border-color: color-mix(in srgb, var(--excess) 45%, var(--rule)); }
+.st-low .meter span { background: var(--low); } .st-short .meter span { background: var(--short); } .st-excess .meter span { background: var(--excess); }
+
+/* story */
+.story { padding: 14px 16px; display: grid; gap: 14px 24px; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.st-col { display: grid; gap: 8px; min-width: 0; }
+@media (max-width: 960px) { .story { grid-template-columns: minmax(0, 1fr); } }
+.story ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.story li { max-width: 60ch; }
+.legend { display: grid; gap: 6px; min-width: 0; }
+.legend .row { display: flex; flex-wrap: wrap; gap: 6px; }
+.legend p { margin: 0; color: var(--muted); font-size: 12px; }
+.evnow { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.evnow div { font-size: 12.5px; }
+.evnow .g { font-size: 10.5px; font-weight: 600; padding: 0 6px; border-radius: 4px; margin-right: 6px; color: var(--surface); }
+
+/* detail */
+.detail { padding: 14px 16px; display: grid; gap: 12px; }
+.dhead { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.chart { min-width: 0; }
+.chart h3 { font-family: var(--font-body); font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart text { fill: var(--muted); font-size: 10px; font-family: var(--font-data); }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .keys { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.chart .keys i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); }
+.tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 14px; cursor: pointer;
+  font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--muted); margin-bottom: -1px; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.view { display: grid; gap: 14px; }
+.pctl { padding: 12px 16px; display: grid; gap: 10px; }
+.pc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.chip, .segb { background: var(--surface-2); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 11px; cursor: pointer; font-size: 13px; }
+.chip[aria-pressed="true"], .segb[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 600; }
+.chip small { color: inherit; opacity: 0.75; }
+.pc-row select { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 4px 8px; }
+.pblock { padding: 14px 16px; display: grid; gap: 10px; }
+.pbhead { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; }
+.pbhead p { margin: 0; color: var(--muted); font-size: 12.5px; max-width: 80ch; }
+.pgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.lchart { min-width: 0; display: grid; gap: 4px; }
+.lchart .lct { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.lchart h3 { font-family: var(--font-body); font-size: 13px; font-weight: 600; }
+.lchart svg { width: 100%; height: auto; display: block; cursor: crosshair; }
+.lchart text { fill: var(--muted); font-size: 10.5px; font-family: var(--font-data); }
+.lchart .grid { stroke: var(--rule); }
+.acc { display: flex; gap: 12px; font-family: var(--font-data); font-size: 12px; color: var(--muted); }
+.acc b { color: var(--ink); font-weight: 500; }
+.keys2 { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11.5px; color: var(--muted); }
+.keys2 i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.keys2 i.dash { background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 7px) !important; }
+.dtable { overflow-x: auto; }
+.dtable table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.dtable th, .dtable td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.dtable th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.dtable td.n { font-family: var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lever { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.lever.trim { background: var(--short-soft); color: var(--short); } .lever.raise { background: var(--accent-soft); color: var(--accent); }
+.lever.overtime { background: var(--excess-soft); color: var(--excess); } .lever.expedite, .lever.reallocate { background: var(--low-soft); color: var(--low); }
+.foot { color: var(--muted); font-size: 12px; max-width: 90ch; }
+/* week view */
+.wt tbody th, .kt tbody th { text-transform: none; letter-spacing: 0; font-size: 12.5px; color: var(--ink); font-weight: 500; }
+.wt tr.grp th { font-size: 13px; }
+.wt th, .wt td { padding: 4px 7px; }
+.wt thead th:not(:first-child), .wt td.n { text-align: right; }
+.wt tbody th { font-weight: 500; white-space: nowrap; font-size: 12.5px; position: sticky; left: 0; background: var(--surface); }
+.wt tr.grp th { font-family: var(--font-display); font-weight: 600; padding-top: 10px; color: var(--ink); }
+.wt tr.sub th, .wt tr.sub td { color: var(--muted); }
+.wt tr.hind th, .wt tr.hind td { color: var(--muted); font-style: italic; background: var(--surface-2); }
+.wt tr.tot th, .wt tr.tot td { font-weight: 600; border-top: 1px solid var(--muted); }
+.sd thead th small { font-weight: 400; text-transform: none; letter-spacing: 0; }
+.wt tr.sel th { box-shadow: inset 3px 0 0 var(--accent); }
+td.c-low { background: var(--low-soft); color: var(--low); } td.c-short { background: var(--short-soft); color: var(--short); }
+td.c-trim { background: var(--short-soft); } td.c-raise { background: var(--accent-soft); }
+.lnk { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 600; cursor: pointer; text-decoration: underline; font-size: 13px; }
+.wh3 { font-family: var(--font-body); font-size: 13px; font-weight: 600; margin: 4px 0; }
+.cyc { display: grid; gap: 4px; padding: 8px 10px; background: var(--surface-2); border-radius: 8px; font-size: 13px; }
+.levers { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+.wgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.kgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.kt th[scope="row"] { font-weight: 500; } .kt td.n { text-align: right; }
+td.why { font-size: 11.5px; color: var(--muted); min-width: 220px; }
+small.up { color: var(--low); } small.down { color: var(--ok); }
+.wctl { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.wctl label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { .meter span, .gauge span { transition: width 0.25s ease; } .edge { transition: stroke-width 0.25s ease; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Hybrid Graph World Model · synthetic pump network</div>
+      <h1>Pump Network Viewer</h1>
+      <div class="sub" id="seed-note"></div>
+    </div>
+    <label class="seedpick"><span class="eyebrow">Dataset</span><select id="seed"></select></label>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab" role="tab" id="tab-net" aria-selected="true" aria-controls="view-net" type="button">Network</button>
+    <button class="tab" role="tab" id="tab-plans" aria-selected="false" aria-controls="view-plans" type="button">Plans vs actuals</button>
+    <button class="tab" role="tab" id="tab-week" aria-selected="false" aria-controls="view-week" type="button">Week view</button>
+  </nav>
+
+  <section class="panel time" aria-label="Week">
+    <div class="time-row">
+      <div class="weekread"><span class="wk" id="wk">Week 1</span><span class="meta" id="wkmeta"></span></div>
+      <div class="btns">
+        <button class="btn" id="prev" type="button" aria-label="Previous week">◀ Prev</button>
+        <button class="btn primary" id="play" type="button">Play</button>
+        <button class="btn" id="next" type="button" aria-label="Next week">Next ▶</button>
+      </div>
+    </div>
+    <input class="slider" id="week" type="range" min="0" max="259" value="30" aria-label="Week">
+    <svg class="strip" id="strip" role="img" aria-label="Scenario events by week"></svg>
+    <div class="hint">Green tick = permanent capacity expansion · click the strip to jump to an event · ← → keys step one week · scenario events come from the generator's answer key and are never shown to the model</div>
+  </section>
+
+  <div class="view" id="view-net" role="tabpanel" aria-labelledby="tab-net">
+  <section class="kpis" id="kpis" aria-label="This week's KPIs"></section>
+
+  <aside class="panel story">
+    <div class="st-col"><div class="eyebrow" id="story-head">What happened</div><ul id="story"></ul></div>
+    <div class="evnow" id="evnow"></div>
+    <div class="legend">
+      <div class="eyebrow">Status colours</div>
+      <div class="row"><span class="badge st-ok">Healthy</span><span class="badge st-low">Below safety stock</span><span class="badge st-short">Short</span><span class="badge st-excess">Excess</span></div>
+      <div class="row"><span class="badge st-busy">Line ≥ 90% / part stopped</span><span class="badge st-short">Line ≥ 98% / stopped</span><span class="badge st-late">Late or short delivery</span><span class="badge st-watch">Overdue / re-quoted</span></div>
+      <p>Excess = more than 1.5 × (safety stock + one week of use). The black tick on a stock bar marks safety stock.</p>
+    </div>
+  </aside>
+
+  <section class="main">
+    <div class="panel mapbox">
+      <div class="maphead"><h2>Network this week</h2><span class="hint">Line thickness = units moved this week (hover a line for its number) · click a card or line box for its history</span></div>
+      <div class="stage-wrap" id="stage-wrap"><div class="stage" id="stage"></div></div>
+    </div>
+  </section>
+
+  <section class="panel detail" id="detail" aria-live="polite"></section>
+  </div>
+
+  <div class="view" id="view-plans" role="tabpanel" aria-labelledby="tab-plans" hidden>
+    <section class="panel pctl" aria-label="Plan comparison settings">
+      <div class="pc-row"><span class="eyebrow">Item</span><div class="pc-row" id="p-sku"></div></div>
+      <div class="pc-row"><span class="eyebrow">Plan made</span><div class="pc-row" id="p-lag"></div>
+        <span class="eyebrow">Window</span><select id="p-window" aria-label="Weeks shown"></select></div>
+      <p class="hint" id="p-hint"></p>
+    </section>
+    <section class="panel pblock" id="p-forecast"></section>
+    <section class="panel pblock" id="p-supply"></section>
+    <section class="panel pblock" id="p-sop"></section>
+    <section class="panel pblock" id="p-por"></section>
+  </div>
+  <div class="view" id="view-week" role="tabpanel" aria-labelledby="tab-week" hidden>
+    <section class="panel pctl" aria-label="Week view settings">
+      <h2 id="w-title"></h2>
+      <div class="wctl"><span class="eyebrow">Item for the supply plan</span><div class="pc-row" id="w-sku"></div>
+        <label><input type="checkbox" id="w-hind"> Show what actually happened (hindsight)</label></div>
+      <p class="hint">Move the week with the slider above. Plans are as published at the end of the selected week; the position is the closing position of that week.</p>
+    </section>
+    <section class="panel pblock" id="w-demand"></section>
+    <section class="panel pblock" id="w-sd"></section>
+    <section class="panel pblock" id="w-supply"></section>
+    <section class="panel pblock" id="w-prod"></section>
+    <section class="panel pblock" id="w-pos"></section>
+    <section class="panel pblock" id="w-kpi"></section>
+  </div>
+  <p class="foot" id="foot"></p>
+</div>
+
+<script id="viewer-data" type="application/json">/*__VIEWER_DATA__*/</script>
+<script>
+(function () {
+  "use strict";
+  const PAYLOAD = JSON.parse(document.getElementById("viewer-data").textContent);
+  const SEEDS = PAYLOAD.seeds;
+  const state = { seed: 0, i: 30, node: "sku:A", timer: null, tab: "net" };
+  const pstate = { sku: "A", lag: 4, window: "all" };
+  const TABS = ["net", "plans", "week"];
+  const $ = (id) => document.getElementById(id);
+  const fmt = (v, d = 0) => (v == null || isNaN(v)) ? "–" : Number(v).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+  const pct = (v, d = 0) => (v == null || isNaN(v)) ? "–" : (v * 100).toFixed(d) + "%";
+  const money = (v) => v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v >= 1e3 ? (v / 1e3).toFixed(0) + "k" : fmt(v);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const D = () => SEEDS[state.seed].data;
+  const unit = (sku) => (D().skus[sku] && D().skus[sku].type === "raw") ? "kg" : "pcs";
+  const STATUS_TEXT = { ok: "Healthy", low: "Below SS", short: "Short", excess: "Excess", busy: "Busy",
+    stopped: "Stopped", late: "Late/short", watch: "Watch", served: "Served" };
+  const GROUP_COLOR = { stoppage: "var(--short)", capacity: "var(--ok)", demand: "var(--accent)", supplier: "var(--low)", cost: "var(--excess)" };
+
+  // ------------------------------------------------------------------ layout (1200 x 530 stage)
+  let STAGE = { w: 1200, h: 560 };
+  const COLHEAD = [["Suppliers", 10, 112], ["Bought parts", 240, 112], ["Customers", 1010, 206]];
+  const POS = {
+    "sup:S1": [10, 134], "sku:G": [240, 134], "sku:C": [490, 78], "sku:F": [490, 190],
+    "sup:S4": [10, 330], "sku:D": [240, 330], "sup:S5": [10, 448], "sku:E": [240, 448],
+    "sku:A": [760, 228], "sku:B": [760, 340], "cus:A": [1010, 228], "cus:B": [1010, 340],
+  };
+  const LINEBOX = { Line2: [478, 0, 204, 304], Line1: [748, 150, 204, 308] };
+  let CW = 180, CH = 104, BOXES = LINEBOX, HEADS = COLHEAD;
+
+  const isPilot = (d) => Object.keys(d.skus).length <= 7 && ["A", "B", "C", "D", "E", "F", "G"].every((k) => d.skus[k]);
+  const partsOf = (v) => v.skus || [v.sku];
+
+  function layoutFor(d) {                  // the 7-item network keeps its hand-placed layout
+    if (isPilot(d)) return { pos: Object.assign({}, POS), boxes: LINEBOX, heads: COLHEAD, w: 1200, h: 560, ch: 104, compact: false };
+    return autoLayout(d);
+  }
+
+  function autoLayout(d) {
+    // suppliers -> bought parts -> components (grouped by line) -> pumps (grouped by line) -> customers
+    const ROW = 68, HEAD = 92, TOP = 30, X = { sup: 10, part: 250, comp: 500, pump: 760, cus: 1010 };
+    const num = (a, b) => (parseInt(a.replace(/\D/g, ""), 10) || 0) - (parseInt(b.replace(/\D/g, ""), 10) || 0) || a.localeCompare(b);
+    const pos = {}, boxes = {};
+    const sups = Object.keys(d.suppliers).sort(num), parts = [];
+    sups.forEach((s) => partsOf(d.suppliers[s]).forEach((p) => { if (d.skus[p] && !parts.includes(p)) parts.push(p); }));
+    Object.keys(d.skus).forEach((p) => { if (d.skus[p].make_or_buy === "buy" && !parts.includes(p)) parts.push(p); });
+    parts.forEach((p, k) => { pos["sku:" + p] = [X.part, TOP + k * ROW]; });
+    let y = TOP;
+    sups.forEach((s) => {
+      const first = pos["sku:" + partsOf(d.suppliers[s])[0]];
+      y = Math.max(y, first ? first[1] : y);
+      pos["sup:" + s] = [X.sup, y];
+      y += ROW;
+    });
+    const placeGroups = (col, finished) => {
+      let yy = TOP - 8;
+      Object.keys(d.lines).sort(num).forEach((line) => {
+        const items = Object.keys(d.skus).filter((s) => d.skus[s].make_or_buy === "make" && d.skus[s].source === line && (d.skus[s].type === "finished") === finished);
+        if (!items.length) return;
+        const top = yy;
+        yy += HEAD;
+        items.forEach((s) => { pos["sku:" + s] = [X[col], yy]; yy += ROW; });
+        boxes[line] = [X[col] - 12, top, CW + 24, yy - top + 2];
+        yy += 18;
+      });
+      return yy;
+    };
+    const hComp = placeGroups("comp", false), hPump = placeGroups("pump", true);
+    Object.keys(d.skus).filter((s) => d.skus[s].type === "finished").forEach((s) => { pos["cus:" + s] = [X.cus, pos["sku:" + s][1]]; });
+    const h = Math.max(hComp, hPump, TOP + parts.length * ROW, y) + 10;
+    return { pos, boxes, heads: [["Suppliers", X.sup, 6], ["Bought parts", X.part, 6], ["Customers", X.cus, 6]], w: 1200, h, ch: 58, compact: true };
+  }
+
+  function edgesFor(d) {
+    const e = [];
+    Object.entries(d.suppliers).forEach(([s, v]) => partsOf(v).forEach((p) => e.push({ from: "sup:" + s, to: "sku:" + p, kind: "receipt", sku: p })));
+    d.bom.forEach(([child, parent, q]) => e.push({ from: "sku:" + child, to: "sku:" + parent, kind: "consume", sku: child, parent, q }));
+    Object.entries(d.skus).filter(([, v]) => v.type === "finished").forEach(([s]) => e.push({ from: "sku:" + s, to: "cus:" + s, kind: "ship", sku: s }));
+    e.forEach((x) => { x.values = edgeValues(d, x); x.max = Math.max(1, ...x.values); });
+    return e;
+  }
+  function edgeValues(d, e) {
+    const ser = d.skus[e.sku].series;
+    if (e.kind === "receipt") return ser.receipts;
+    if (e.kind === "ship") return ser.shipped;
+    return d.skus[e.parent].series.started.map((v) => v * e.q);
+  }
+
+  // ------------------------------------------------------------------ static scaffolding per dataset
+  let EDGES = [], P = {};
+  function buildStage() {
+    const d = D(), L = layoutFor(d);
+    P = L.pos; BOXES = L.boxes; HEADS = L.heads; STAGE = { w: L.w, h: L.h }; CH = L.ch;
+    EDGES = edgesFor(d);
+    const stage = $("stage");
+    stage.classList.toggle("compact", L.compact);
+    stage.style.width = STAGE.w + "px"; stage.style.height = STAGE.h + "px";
+    let html = HEADS.map(([t, x, y]) => '<div class="colhead" style="left:' + x + "px;top:" + y + 'px">' + t + "</div>").join("");
+    Object.entries(BOXES).forEach(([line, [x, y, w, h]]) => {
+      if (!d.lines[line]) return;
+      html += '<div class="linebox" id="lb-' + line + '" style="left:' + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + 'px"></div>';
+    });
+    html += '<svg class="edges" id="edges" width="' + STAGE.w + '" height="' + STAGE.h + '" viewBox="0 0 ' + STAGE.w + " " + STAGE.h + '"></svg>';
+    Object.keys(P).forEach((id) => {
+      const [x, y] = P[id];
+      html += '<button type="button" class="card" id="c-' + id.replace(":", "-") + '" data-node="' + id + '" style="left:' + x + "px;top:" + y + 'px"></button>';
+    });
+    stage.innerHTML = html;
+    stage.querySelectorAll(".card").forEach((c) => c.addEventListener("click", () => selectNode(c.dataset.node)));
+    stage.querySelectorAll(".linebox").forEach((b) => b.addEventListener("click", (ev) => {
+      if (ev.target === b || ev.target.closest(".lh")) selectNode("line:" + b.id.slice(3));
+    }));
+    fitStage();
+  }
+  function fitStage() {
+    const wrap = $("stage-wrap"), stage = $("stage");
+    const box = wrap.parentElement, cs = getComputedStyle(box);
+    const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const s = Math.max(0.62, Math.min(1, avail / STAGE.w));
+    stage.style.transform = "scale(" + s + ")";
+    wrap.style.height = STAGE.h * s + "px";
+    wrap.style.width = STAGE.w * s + "px";
+  }
+
+  // ------------------------------------------------------------------ render one week
+  function render() {
+    const d = D(), i = state.i;
+    $("week").value = i;
+    $("wk").textContent = "Week " + d.weeks[i];
+    const dt = new Date(d.dates[i] + "T00:00:00");
+    $("wkmeta").textContent = dt.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + " · " + d.fy[i] + " " + d.fq[i];
+    renderStripCursor(i);
+    if (state.tab === "net") { renderKpis(d, i); renderEdges(d, i); renderCards(d, i); renderLines(d, i); renderStory(d, i); renderDetail(); }
+    else if (state.tab === "plans") renderPlans();
+    else renderWeek();
+    try { history.replaceState(null, "", "#" + (state.tab === "net" ? "" : state.tab + "-") + "s" + state.seed + "-w" + d.weeks[i]); } catch (e) { /* hash optional */ }
+  }
+
+  function renderKpis(d, i) {
+    const k = d.kpi, j = Math.max(0, i - 1);
+    const tile = (label, value, delta, goodWhenUp, deltaText, small) => {
+      let cls = "";
+      if (delta !== null && Math.abs(delta) > 1e-9 && goodWhenUp !== null) cls = (delta > 0) === goodWhenUp ? "good" : "bad";
+      return '<div class="panel tile"><div class="eyebrow">' + label + '</div><div class="v' + (small ? " small" : "") + '">' + value + '</div><div class="d ' + cls + '">' + deltaText + "</div></div>";
+    };
+    const arrow = (x) => x > 0 ? "▲" : x < 0 ? "▼" : "■";
+    const fr = k.fill_rate[i] - k.fill_rate[j];
+    const bl = k.backlog[i] - k.backlog[j];
+    const iv = k.inventory_value[i] - k.inventory_value[j];
+    const ot = k.otif_4wk[i] - k.otif_4wk[j];
+    const fe = k.forecast_error[i] - k.forecast_error[j];
+    const lines = Object.keys(d.lines).sort();
+    const util = lines.map((l) => l.replace("Line", "L") + " " + pct(k["util_" + l][i])).join(" · ");
+    const outage = lines.filter((l) => d.lines[l].series.after_stoppage[i] < d.lines[l].series.installed[i]);
+    $("kpis").innerHTML =
+      tile("Fill rate (pumps)", pct(k.fill_rate[i], 1), fr, true, arrow(fr) + " " + (fr * 100).toFixed(1) + " pts vs last wk") +
+      tile("Pump backlog", fmt(k.backlog[i]) + " pcs", bl, false, arrow(bl) + " " + fmt(Math.abs(bl)) + " vs last wk") +
+      tile("Inventory value", money(k.inventory_value[i]), iv, null, arrow(iv) + " " + money(Math.abs(iv)) + " vs last wk") +
+      tile("Line utilization", util, null, null, outage.length ? "Stoppage: " + outage.join(", ") : "of available capacity", true) +
+      tile("Supplier OTIF (4 wk)", pct(k.otif_4wk[i]), ot, true, arrow(ot) + " " + (ot * 100).toFixed(0) + " pts vs last wk") +
+      tile("Forecast error (pumps)", pct(k.forecast_error[i]), fe, false, "fc " + fmt(k.forecast_total[i]) + " vs actual " + fmt(k.demand_total[i]));
+  }
+
+  function anchor(id, side) {
+    const [x, y] = P[id];
+    return side === "out" ? [x + CW, y + CH / 2] : [x, y + CH / 2];
+  }
+  function renderEdges(d, i) {
+    let s = "";
+    const labels = [];
+    EDGES.forEach((e) => {
+      if (!P[e.from] || !P[e.to]) return;
+      const [x1, y1] = anchor(e.from, "out"), [x2, y2] = anchor(e.to, "in");
+      const v = e.values[i] || 0, mx = (x1 + x2) / 2;
+      const w = v > 0 ? 1.5 + 11 * Math.sqrt(v / e.max) : 1.2;
+      const hot = v > 0 && v >= 0.85 * e.max;
+      const path = "M" + x1 + "," + y1 + " C" + mx + "," + y1 + " " + mx + "," + y2 + " " + x2 + "," + y2;
+      s += '<path class="edge' + (v > 0 ? "" : " zero") + (hot ? " hot" : "") + '" d="' + path + '" stroke-width="' + w.toFixed(1) + '"><title>' +
+        esc(edgeTitle(d, e)) + ": " + fmt(v) + " " + unit(e.sku) + "</title></path>";
+      const intoPump = e.kind === "consume" && d.skus[e.parent].type === "finished";   // converging edges: hover for the number
+      const crowded = $("stage").classList.contains("compact") && e.kind === "consume";   // large network: hover for the number
+      if (v > 0 && !intoPump && !crowded) labels.push([(x1 + x2) / 2, (y1 + y2) / 2, fmt(v)]);
+    });
+    labels.forEach(([x, y, t]) => {
+      const w = 8 + t.length * 6.6;
+      s += '<g class="elabel"><rect x="' + (x - w / 2) + '" y="' + (y - 8) + '" width="' + w + '" height="16" rx="8"></rect><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle">' + t + "</text></g>";
+    });
+    $("edges").innerHTML = s;
+  }
+  function edgeTitle(d, e) {
+    if (e.kind === "receipt") return e.from.slice(4) + " → " + e.sku + " received";
+    if (e.kind === "ship") return e.sku + " shipped to customers";
+    return e.sku + " used to build " + e.parent;
+  }
+
+  function stockMeter(onHand, ss) {
+    const scale = Math.max(onHand, 2 * ss, 1);
+    return '<div class="meter"><span style="width:' + Math.min(100, (100 * onHand) / scale).toFixed(1) + '%"></span><i style="left:' + ((100 * ss) / scale).toFixed(1) + '%"></i></div>';
+  }
+  function renderCards(d, i) {
+    Object.keys(P).forEach((id) => {
+      const el = $("c-" + id.replace(":", "-"));
+      if (!el) return;
+      const [kind, key] = id.split(":");
+      let st = "ok", html = "";
+      if (kind === "sku") {
+        const v = d.skus[key], s = v.series; st = s.status[i];
+        const u = unit(key);
+        html = head(key, v.name, st) +
+          '<div class="big">' + fmt(s.on_hand[i]) + " <small>" + u + " on hand</small></div>" + stockMeter(s.on_hand[i], s.safety_stock[i]) +
+          '<div class="sub">SS ' + fmt(s.safety_stock[i]) + " · cover " + fmt(s.cover[i], 1) + " wk</div>";
+        if (v.make_or_buy === "make") html += '<div class="sub">plan ' + fmt(s.plan[i]) + " → made " + fmt(s.good[i]) + (s.limiting && s.limiting[i] ? " · cut by " + s.limiting[i] : "") + "</div>";
+        else html += '<div class="sub">arrived ' + fmt(s.receipts[i]) + " · open " + fmt(s.pipeline[i]) + "</div>";
+      } else if (kind === "sup") {
+        const v = d.suppliers[key], s = v.series; st = s.status[i];
+        html = head(key, v.name, st) +
+          '<div class="big">' + fmt(s.arrived[i]) + " <small>" + unit(v.sku) + " arrived</small></div>" +
+          '<div class="sub">ordered ' + fmt(s.placed[i]) + " · late/short " + fmt(s.late_or_short[i]) + "</div>" +
+          '<div class="sub">LT quote ' + s.quoted_lt[i] + " / master " + v.master_lt + " wk</div>" +
+          '<div class="sub">open orders ' + money(s.open_value[i]) + (s.overdue[i] ? " · " + s.overdue[i] + " overdue" : "") + "</div>";
+      } else if (kind === "cus") {
+        const s = d.skus[key].series;
+        st = s.new_backlog[i] > 0 ? "short" : "served";
+        const dev = s.forecast[i] > 0 ? (s.demand[i] - s.forecast[i]) / s.forecast[i] : 0;
+        html = head(key, "Customers", st) +
+          '<div class="big">' + fmt(s.demand[i]) + " <small>ordered</small></div>" +
+          '<div class="sub">forecast ' + fmt(s.forecast[i]) + " (" + (dev >= 0 ? "+" : "") + (dev * 100).toFixed(0) + "%)</div>" +
+          '<div class="sub">shipped ' + fmt(s.shipped[i]) + " · short " + fmt(s.new_backlog[i]) + "</div>" +
+          '<div class="sub">backlog ' + fmt(s.backlog[i]) + (s.backlog_deferred[i] ? " (" + fmt(s.backlog_deferred[i]) + " lump)" : "") + (s.cancelled[i] ? " · lost " + fmt(s.cancelled[i]) : "") + "</div>";
+      }
+      el.className = "card st-" + st + (state.node === id ? " sel" : "");
+      el.innerHTML = html;
+      el.setAttribute("aria-label", el.textContent);
+    });
+  }
+  function head(code, name, st) {
+    return '<div class="ch"><span class="code">' + esc(code) + '</span><span class="nm">' + esc(name) + '</span><span class="badge">' + (STATUS_TEXT[st] || st) + "</span></div>";
+  }
+  function renderLines(d, i) {
+    Object.keys(BOXES).forEach((line) => {
+      const box = $("lb-" + line);
+      if (!box) return;
+      const s = d.lines[line].series, st = s.status[i];
+      const inst = s.installed[i], avail = s.after_stoppage[i], used = s.used[i], ot = s.overtime[i];
+      box.className = "linebox " + st + (state.node === "line:" + line ? " sel" : "");
+      box.innerHTML = '<div class="lh st-' + st + '"><span class="lt">' + line + " · " + esc(d.lines[line].role) + '</span><span class="badge">' + (STATUS_TEXT[st] || st) + "</span></div>" +
+        '<div class="gauge" title="used / installed capacity"><span style="width:' + Math.min(100, (100 * used) / Math.max(inst, 1)).toFixed(1) + '%"></span>' +
+        (avail < inst ? '<div class="cut" style="width:' + ((100 * (inst - avail)) / inst).toFixed(1) + '%"></div>' : "") + "</div>" +
+        '<div class="lsub">' + fmt(used) + " of " + fmt(avail + ot) + " available (" + pct(s.utilization[i]) + ")" +
+        (ot ? ' · <span style="color:var(--accent)">+' + fmt(ot) + " overtime</span>" : "") + "</div>" +
+        (s.stoppage[i] ? '<div class="lsub" style="color:var(--short)">' + esc(s.stoppage[i]) + (avail < inst ? " · " + fmt(inst - avail) + " lost" : "") + "</div>" : "");
+    });
+  }
+
+  function renderStory(d, i) {
+    $("story-head").textContent = "What happened in week " + d.weeks[i];
+    $("story").innerHTML = d.summary[i].map((t) => "<li>" + esc(t) + "</li>").join("");
+    const w = d.weeks[i];
+    const active = d.events.filter((e) => e[0] <= w && w <= e[1] && e[3] !== "cost" && e[3] !== "capacity");
+    $("evnow").innerHTML = active.length
+      ? '<div class="eyebrow">Scenario events active</div>' + active.map((e) => '<div><span class="g" style="background:' + GROUP_COLOR[e[3]] + '">' + e[3] + "</span>" + esc(e[4]) + "</div>").join("")
+      : '<div class="eyebrow">No scenario event this week</div>';
+  }
+
+  // ------------------------------------------------------------------ event strip
+  const LANES = [["stoppage", "Stoppages"], ["demand", "Demand"], ["supplier", "Suppliers"], ["fill", "Fill < 90%"]];
+  const LANE_OF = { capacity: "stoppage" };
+  function buildStrip() {
+    const d = D(), n = d.weeks.length, L = 62, lh = 13, W = L + n * 3, H = LANES.length * lh + 4;
+    let s = "";
+    LANES.forEach(([g, label], k) => {
+      const y = k * lh + 2;
+      s += '<text x="0" y="' + (y + 9) + '">' + label + "</text>";
+      s += '<rect x="' + L + '" y="' + y + '" width="' + n * 3 + '" height="' + (lh - 3) + '" fill="var(--surface-2)"></rect>';
+      if (g === "fill") {
+        d.kpi.fill_rate.forEach((f, i) => { if (f < 0.9) s += '<rect x="' + (L + i * 3) + '" y="' + y + '" width="3" height="' + (lh - 3) + '" fill="var(--short)" opacity="' + (0.35 + Math.min(0.65, (0.9 - f) * 3)).toFixed(2) + '"><title>Week ' + d.weeks[i] + ": fill rate " + pct(f, 1) + "</title></rect>"; });
+      } else {
+        d.events.filter((e) => (LANE_OF[e[3]] || e[3]) === g).forEach((e) => {
+          const step = e[3] === "capacity";          // a permanent change: mark its start only
+          const w = step ? 3 : Math.max(3, (e[1] - e[0] + 1) * 3);
+          const title = step ? "Week " + e[0] + ": " + e[4] + " (permanent)" : "Weeks " + e[0] + "–" + e[1] + ": " + e[4];
+          s += '<rect x="' + (L + (e[0] - 1) * 3) + '" y="' + (step ? y - 2 : y) + '" width="' + w + '" height="' + (step ? lh + 1 : lh - 3) + '" fill="' + GROUP_COLOR[e[3]] + '" opacity="0.8"><title>' + esc(title) + "</title></rect>";
+        });
+      }
+    });
+    s += '<line id="strip-cursor" x1="0" x2="0" y1="0" y2="' + H + '" stroke="var(--ink)" stroke-width="1.5"></line>';
+    const svg = $("strip");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = s;
+    svg.dataset.left = L; svg.dataset.w = W;
+  }
+  function renderStripCursor(i) {
+    const c = $("strip-cursor");
+    if (c) { const x = Number($("strip").dataset.left) + i * 3 + 1.5; c.setAttribute("x1", x); c.setAttribute("x2", x); }
+  }
+
+  // ------------------------------------------------------------------ detail charts
+  function windowIdx(i, n) { const a = Math.max(0, i - 8), b = Math.min(n - 1, i + 4); return [a, b]; }
+  function chart(title, series, i, opts = {}) {
+    const d = D(), [a, b] = windowIdx(i, d.weeks.length), n = b - a + 1;
+    const W = 340, H = 150, L = 40, R = 8, T = 8, B = 20, pw = (W - L - R) / n;
+    let max = 0;
+    series.forEach((s) => s.values.slice(a, b + 1).forEach((v) => { if (v > max) max = v; }));
+    max = niceMax(max || 1);
+    const y = (v) => T + (H - T - B) * (1 - v / max), x = (k) => L + pw * (k + 0.5);
+    let g = "";
+    [0, 0.5, 1].forEach((f) => { const yy = y(max * f); g += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '"></line><text x="' + (L - 4) + '" y="' + (yy + 3) + '" text-anchor="end">' + compact(max * f) + "</text>"; });
+    g += '<rect x="' + (L + pw * (i - a)) + '" y="' + T + '" width="' + pw + '" height="' + (H - T - B) + '" fill="var(--band)"></rect>';
+    for (let k = 0; k < n; k++) if ((a + k) % 2 === i % 2 || n < 8) g += '<text x="' + x(k) + '" y="' + (H - 6) + '" text-anchor="middle"' + (a + k === i ? ' style="fill:var(--ink);font-weight:600"' : "") + ">" + d.weeks[a + k] + "</text>";
+    const bars = series.filter((s) => s.kind === "bar"), bw = (pw * 0.72) / Math.max(1, bars.length);
+    bars.forEach((s, bi) => {
+      for (let k = 0; k < n; k++) {
+        const v = s.values[a + k]; if (!v) continue;
+        const xx = L + pw * k + pw * 0.14 + bi * bw;
+        g += '<rect x="' + xx.toFixed(1) + '" y="' + y(v).toFixed(1) + '" width="' + (bw - 1).toFixed(1) + '" height="' + (y(0) - y(v)).toFixed(1) + '" fill="' + s.color + '" opacity="' + (a + k > i ? 0.45 : 0.9) + '"><title>Week ' + d.weeks[a + k] + " · " + s.name + ": " + fmt(v) + "</title></rect>";
+      }
+    });
+    series.filter((s) => s.kind !== "bar").forEach((s) => {
+      const pts = [];
+      for (let k = 0; k < n; k++) pts.push(x(k).toFixed(1) + "," + y(s.values[a + k] || 0).toFixed(1));
+      g += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + s.color + '" stroke-width="' + (s.kind === "dash" ? 1.5 : 2.2) + '"' + (s.kind === "dash" ? ' stroke-dasharray="4 3"' : "") + "></polyline>";
+      g += '<circle cx="' + x(i - a) + '" cy="' + y(s.values[i] || 0) + '" r="3.2" fill="' + s.color + '"></circle>';
+    });
+    const keys = series.map((s) => '<span><i style="background:' + s.color + '"></i>' + esc(s.name) + " <b class=\"mono\">" + fmt(s.values[i], opts.digits || 0) + "</b></span>").join("");
+    return '<div class="chart"><h3>' + esc(title) + '</h3><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(title) + '">' + g + '</svg><div class="keys">' + keys + "</div></div>";
+  }
+  function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
+  function compact(v) { return v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : v >= 1e3 ? (v / 1e3).toFixed(v >= 1e4 ? 0 : 1) + "k" : fmt(v); }
+
+  function orderTimeline(title, orders, i) {
+    const d = D(), [a, b] = windowIdx(i, d.weeks.length), w0 = d.weeks[a], w1 = d.weeks[b];
+    const rows = orders.filter((o) => o[3] <= w1 && (o[5] == null || o[5] >= w0) && o[4] >= w0 - 2).slice(-8);
+    const W = 340, L = 40, R = 8, rh = 16, H = 22 + Math.max(1, rows.length) * rh, pw = (W - L - R) / (b - a + 1);
+    const x = (w) => L + pw * (Math.min(Math.max(w, w0 - 0.5), w1 + 0.5) - w0 + 0.5);
+    let g = '<rect x="' + (L + pw * (i - a)) + '" y="0" width="' + pw + '" height="' + (H - 16) + '" fill="var(--band)"></rect>';
+    if (!rows.length) g += '<text x="' + L + '" y="14">No orders open in this window</text>';
+    rows.forEach((o, k) => {
+      const yy = 8 + k * rh, end = o[5] == null ? w1 + 0.5 : o[5];
+      const late = o[5] != null ? o[5] > o[4] : d.weeks[i] > o[4];
+      const short = o[7] != null && o[7] < o[6];
+      const col = late || short ? "var(--short)" : o[5] != null && o[5] < o[4] ? "var(--ok)" : "var(--accent)";
+      g += '<line x1="' + x(o[3]) + '" x2="' + x(end) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + col + '" stroke-width="5" stroke-linecap="round" opacity="0.8"><title>' + esc(o[0]) + ": " + fmt(o[6]) + " ordered wk " + o[3] + ", promised wk " + o[4] + ", " + (o[5] == null ? "still open" : "arrived wk " + o[5] + " (" + fmt(o[7]) + ")") + (o[8] ? ", expedited" : "") + "</title></line>";
+      g += '<path d="M' + x(o[4]) + "," + (yy - 5) + " l4,5 l-4,5 l-4,-5 z" + '" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"></path>';
+      g += '<text x="' + (L - 4) + '" y="' + (yy + 3) + '" text-anchor="end">' + compact(o[6]) + "</text>";
+    });
+    for (let k = a; k <= b; k++) if ((k - a) % 2 === 0) g += '<text x="' + (L + pw * (k - a + 0.5)) + '" y="' + (H - 4) + '" text-anchor="middle">' + d.weeks[k] + "</text>";
+    return '<div class="chart"><h3>' + esc(title) + '</h3><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(title) + '">' + g +
+      '</svg><div class="keys"><span><i style="background:var(--accent)"></i>on time / open</span><span><i style="background:var(--short)"></i>late or short</span><span><i style="background:var(--ok)"></i>early</span><span>◇ promised week</span></div></div>';
+  }
+
+  function renderDetail() {
+    const d = D(), i = state.i, [kind, key] = state.node.split(":");
+    let title = "", sub = "", html = "";
+    const C = { a: "var(--accent)", ink: "var(--ink)", m: "var(--muted)", ok: "var(--ok)", low: "var(--low)", sh: "var(--short)", ex: "var(--excess)" };
+    if (kind === "sku" || kind === "cus") {
+      const v = d.skus[key], s = v.series, u = unit(key);
+      title = key + " · " + v.name + (kind === "cus" ? " — customers" : "");
+      sub = v.type + " · " + (v.make_or_buy === "make" ? "made on " : "bought from ") + v.source + " · unit cost " + fmt(v.unit_cost);
+      if (v.type === "finished") html += chart("Demand vs forecast (" + u + ")", [{ name: "Demand", values: s.demand, color: C.ink }, { name: "Forecast", values: s.forecast, color: C.a, kind: "dash" }], i);
+      if (kind === "sku") html += chart("Stock on hand vs safety stock (" + u + ")", [{ name: "On hand", values: s.on_hand, color: C.ok }, { name: "Safety stock", values: s.safety_stock, color: C.ink, kind: "dash" }], i);
+      if (v.make_or_buy === "make" && kind === "sku") html += chart("Production: plan vs made (" + u + ")", [{ name: "Plan", values: s.plan, color: C.m, kind: "bar" }, { name: "Made (good)", values: s.good, color: C.a, kind: "bar" }], i);
+      if (v.type === "finished") html += chart("Shipped and backlog (" + u + ")", [{ name: "Shipped", values: s.shipped, color: C.ok, kind: "bar" }, { name: "Short this week", values: s.new_backlog, color: C.sh, kind: "bar" }, { name: "Open backlog", values: s.backlog, color: C.low }], i);
+      if (v.make_or_buy !== "make") {
+        html += chart("Arrivals vs use (" + u + ")", [{ name: "Arrived", values: s.receipts, color: C.a, kind: "bar" }, { name: "Used", values: s.consumed, color: C.m, kind: "bar" }], i);
+        html += orderTimeline("Purchase orders for " + key + " (bar = placed → arrival)", d.orders.filter((o) => o[1] === key), i);
+      }
+    } else if (kind === "sup") {
+      const v = d.suppliers[key], s = v.series;
+      title = key + " · " + v.name + " supplier"; sub = "supplies " + v.sku + " · master-data lead time " + v.master_lt + " weeks";
+      html += orderTimeline("Orders with " + key + " (bar = placed → arrival)", d.orders.filter((o) => o[2] === key), i);
+      html += chart("Ordered vs arrived (" + unit(v.sku) + ")", [{ name: "Ordered", values: s.placed, color: C.m, kind: "bar" }, { name: "Arrived", values: s.arrived, color: C.a, kind: "bar" }], i);
+      html += chart("Quoted lead time (weeks)", [{ name: "Quoted", values: s.quoted_lt, color: C.a }, { name: "Master data", values: s.quoted_lt.map(() => v.master_lt), color: C.m, kind: "dash" }], i);
+    } else if (kind === "line") {
+      const s = d.lines[key].series;
+      title = key + " · " + d.lines[key].role; sub = "capacity in units started per week";
+      html += chart("Capacity and use (pcs)", [{ name: "Installed", values: s.installed, color: C.m, kind: "dash" }, { name: "Available", values: s.available, color: C.a }, { name: "Used", values: s.used, color: C.ink, kind: "bar" }], i);
+      html += chart("Utilization of available capacity (%)", [{ name: "Utilization", values: s.utilization.map((u) => u * 100), color: C.low }], i, { digits: 0 });
+    }
+    $("detail").innerHTML = '<div class="dhead"><h2>' + esc(title) + '</h2><span class="hint">' + esc(sub) + " · weeks " + d.weeks[windowIdx(i, d.weeks.length)[0]] + "–" + d.weeks[windowIdx(i, d.weeks.length)[1]] + ", shaded column = selected week, faded bars = the weeks after it</span></div><div class=\"charts\">" + html + "</div>";
+  }
+
+
+  // ------------------------------------------------------------------ plans vs actuals
+  const LAGS = [1, 4, 8, 13];
+  function lagSeries(matrix, lag) {             // value planned for week j, made `lag` weeks earlier
+    const n = D().weeks.length, out = new Array(n).fill(null);
+    if (!matrix) return out;
+    for (let j = lag; j < n; j++) { const row = matrix[j - lag]; out[j] = row ? row[lag - 1] : null; }
+    return out;
+  }
+  function actuals(sku) {
+    const s = D().skus[sku].series;
+    return {
+      demand: s.demand, consumed: s.consumed, started: s.started,
+      supplied: s.receipts.map((v, k) => v + s.produced[k]),
+      balance: s.on_hand.map((v, k) => v - (s.backlog[k] || 0)),
+    };
+  }
+  function windowRange() {
+    const d = D(), n = d.weeks.length;
+    if (pstate.window === "all") return [0, n - 1];
+    if (pstate.window === "around") return [Math.max(0, state.i - 26), Math.min(n - 1, state.i + 26)];
+    const idx = d.fy.map((f, k) => (f === pstate.window ? k : -1)).filter((k) => k >= 0);
+    return [idx[0], idx[idx.length - 1]];
+  }
+  function accuracy(planned, actual, a, b, levelOnly) {
+    let err = 0, sa = 0, sp = 0, n = 0;
+    for (let k = a; k <= b; k++) {
+      if (planned[k] == null || actual[k] == null) continue;
+      err += Math.abs(planned[k] - actual[k]); sa += actual[k]; sp += planned[k]; n++;
+    }
+    if (!n) return '<span class="acc">no overlap in this window</span>';
+    if (levelOnly || sa <= 0) return '<span class="acc">avg error <b>' + fmt(err / n, 1) + "</b> units</span>";
+    return '<span class="acc">accuracy <b>' + pct(1 - err / sa) + "</b> · bias <b>" + (sp / sa).toFixed(2) + "</b> · avg error <b>" + fmt(err / n, 1) + "</b></span>";
+  }
+
+  function longChart(o) {
+    const d = D(), [a, b] = o.range, n = b - a + 1;
+    const W = 1000, H = o.height || 210, L = 52, R = 10, T = 12, B = 26, pw = (W - L - R) / n;
+    let lo = 0, hi = 0;
+    o.series.forEach((s) => { for (let k = a; k <= b; k++) { const v = s.values[k]; if (v != null) { if (v > hi) hi = v; if (v < lo) lo = v; } } });
+    hi = niceMax(Math.max(hi, 1)); lo = lo < 0 ? -niceMax(-lo) : 0;
+    const y = (v) => T + (H - T - B) * (hi - v) / (hi - lo), x = (k) => L + pw * (k - a + 0.5);
+    let g = "";
+    [lo, lo + (hi - lo) / 2, hi].forEach((v) => { g += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"></line><text x="' + (L - 6) + '" y="' + (y(v) + 3) + '" text-anchor="end">' + compact(v) + "</text>"; });
+    if (lo < 0) g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="var(--muted)" stroke-width="1"></line>';
+    if (o.band) g += '<rect x="' + (L + pw * (o.band[0] - a)) + '" y="' + T + '" width="' + pw * (o.band[1] - o.band[0] + 1) + '" height="' + (H - T - B) + '" fill="var(--band)"></rect>';
+    let lastFy = null;
+    for (let k = a; k <= b; k++) {
+      const label = n > 60 ? (d.fy[k] !== lastFy ? d.fy[k] : null) : ((k - a) % Math.ceil(n / 14) === 0 ? String(d.weeks[k]) : null);
+      lastFy = d.fy[k];
+      if (label) g += '<line class="grid" x1="' + (L + pw * (k - a)) + '" x2="' + (L + pw * (k - a)) + '" y1="' + T + '" y2="' + (H - B) + '"></line><text x="' + (L + pw * (k - a) + 3) + '" y="' + (H - 8) + '">' + label + "</text>";
+    }
+    const bars = o.series.filter((s) => s.kind === "bar"), bw = Math.max(1, (pw * 0.8) / Math.max(1, bars.length));
+    bars.forEach((s, bi) => {
+      for (let k = a; k <= b; k++) {
+        const v = s.values[k]; if (v == null || v === 0) continue;
+        const top = Math.min(y(v), y(0)), h = Math.abs(y(v) - y(0));
+        g += '<rect x="' + (L + pw * (k - a) + pw * 0.1 + bi * bw).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + Math.max(0.8, bw - 0.6).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + s.color + '" opacity="0.85"><title>Week ' + d.weeks[k] + " · " + esc(s.name) + ": " + fmt(v, 1) + "</title></rect>";
+      }
+    });
+    o.series.filter((s) => s.kind !== "bar").forEach((s) => {
+      let path = "", pen = false;
+      for (let k = a; k <= b; k++) {
+        const v = s.values[k];
+        if (v == null) { pen = false; continue; }
+        path += (pen ? " L" : " M") + x(k).toFixed(1) + "," + y(v).toFixed(1); pen = true;
+      }
+      if (path) g += '<path d="' + path + '" fill="none" stroke="' + s.color + '" stroke-width="' + (s.dash ? 1.6 : 2) + '" stroke-linejoin="round"' + (s.dash ? ' stroke-dasharray="5 4"' : "") + "></path>";
+    });
+    (o.markers || []).forEach((m) => {
+      if (m.idx < a || m.idx > b) return;
+      const mx = x(m.idx), my = T + 2;
+      const shape = m.up === false ? "M" + (mx - 5) + "," + my + " L" + (mx + 5) + "," + my + " L" + mx + "," + (my + 8) + " Z"
+        : m.up === true ? "M" + (mx - 5) + "," + (my + 8) + " L" + (mx + 5) + "," + (my + 8) + " L" + mx + "," + my + " Z"
+        : "M" + (mx - 4) + "," + my + " h8 v8 h-8 Z";
+      g += '<path d="' + shape + '" fill="' + m.color + '"><title>' + esc(m.title) + "</title></path>";
+    });
+    if (state.i >= a && state.i <= b) g += '<line x1="' + x(state.i) + '" x2="' + x(state.i) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--ink)" stroke-width="1.2" opacity="0.6"></line>';
+    const keys = o.series.map((s) => '<span><i class="' + (s.dash ? "dash" : "") + '" style="background:' + s.color + ";color:" + s.color + '"></i>' + esc(s.name) + "</span>").join("") + (o.extraKeys || "");
+    return '<div class="lchart"><div class="lct"><h3>' + esc(o.title) + "</h3>" + (o.acc || "") + '</div><svg viewBox="0 0 ' + W + " " + H + '" data-a="' + a + '" data-n="' + n + '" data-l="' + L + '" data-w="' + (W - L - R) + '" role="img" aria-label="' + esc(o.title) + '">' + g + '</svg><div class="keys2">' + keys + "</div></div>";
+  }
+
+  function buildPlansControls() {
+    const d = D();
+    $("p-sku").innerHTML = Object.entries(d.skus).map(([s, v]) => '<button type="button" class="chip" data-sku="' + s + '" aria-pressed="' + (s === pstate.sku) + '">' + s + " <small>" + esc(v.name) + "</small></button>").join("");
+    $("p-lag").innerHTML = LAGS.map((l) => '<button type="button" class="segb" data-lag="' + l + '" aria-pressed="' + (l === pstate.lag) + '">' + l + " wk ahead</button>").join("");
+    const fys = [...new Set(d.fy)];
+    $("p-window").innerHTML = '<option value="all">All 260 weeks</option><option value="around">±26 weeks around selected week</option>' + fys.map((f) => '<option value="' + f + '">' + f + "</option>").join("");
+    $("p-window").value = pstate.window;
+  }
+
+  function sopMarkers(sku) {
+    const d = D(), line = d.skus[sku].make_or_buy === "make" ? d.skus[sku].source : null;
+    const col = { trim: "var(--short)", raise: "var(--accent)", overtime: "var(--excess)", expedite: "var(--low)", reallocate: "var(--low)" };
+    return (d.sop ? d.sop.decisions : []).filter((x) => x[2] === sku || (line && x[2] === line)).map((x) => ({
+      idx: d.weeks.indexOf(x[0]), color: col[x[1]], up: x[1] === "raise" ? true : x[1] === "trim" ? false : null,
+      title: "Week " + x[0] + " S&OP · " + x[1] + ": " + x[7],
+    }));
+  }
+
+  function renderPlans() {
+    const d = D();
+    if (!d.por) { ["p-forecast", "p-supply", "p-sop", "p-por"].forEach((id) => { $(id).innerHTML = "<p class='hint'>This dataset has no supply plan of record.</p>"; }); return; }
+    const sku = pstate.sku, v = d.skus[sku], lag = pstate.lag, act = actuals(sku), range = windowRange();
+    const por = d.por[sku], finished = v.type === "finished", made = v.make_or_buy === "make", u = unit(sku);
+    const C = { plan: "var(--accent)", act: "var(--ink)", alt: "var(--excess)", bal: "var(--ok)" };
+    const lagTxt = lag + " week" + (lag > 1 ? "s" : "") + " ahead";
+    $("p-hint").textContent = "Plan lines show what was planned for each week " + lagTxt + " (e.g. the value at week 100 was planned at the end of week " + (100 - lag) + "). Click a chart to move the selected week.";
+
+    // 1. forecast vs actual
+    const fPlan = finished ? lagSeries(d.dp[sku], lag) : lagSeries(por.req, lag);
+    const fAct = finished ? act.demand : act.consumed;
+    $("p-forecast").innerHTML = '<div class="pbhead"><h2>' + (finished ? "Demand forecast vs actual demand" : "Planned requirement vs actual use") + "</h2><p>" +
+      (finished ? "The demand planning (DP) forecast, unconstrained by supply." : "Dependent requirement from the supply plan (MRP: parents' planned starts × quantity per) against units actually consumed.") + "</p></div>" +
+      longChart({ title: (finished ? "Forecast" : "Requirement") + " made " + lagTxt + " vs actual (" + u + ")", range,
+        series: [{ name: "Actual", values: fAct, color: C.act }, { name: (finished ? "DP forecast" : "Planned requirement") + ", " + lagTxt, values: fPlan, color: C.plan, dash: true }],
+        acc: accuracy(fPlan, fAct, range[0], range[1]) });
+
+    // 2. supply plan of record vs actual
+    let supply = "";
+    if (made) {
+      const ps = lagSeries(por.start, lag);
+      supply += longChart({ title: "Planned starts vs started (" + u + ")", range, series: [{ name: "Started", values: act.started, color: C.act }, { name: "POR planned starts, " + lagTxt, values: ps, color: C.plan, dash: true }], acc: accuracy(ps, act.started, range[0], range[1]) });
+    }
+    const pr = lagSeries(por.rec, lag);
+    supply += longChart({ title: (finished ? "Planned output vs good output" : made ? "Planned completions vs completed" : "Planned receipts vs received") + " (" + u + ")", range,
+      series: [{ name: finished ? "Good output" : made ? "Completed" : "Received", values: act.supplied, color: C.act }, { name: "POR planned, " + lagTxt, values: pr, color: C.plan, dash: true }], acc: accuracy(pr, act.supplied, range[0], range[1]) });
+    if (!made) {
+      const pb = lagSeries(por.bal, lag);
+      supply += longChart({ title: "Projected vs actual stock (" + u + ")", range, series: [{ name: "Actual on hand", values: act.balance, color: C.act }, { name: "POR projected, " + lagTxt, values: pb, color: C.bal, dash: true }], acc: accuracy(pb, act.balance, range[0], range[1], true) });
+    }
+    $("p-supply").innerHTML = '<div class="pbhead"><h2>Supply plan of record vs actual</h2><p>The weekly supply plan agreed with the factories: firm inside the frozen window, planned beyond it, capped at the capacity planners expected. Execution differs through rationing, throughput and yield losses, stoppages and late suppliers.</p></div><div class="pgrid">' + supply + "</div>";
+
+    // 3. S&OP consensus vs actual
+    const marks = sopMarkers(sku);
+    const rows = (d.sop ? d.sop.decisions : []).filter((x) => (x[2] === sku || (made && x[2] === v.source)) && d.weeks.indexOf(x[0]) >= range[0] && d.weeks.indexOf(x[0]) <= range[1]).slice(-12).reverse();
+    const table = rows.length ? '<div class="dtable"><table><thead><tr><th>Cycle wk</th><th>Lever</th><th>For</th><th>Qty</th><th>Weeks</th><th>Cost</th><th>Why</th></tr></thead><tbody>' +
+      rows.map((x) => '<tr><td class="n">' + x[0] + '</td><td><span class="lever ' + x[1] + '">' + x[1] + "</span></td><td>" + esc(x[2]) + '</td><td class="n">' + (x[1] === "reallocate" ? "×" + x[3] : fmt(x[3], 1)) + '</td><td class="n">' + x[4] + (x[5] !== x[4] ? "–" + x[5] : "") + '</td><td class="n">' + (x[6] ? money(x[6]) : "–") + "</td><td>" + esc(x[7]) + "</td></tr>").join("") + "</tbody></table></div>"
+      : '<p class="hint">No S&OP decision for ' + esc(sku) + (made ? " or " + esc(v.source) : "") + " in this window.</p>";
+    let sop = "";
+    if (finished) {
+      const cons = lagSeries(por.req, lag);
+      sop = longChart({ title: "DP forecast vs S&OP consensus vs actual demand (" + u + ")", range, markers: marks,
+        series: [{ name: "Actual demand", values: act.demand, color: C.act }, { name: "S&OP consensus, " + lagTxt, values: cons, color: C.alt, dash: true }, { name: "DP forecast, " + lagTxt, values: fPlan, color: C.plan, dash: true }],
+        acc: accuracy(cons, act.demand, range[0], range[1]),
+        extraKeys: '<span style="color:var(--short)">▼ trim</span><span style="color:var(--accent)">▲ raise</span><span style="color:var(--excess)">■ overtime</span><span style="color:var(--low)">■ expedite / reallocate</span>' });
+    } else {
+      sop = '<p class="hint">The consensus plan is agreed for the pumps. Shown here: S&OP decisions that act on ' + esc(sku) + (made ? " or its line " + esc(v.source) : "") + ".</p>";
+    }
+    const cyc = d.sop ? d.sop.cycles.filter((x) => x[1] === sku || !finished) : [];
+    const cycNote = finished ? " · " + cyc.filter((x) => x[6] > 0).length + " trims, " + cyc.filter((x) => x[7] > 0).length + " raises over all " + new Set(cyc.map((x) => x[0])).size + " monthly cycles" : "";
+    $("p-sop").innerHTML = '<div class="pbhead"><h2>S&OP consensus vs actual</h2><p>Monthly S&OP compares the forecast with the supply plan. Gaps are closed with supply levers first (reallocate, expedite, overtime), then the consensus is trimmed, or raised to build ahead of a ramp. Customer demand itself never changes' + cycNote + ".</p></div>" + sop + table;
+
+    // 4. the plan of record made in the selected week
+    const i = state.i, n = d.weeks.length, H = d.horizon, last = Math.min(n - 1, i + H);
+    const ahead = (m) => { const out = new Array(n).fill(null); if (m[i]) for (let k = 1; k <= H && i + k < n; k++) out[i + k] = m[i][k - 1]; return out; };
+    const after = (arr) => arr.map((x, k) => (k > i && k <= last ? x : null));
+    const reqA = ahead(por.req), recA = ahead(por.rec), balA = ahead(por.bal);
+    let porHtml = "";
+    if (i + 1 <= last) {
+      porHtml = '<div class="pgrid">' +
+        longChart({ title: (finished ? "Demand plan" : "Requirement") + " and planned supply (" + u + ")", range: [i + 1, last], height: 180,
+          series: [{ name: "Planned " + (made ? "output" : "receipts"), values: recA, color: C.plan, kind: "bar" }, { name: "Actual " + (made ? "output" : "receipts"), values: after(act.supplied), color: "var(--muted)", kind: "bar" },
+            { name: finished ? "Consensus plan" : "Planned requirement", values: reqA, color: C.alt, dash: true }, { name: finished ? "Actual demand" : "Actual use", values: after(finished ? act.demand : act.consumed), color: C.act }] }) +
+        longChart({ title: "Projected vs actual stock (" + u + ")", range: [i + 1, last], height: 180,
+          series: [{ name: "Projected (on hand − backlog)", values: balA, color: C.bal, dash: true }, { name: "Actual", values: after(act.balance), color: C.act }] }) + "</div>";
+    } else porHtml = '<p class="hint">No weeks left after the selected week.</p>';
+    $("p-por").innerHTML = '<div class="pbhead"><h2>Plan of record made in week ' + d.weeks[i] + ' — and what happened</h2><p>The 13-week supply plan as published at the end of the selected week (move it with the slider). Negative projected stock = a shortfall the plan already saw coming.</p></div>' + porHtml;
+    document.querySelectorAll("#view-plans .lchart svg").forEach((svg) => svg.addEventListener("click", (e) => {
+      const r = svg.getBoundingClientRect(), vx = ((e.clientX - r.left) / r.width) * 1000;
+      const k = Math.floor((vx - Number(svg.dataset.l)) / (Number(svg.dataset.w) / Number(svg.dataset.n)));
+      if (k >= 0 && k < Number(svg.dataset.n)) { stop(); setWeek(Number(svg.dataset.a) + k); }
+    }));
+  }
+
+  // ------------------------------------------------------------------ week view
+  const wstate = { sku: "A", hindsight: false, sdSku: "A", sdBasis: "cons" };
+  const TRAIL = 13;
+  const sumR = (arr, a, b) => { let s = 0, n = 0; if (!arr) return [0, 0]; for (let k = a; k <= b; k++) if (arr[k] != null) { s += arr[k]; n++; } return [s, n]; };
+  const ratioR = (num, den, a, b) => { const x = sumR(num, a, b)[0], y = sumR(den, a, b)[0]; return y > 0 ? x / y : null; };
+  const avgR = (arr, a, b) => { const r = sumR(arr, a, b); return r[1] ? r[0] / r[1] : null; };
+  const addArr = (arrs) => { const ok = arrs.filter(Boolean); if (!ok.length) return null; return ok[0].map((_, k) => ok.reduce((t, x) => t + (x[k] || 0), 0)); };
+  const cellCls = (bal, ss) => (bal == null ? "" : bal < 0 ? "c-short" : bal < ss ? "c-low" : "");
+  const dig = (v) => (Number.isInteger(v) ? 0 : 1);
+
+  function aheadRow(m, i, H) { const r = m && m[i] ? m[i] : null; return Array.from({ length: H }, (_, k) => (r ? r[k] : null)); }
+  function actualRow(arr, i, H) { return Array.from({ length: H }, (_, k) => (arr && i + 1 + k < arr.length ? arr[i + 1 + k] : null)); }
+  function trow(label, vals, o) {
+    o = o || {};
+    const cls = o.cls || (() => ""), tip = o.tip || (() => "");
+    return '<tr class="' + (o.rowCls || "") + '"><th scope="row">' + label + "</th>" + vals.map((v, k) => {
+      const c = cls(v, k), t = tip(v, k);
+      return '<td class="n ' + c + '"' + (t ? ' title="' + esc(t) + '"' : "") + ">" + (v == null ? "–" : fmt(v, o.digits || 0)) + "</td>";
+    }).join("") + "</tr>";
+  }
+  function weekHead(i, H, first) {
+    return "<thead><tr><th>" + first + "</th>" + Array.from({ length: H }, (_, k) => "<th>Wk " + (D().weeks[i] + 1 + k) + "</th>").join("") + "</tr></thead>";
+  }
+
+  function latestCycle(d, week) {
+    if (!d.sop || !d.sop.cycles.length) return null;
+    let cw = null;
+    d.sop.cycles.forEach((c) => { if (c[0] <= week && (cw == null || c[0] > cw)) cw = c[0]; });
+    if (cw == null) return null;
+    return { week: cw, rows: d.sop.cycles.filter((c) => c[0] === cw), decisions: d.sop.decisions.filter((x) => x[0] === cw) };
+  }
+
+  function buildWeekControls() {
+    const d = D();
+    $("w-sku").innerHTML = Object.entries(d.skus).map(([s, v]) => '<button type="button" class="chip" data-sku="' + s + '" aria-pressed="' + (s === wstate.sku) + '">' + s + " <small>" + esc(v.name) + "</small></button>").join("");
+    $("w-hind").checked = wstate.hindsight;
+  }
+
+  function renderWeek() {
+    const d = D(), wk = d.wk;
+    if (!wk || !d.por) {
+      ["w-demand", "w-sd", "w-supply", "w-prod", "w-pos", "w-kpi"].forEach((id) => { $(id).innerHTML = "<p class='hint'>This dataset has no supply plan of record.</p>"; });
+      return;
+    }
+    const i = state.i, week = d.weeks[i], H = d.horizon;
+    $("w-title").textContent = "Week " + week + ": plans made at the end of the week, and the position at its end";
+    renderWeekDemand(d, wk, i, week, H);
+    renderWeekSD(d, wk, i, week, H);
+    renderWeekSupply(d, wk, i, H);
+    renderWeekProduction(d, wk, i, week, H);
+    renderWeekPosition(d, wk, i, week);
+    renderWeekKpis(d, wk, i);
+  }
+
+  // 1. demand plan: DP forecast and the S&OP consensus in force
+  function renderWeekDemand(d, wk, i, week, H) {
+    const fin = Object.keys(d.skus).filter((s) => d.skus[s].type === "finished");
+    let body = "";
+    fin.forEach((s) => {
+      const dp = aheadRow(d.dp[s], i, H), cons = aheadRow(d.por[s].req, i, H);     // POR demand = consensus in force
+      const differs = (v, k) => v != null && dp[k] != null && v !== dp[k];
+      body += '<tr class="grp"><th colspan="' + (H + 1) + '">' + s + " · " + esc(d.skus[s].name) + "</th></tr>" +
+        trow("DP forecast", dp) +
+        trow("Supply plan (POR output)", aheadRow(d.por[s].rec, i, H), { cls: (v, k) => (v != null && cons[k] != null && v < cons[k] ? "c-low" : "") ,
+          tip: (v, k) => (v != null && cons[k] != null && v < cons[k] ? "Planned output below the consensus demand" : "") }) +
+        trow("S&OP consensus", cons, {
+          cls: (v, k) => (differs(v, k) ? (v < dp[k] ? "c-trim" : "c-raise") : ""),
+          tip: (v, k) => (differs(v, k) ? (v < dp[k] ? "Trimmed " : "Raised ") + fmt(Math.abs(v - dp[k])) + " vs the forecast" : ""),
+        });
+      if (wstate.hindsight) body += trow("Actual demand", actualRow(d.skus[s].series.demand, i, H), { rowCls: "hind" });
+    });
+    const cyc = latestCycle(d, week);
+    let note = '<p class="hint">No S&OP cycle yet.</p>';
+    if (cyc) {
+      const ago = week - cyc.week;
+      const lev = cyc.decisions.length
+        ? cyc.decisions.map((x) => '<li><span class="lever ' + x[1] + '">' + x[1] + "</span> " + esc(x[2]) + " " + (x[1] === "reallocate" ? "×" + x[3] : fmt(x[3], 1)) +
+            ", wk " + x[4] + (x[5] !== x[4] ? "–" + x[5] : "") + (x[6] ? " · " + money(x[6]) : "") + ' <span class="hint">' + esc(x[7]) + "</span></li>").join("")
+        : "<li class='hint'>No levers needed: the supply plan covered the forecast.</li>";
+      const gaps = cyc.rows.map((r) => r[1] + ": shortfall " + fmt(r[4]) + " → " + fmt(r[5]) + (r[6] ? ", trimmed " + fmt(r[6]) : "") + (r[7] ? ", raised " + fmt(r[7]) : "")).join(" · ");
+      note = '<div class="cyc"><div><span class="eyebrow">S&OP in force</span> cycle of week ' + cyc.week + (ago ? " (" + ago + " wk ago)" : " (this week)") +
+        '</div><div class="hint">' + esc(gaps) + '</div><ul class="levers">' + lev + "</ul></div>";
+    }
+    $("w-demand").innerHTML = '<div class="pbhead"><h2>Demand vs supply: DP forecast, supply plan (POR) and agreed S&OP</h2><p>The next ' + H + " weeks as planned at the end of week " + week +
+      ". Supply plan = planned good output in the plan of record, agreed with the factory from material supply and line capacity (amber where it is below the consensus). Shaded consensus cells differ from the forecast (red = trimmed, blue = raised); S&OP changes the consensus only when supply can't cover the forecast or to build ahead of a ramp.</p></div>" + note +
+      '<div class="dtable"><table class="wt">' + weekHead(i, H, "Pumps (pcs)") + "<tbody>" + body + "</tbody></table></div>";
+  }
+
+  // 1b. supply & demand table (netting) for one item
+  function renderWeekSD(d, wk, i, week, H) {
+    const s = wstate.sdSku, v = d.skus[s], ser = v.series, por = d.por[s];
+    const finished = v.type === "finished", useDp = finished && wstate.sdBasis === "dp";
+    const req = aheadRow(useDp ? d.dp[s] : por.req, i, H), rec = aheadRow(por.rec, i, H), firm = aheadRow(wk.firm[s], i, H);
+    const planned = rec.map((x, k) => (x == null ? null : Math.max(0, Math.round((x - (firm[k] || 0)) * 10) / 10)));
+    const bl = ser.backlog[i] || 0, oh = ser.on_hand[i], ss = ser.safety_stock[i];
+    const nowOnly = (x) => [x].concat(new Array(H).fill(null)), later = (arr) => [null].concat(arr);
+    const totalD = [bl].concat(req), totalS = [oh].concat(rec);
+    const cum = (arr) => { let t = 0; return arr.map((x) => (t += x || 0)); };
+    const cumD = cum(totalD), cumS = cum(totalS), diff = cumS.map((x, k) => x - cumD[k]), lessSs = diff.map((x) => x - ss);
+    const diffCls = (x) => (x == null ? "" : x < 0 ? "c-short" : x < ss ? "c-low" : "");
+    const head = "<thead><tr><th>" + esc(s) + " (" + unit(s) + ")</th><th>Now<br><small>end wk " + week + "</small></th>" +
+      Array.from({ length: H }, (_, k) => "<th>Wk " + (week + 1 + k) + "</th>").join("") + "</tr></thead>";
+    const grp = (t) => '<tr class="grp"><th colspan="' + (H + 2) + '">' + t + "</th></tr>";
+    const demandLabel = finished ? (useDp ? "DP forecast" : "S&OP consensus") : "Requirement (MRP)";
+    const body =
+      grp("Demand") +
+      trow("Backlog (past due)", nowOnly(bl)) +
+      trow(demandLabel, later(req)) +
+      trow("Total demand", totalD, { rowCls: "tot" }) +
+      grp("Supply") +
+      trow("On hand", nowOnly(oh)) +
+      trow(v.make_or_buy === "buy" ? "Open orders (POs placed)" : "Open orders (WIP + frozen)", later(firm)) +
+      trow("Planned orders", later(planned)) +
+      trow("Total supply", totalS, { rowCls: "tot" }) +
+      grp("Netting") +
+      trow("Cumulative demand", cumD) +
+      trow("Cumulative supply", cumS) +
+      trow("Difference (supply − demand)", diff, { rowCls: "tot", cls: diffCls }) +
+      trow("Difference − safety stock (" + fmt(ss) + ")", lessSs, { cls: (x) => (x < 0 ? "c-low" : "") });
+    let check = "";
+    if (!useDp) {
+      const bal = aheadRow(por.bal, i, H);
+      const worst = bal.reduce((m, b, k) => (b == null ? m : Math.max(m, Math.abs(b - diff[k + 1]))), 0);
+      check = worst <= 1 ? '<span class="badge st-ok">✓ reconciles with the POR projected stock</span>'
+        : '<span class="badge st-short">differs from the POR projected stock by up to ' + fmt(worst, 1) + "</span>";
+    }
+    const chips = Object.entries(d.skus).map(([x, vv]) => '<button type="button" class="chip" data-sd-sku="' + x + '" aria-pressed="' + (x === s) + '">' + x + " <small>" + esc(vv.name) + "</small></button>").join("");
+    const basis = finished ? '<span class="eyebrow">Demand</span>' + [["cons", "S&OP consensus"], ["dp", "DP forecast"]].map(([k, t]) =>
+      '<button type="button" class="segb" data-sd-basis="' + k + '" aria-pressed="' + (wstate.sdBasis === k) + '">' + t + "</button>").join("") : "";
+    $("w-sd").innerHTML = '<div class="pbhead"><h2>Supply &amp; demand</h2><p>Netting for one item as planned at the end of week ' + week +
+      ". Open orders are firm: POs placed (at their promised week; overdue ones expected next week), WIP at its planned completion, and production frozen on the line. Planned orders are the rest of the plan of record's supply. Amber = below safety stock, red = short.</p></div>" +
+      '<div class="wctl"><div class="pc-row">' + chips + '</div><div class="pc-row">' + basis + "</div>" + check + "</div>" +
+      '<div class="dtable"><table class="wt sd">' + head + "<tbody>" + body + "</tbody></table></div>";
+  }
+
+  // 2. supply plan of record: projected stock for every item, full plan for one
+  function renderWeekSupply(d, wk, i, H) {
+    const s = wstate.sku, v = d.skus[s], por = d.por[s], ss = v.series.safety_stock[i];
+    const made = v.make_or_buy === "make", finished = v.type === "finished";
+    let heat = "";
+    Object.keys(d.skus).forEach((x) => {
+      const sx = d.skus[x].series.safety_stock[i];
+      heat += trow('<button type="button" class="lnk" data-sku="' + x + '">' + x + "</button> <small>SS " + fmt(sx) + "</small>", aheadRow(d.por[x].bal, i, H),
+        { cls: (val) => cellCls(val, sx), rowCls: x === s ? "sel" : "" });
+    });
+    const bal = aheadRow(por.bal, i, H);
+    let body = trow(finished ? "Consensus demand" : "Requirement (MRP)", aheadRow(por.req, i, H));
+    if (made) body += trow("Planned starts", aheadRow(por.start, i, H));
+    body += trow(made ? "Planned output" : "Planned receipts", aheadRow(por.rec, i, H)) +
+      trow("&nbsp;&nbsp;of which firm", aheadRow(wk.firm[s], i, H), { rowCls: "sub" }) +
+      trow("Projected stock", bal, { cls: (val) => cellCls(val, ss) }) +
+      trow("Safety stock", bal.map(() => ss), { rowCls: "sub" });
+    if (wstate.hindsight) {
+      const ser = v.series;
+      const supplied = ser.receipts.map((r, k) => r + ser.produced[k]), net = ser.on_hand.map((o, k) => o - (ser.backlog[k] || 0));
+      body += trow(made ? "Actual output" : "Actual receipts", actualRow(supplied, i, H), { rowCls: "hind" }) + trow("Actual stock", actualRow(net, i, H), { rowCls: "hind" });
+    }
+    $("w-supply").innerHTML = '<div class="pbhead"><h2>Supply plan of record</h2><p>Projected stock = on hand − backlog after the plan. Amber = below safety stock, red = short. Pick an item for its full plan.</p></div>' +
+      '<div class="dtable"><table class="wt">' + weekHead(i, H, "Projected stock") + "<tbody>" + heat + "</tbody></table></div>" +
+      '<h3 class="wh3">' + s + " · " + esc(v.name) + " (" + unit(s) + ")</h3>" +
+      '<div class="dtable"><table class="wt">' + weekHead(i, H, "Plan") + "<tbody>" + body + "</tbody></table></div>";
+  }
+
+  // 3. production plan: line load vs planned capacity, planned starts, orders started this week
+  function renderWeekProduction(d, wk, i, week, H) {
+    let body = "";
+    Object.keys(d.lines).sort().reverse().forEach((line) => {
+      const lp = wk.lineplan[line] || {}, cap = aheadRow(lp.cap, i, H), load = aheadRow(lp.load, i, H), unmet = aheadRow(lp.unmet, i, H);
+      body += '<tr class="grp"><th colspan="' + (H + 1) + '">' + line + " · " + esc(d.lines[line].role) + "</th></tr>" +
+        trow("Planned capacity", cap) +
+        trow("Planned load", load, { cls: (v, k) => (v != null && cap[k] && v > cap[k] ? "c-short" : v != null && cap[k] && v >= 0.9 * cap[k] ? "c-low" : "") }) +
+        trow("Load not covered", unmet, { cls: (v) => (v > 0 ? "c-short" : "") });
+      Object.keys(d.skus).filter((s) => d.skus[s].make_or_buy === "make" && d.skus[s].source === line).forEach((s) => {
+        body += trow("&nbsp;&nbsp;" + s + " planned starts", aheadRow(d.por[s].start, i, H), { rowCls: "sub" });
+        if (wstate.hindsight) body += trow("&nbsp;&nbsp;" + s + " started", actualRow(d.skus[s].series.started, i, H), { rowCls: "hind" });
+      });
+    });
+    const started = wk.porders.filter((o) => o[0] === week);
+    const hind = wstate.hindsight;
+    const tbl = started.length
+      ? '<div class="dtable"><table><thead><tr><th>Item</th><th>Line</th><th>Planned qty</th><th>Due to complete</th>' + (hind ? "<th>Good qty</th><th>Completed</th>" : "") + "</tr></thead><tbody>" +
+        started.map((o) => "<tr><td>" + o[1] + "</td><td>" + o[2] + '</td><td class="n">' + fmt(o[3]) + '</td><td class="n">wk ' + o[5] + "</td>" +
+          (hind ? '<td class="n">' + fmt(o[4]) + '</td><td class="n">wk ' + o[6] + "</td>" : "") + "</tr>").join("") + "</tbody></table></div>"
+      : '<p class="hint">No production order started this week.</p>';
+    $("w-prod").innerHTML = '<div class="pbhead"><h2>Production plan</h2><p>Line load in the plan of record against the capacity planners expected (announced stoppages and agreed overtime included). Amber = 90%+ loaded, red = over capacity.</p></div>' +
+      '<div class="dtable"><table class="wt">' + weekHead(i, H, "Units") + "<tbody>" + body + "</tbody></table></div>" +
+      '<h3 class="wh3">Production orders started in week ' + week + "</h3>" + tbl;
+  }
+
+  // 4. position at the end of the week
+  function ssWhy(wk, s, i, week) {
+    const b = wk.ss && wk.ss[s];
+    if (!b) return "";
+    const f = "2.05 × σ " + fmt(b.sigma[i], 1) + " × √" + b.prot[i] + " wk = " + fmt(b.base[i]);
+    const set = b.review[i] === week ? "re-sized this week" : b.review[i] >= 1 ? "set at the week " + b.review[i] + " review" : "opening value";
+    return f + " (" + set + ")" + (b.boost[i] > 0 ? "; +" + Math.round(b.boost[i] * 100) + "% after a stock-out" : "");
+  }
+
+  function renderWeekPosition(d, wk, i, week) {
+    const open = d.orders.filter((o) => o[3] <= week && (o[5] == null || o[5] > week)).sort((a, b) => a[4] - b[4]);
+    const wip = wk.porders.filter((o) => o[0] <= week && o[6] > week).sort((a, b) => a[5] - b[5]);
+    let rows = "";
+    Object.entries(d.skus).forEach(([s, v]) => {
+      const ser = v.series, ss = ser.safety_stock[i], oh = ser.on_hand[i], gap = oh - ss, prev = i > 0 ? ser.safety_stock[i - 1] : ss;
+      const openQty = open.filter((o) => o[1] === s).reduce((t, o) => t + o[6], 0), st = ser.status[i];
+      const change = ss !== prev ? ' <small class="' + (ss > prev ? "up" : "down") + '">' + (ss > prev ? "▲" : "▼") + fmt(Math.abs(ss - prev)) + "</small>" : "";
+      rows += "<tr><td><b>" + s + "</b> <small>" + esc(v.name) + '</small></td><td class="n">' + fmt(oh) + '</td><td class="n">' + fmt(ser.backlog[i]) +
+        '</td><td class="n">' + fmt(ss) + change + '</td><td class="n ' + (gap < 0 ? "c-low" : "") + '">' + (gap >= 0 ? "+" : "") + fmt(gap) +
+        '</td><td class="n">' + fmt(ser.cover[i], 1) + '</td><td class="n">' + (v.make_or_buy === "buy" ? fmt(openQty) : "–") +
+        '</td><td class="n">' + (v.make_or_buy === "make" ? fmt(ser.pipeline[i]) : "–") +
+        '</td><td><span class="badge st-' + st + '">' + (STATUS_TEXT[st] || st) + '</span></td><td class="why">' + esc(ssWhy(wk, s, i, week)) + "</td></tr>";
+    });
+    const poRows = open.length
+      ? open.map((o) => {
+          const late = week - o[4];
+          const status = late > 0 ? '<span class="badge st-late">' + late + " wk overdue</span>" : late === 0 ? '<span class="badge st-watch">due now</span>' : "due in " + -late + " wk";
+          return "<tr><td>" + esc(o[0]) + "</td><td>" + o[1] + "</td><td>" + o[2] + '</td><td class="n">' + fmt(o[6]) + '</td><td class="n">wk ' + o[3] +
+            '</td><td class="n">wk ' + o[4] + "</td><td>" + status + (o[8] ? ' <span class="badge st-excess">expedited</span>' : "") + "</td></tr>";
+        }).join("")
+      : '<tr><td colspan="7" class="hint">No open purchase orders.</td></tr>';
+    const wipRows = wip.length
+      ? wip.map((o) => "<tr><td>" + o[1] + "</td><td>" + o[2] + '</td><td class="n">' + fmt(o[3]) + '</td><td class="n">wk ' + o[0] + '</td><td class="n">wk ' + o[5] + "</td></tr>").join("")
+      : '<tr><td colspan="5" class="hint">No work in progress.</td></tr>';
+    $("w-pos").innerHTML = '<div class="pbhead"><h2>Position at the end of week ' + week + "</h2><p>Safety stock is re-sized every 13 weeks from the last 26 weeks of forecast error (σ) and the replenishment time it must cover, and raised 50% for 10 weeks after a stock-out.</p></div>" +
+      '<div class="dtable"><table><thead><tr><th>Item</th><th>On hand</th><th>Backlog</th><th>Safety stock</th><th>vs SS</th><th>Cover wk</th><th>Open POs</th><th>WIP</th><th>Status</th><th>How SS was set</th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
+      '<div class="wgrid"><div><h3 class="wh3">Open purchase orders (' + open.length + ')</h3><p class="hint">Placed and not yet received. The data has no ship date, so open and in-transit orders are one bucket.</p>' +
+      '<div class="dtable"><table><thead><tr><th>PO</th><th>Item</th><th>Supplier</th><th>Qty</th><th>Placed</th><th>Promised</th><th>Status</th></tr></thead><tbody>' + poRows + "</tbody></table></div></div>" +
+      '<div><h3 class="wh3">Work in progress (' + wip.length + ' orders)</h3><p class="hint">Production orders started and not yet completed (planned quantity).</p>' +
+      '<div class="dtable"><table><thead><tr><th>Item</th><th>Line</th><th>Qty</th><th>Started</th><th>Due</th></tr></thead><tbody>' + wipRows + "</tbody></table></div></div></div>";
+  }
+
+  // 5. planning KPIs: this week and the trailing 13 weeks
+  function planAcc(k, measure, lag, a, b) {
+    const m = k.plan[measure] && k.plan[measure][lag];
+    if (!m) return { acc: null, bias: null };
+    let e = 0, ac = 0, pl = 0;
+    for (let j = a; j <= b; j++) if (m.err[j] != null) { e += m.err[j]; ac += m.actual[j]; pl += m.planned[j]; }
+    return ac > 0 ? { acc: 1 - e / ac, bias: pl / ac } : { acc: null, bias: null };
+  }
+
+  function renderWeekKpis(d, wk, i) {
+    const k = wk.k, a = Math.max(0, i - TRAIL + 1), ranges = [[i, i], [a, i]];
+    const skus = Object.keys(d.skus), fin = skus.filter((s) => d.skus[s].type === "finished"), made = skus.filter((s) => d.skus[s].make_or_buy === "make");
+    const col = (field, list) => addArr(list.map((s) => k.sku[s] && k.sku[s][field]));
+    const sups = Object.keys(k.sup), supSum = (f) => addArr(sups.map((s) => k.sup[s][f]));
+    const lines = Object.keys(k.line).sort();
+    const dem = addArr(fin.map((s) => d.skus[s].series.demand));
+    const P = (v) => (v == null ? "–" : pct(v, 1)), B = (v) => (v == null ? "–" : v.toFixed(2)), N = (v) => fmt(v);
+    const N1 = (v) => (v == null ? "–" : fmt(v, 1)), M = (v) => (v == null ? "–" : money(v));
+    const ofN = (v) => (v == null ? "–" : fmt(v, dig(v)) + " of " + skus.length);
+    const row = (label, f, show, help) => '<tr><th scope="row">' + label + (help ? ' <span class="hint">' + help + "</span>" : "") + "</th>" +
+      ranges.map(([x, y]) => '<td class="n">' + show(f(x, y)) + "</td>").join("") + "</tr>";
+    const accRows = (label, measure, lag, help) => row(label + ": accuracy", (x, y) => planAcc(k, measure, lag, x, y).acc, P, help) +
+      row(label + ": bias", (x, y) => planAcc(k, measure, lag, x, y).bias, B, "planned ÷ actual");
+    const table = (title, rows) => '<div class="kpanel"><h3 class="wh3">' + title + '</h3><div class="dtable"><table class="kt"><thead><tr><th>KPI</th><th>Week ' + d.weeks[i] +
+      "</th><th>Last " + (i - a + 1) + " wk</th></tr></thead><tbody>" + rows + "</tbody></table></div></div>";
+    const onTime = col("on_time", fin), missed = col("missed", fin);
+    const demand = table("Demand planning",
+      accRows("DP forecast, 4 wk ahead", "demand_forecast", "4") + accRows("S&OP consensus, 4 wk ahead", "consensus_plan", "4") +
+      row("Fill rate (pumps)", (x, y) => ratioR(onTime, dem, x, y), P, "shipped on time ÷ demand") +
+      row("Missed demand", (x, y) => sumR(missed, x, y)[0], N, "pcs to backlog"));
+    const supply = table("Supply planning",
+      row("Supplier OTIF", (x, y) => ratioR(supSum("otif"), supSum("recv"), x, y), P, "of orders received") +
+      row("Delivered in full", (x, y) => ratioR(supSum("in_full"), supSum("recv"), x, y), P) +
+      row("Avg delay vs promise", (x, y) => ratioR(supSum("delay"), supSum("recv"), x, y), N1, "weeks") +
+      accRows("Receipts vs plan, 1 wk ahead", "receipts_bought", "1", "bought parts") +
+      accRows("Part requirement, 4 wk ahead", "part_requirement", "4", "MRP vs use") +
+      row("Open PO value", (x, y) => avgR(supSum("open_value"), x, y), M, "average") +
+      row("Expedites", (x, y) => sumR(supSum("expedites"), x, y)[0], N) +
+      row("Expedite cost", (x, y) => sumR(supSum("exp_cost"), x, y)[0], M));
+    const lowCover = (x, y) => {
+      let best = null;
+      skus.forEach((s) => { const c = avgR(d.skus[s].series.cover, x, y); if (c != null && (best == null || c < best[1])) best = [s, c]; });
+      return best;
+    };
+    const oldest = (x, y) => { let m = 0; for (let j = x; j <= y; j++) fin.forEach((s) => { const v = k.sku[s].backlog_age[j]; if (v > m) m = v; }); return m; };
+    const inventory = table("Inventory planning",
+      row("Items below safety stock", (x, y) => avgR(col("below", skus), x, y), ofN, "average count") +
+      row("Items stocked out", (x, y) => avgR(col("stockout", skus), x, y), ofN, "average count") +
+      row("Inventory value", (x, y) => avgR(col("value", skus), x, y), M, "average") +
+      row("Excess value", (x, y) => avgR(col("excess_value", skus), x, y), M, "above 1.5 × (SS + 1 wk of use)") +
+      row("Lowest cover", lowCover, (v) => (v ? v[0] + " · " + fmt(v[1], 1) + " wk" : "–")) +
+      row("Oldest pump backlog", oldest, (v) => fmt(v) + " wk"));
+    const production = table("Production planning",
+      accRows("Schedule adherence, 1 wk ahead", "production", "1", "started vs planned starts") +
+      accRows("Output vs plan, 1 wk ahead", "receipts_made", "1", "completed vs planned") +
+      row("Plan attainment", (x, y) => ratioR(col("p_good", made), col("p_plan", made), x, y), P, "good ÷ planned") +
+      row("Scrap rate", (x, y) => ratioR(col("p_scrap", made), col("p_started", made), x, y), P) +
+      lines.map((l) => row(l + " utilisation", (x, y) => avgR(k.line[l].util, x, y), P, "of available") +
+        row(l + " bottleneck / outage / overtime", (x, y) => [sumR(k.line[l].bottleneck, x, y)[0], sumR(k.line[l].outage, x, y)[0], sumR(k.line[l].overtime, x, y)[0]],
+          (v) => v.join(" / "), "weeks")).join(""));
+    $("w-kpi").innerHTML = '<div class="pbhead"><h2>Planning KPIs</h2><p>The selected week and the trailing ' + TRAIL +
+      " weeks. Accuracy = 1 − Σ|planned − actual| ÷ Σ actual, for the plan made 1 or 4 weeks earlier; bias above 1 = planned more than happened.</p></div>" +
+      '<div class="kgrid">' + demand + supply + inventory + production + "</div>";
+  }
+
+  function setTab(tab) {
+    state.tab = tab;
+    TABS.forEach((x) => { $("tab-" + x).setAttribute("aria-selected", tab === x); $("view-" + x).hidden = tab !== x; });
+    if (tab === "net") fitStage();
+    render();
+  }
+
+  // ------------------------------------------------------------------ interaction
+  function selectNode(id) { state.node = id; renderCards(D(), state.i); renderLines(D(), state.i); renderDetail(); }
+  function setWeek(i) { state.i = Math.max(0, Math.min(D().weeks.length - 1, i)); render(); }
+  function stop() { if (state.timer) { clearInterval(state.timer); state.timer = null; $("play").textContent = "Play"; } }
+  function play() {
+    if (state.timer) return stop();
+    $("play").textContent = "Pause";
+    state.timer = setInterval(() => { if (state.i >= D().weeks.length - 1) return stop(); setWeek(state.i + 1); }, 650);
+  }
+  function setSeed(k) {
+    state.seed = k; $("seed").value = k;
+    $("seed-note").textContent = SEEDS[k].note;
+    if (!D().skus[pstate.sku]) pstate.sku = Object.keys(D().skus)[0];
+    if (!D().skus[wstate.sku]) wstate.sku = Object.keys(D().skus)[0];
+    if (!D().skus[wstate.sdSku]) wstate.sdSku = Object.keys(D().skus)[0];
+    buildStage(); buildStrip(); buildPlansControls(); buildWeekControls(); setWeek(Math.min(state.i, D().weeks.length - 1));
+  }
+  function init() {
+    $("seed").innerHTML = SEEDS.map((s, k) => '<option value="' + k + '">' + esc(s.label) + "</option>").join("");
+    $("seed").addEventListener("change", (e) => { stop(); setSeed(Number(e.target.value)); });
+    $("week").max = D().weeks.length - 1;
+    $("week").addEventListener("input", (e) => { stop(); setWeek(Number(e.target.value)); });
+    $("prev").addEventListener("click", () => { stop(); setWeek(state.i - 1); });
+    $("next").addEventListener("click", () => { stop(); setWeek(state.i + 1); });
+    $("play").addEventListener("click", play);
+    $("strip").addEventListener("click", (e) => {
+      const svg = $("strip"), r = svg.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * Number(svg.dataset.w) - Number(svg.dataset.left);
+      if (x >= 0) { stop(); setWeek(Math.floor(x / 3)); }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;   // the slider handles its own arrows
+      if (e.key === "ArrowLeft") { stop(); setWeek(state.i - 1); e.preventDefault(); }
+      if (e.key === "ArrowRight") { stop(); setWeek(state.i + 1); e.preventDefault(); }
+    });
+    window.addEventListener("resize", fitStage);
+    $("tab-net").addEventListener("click", () => setTab("net"));
+    $("tab-plans").addEventListener("click", () => setTab("plans"));
+    $("tab-week").addEventListener("click", () => setTab("week"));
+    const pickSku = (e) => { const b = e.target.closest("[data-sku]"); if (!b) return; wstate.sku = b.dataset.sku; buildWeekControls(); renderWeek(); };
+    $("w-sku").addEventListener("click", pickSku);
+    $("w-supply").addEventListener("click", pickSku);
+    $("w-sd").addEventListener("click", (e) => {
+      const a = e.target.closest("[data-sd-sku]"), b = e.target.closest("[data-sd-basis]");
+      if (a) wstate.sdSku = a.dataset.sdSku; else if (b) wstate.sdBasis = b.dataset.sdBasis; else return;
+      renderWeek();
+    });
+    $("w-hind").addEventListener("change", (e) => { wstate.hindsight = e.target.checked; renderWeek(); });
+    $("p-sku").addEventListener("click", (e) => { const b = e.target.closest("[data-sku]"); if (!b) return; pstate.sku = b.dataset.sku; buildPlansControls(); renderPlans(); });
+    $("p-lag").addEventListener("click", (e) => { const b = e.target.closest("[data-lag]"); if (!b) return; pstate.lag = Number(b.dataset.lag); buildPlansControls(); renderPlans(); });
+    $("p-window").addEventListener("change", (e) => { pstate.window = e.target.value; renderPlans(); });
+    $("foot").textContent = PAYLOAD.note;
+    const m = /^#(?:(plans|week)-)?s(\d+)-w(\d+)$/.exec(location.hash || "");
+    let seed = 0, week = 31;
+    if (m && SEEDS[Number(m[2])]) { seed = Number(m[2]); week = Number(m[3]); }
+    if (m && m[1]) { state.tab = m[1]; TABS.forEach((x) => { $("tab-" + x).setAttribute("aria-selected", x === m[1]); $("view-" + x).hidden = x !== m[1]; }); }
+    state.i = Math.max(0, SEEDS[seed].data.weeks.indexOf(week));
+    setSeed(seed);
+  }
+  init();
+})();
+</script>

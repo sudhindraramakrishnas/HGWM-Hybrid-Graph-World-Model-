@@ -1,0 +1,21 @@
+supplier,supplies_name,supplies_sku,nominal_lt_wk,order_cost
+S1,Steel,G,4,2000
+S2,Copper,-,3,1500
+S3,Bearings,-,6,1800
+S4,Motor,D,5,2000
+S5,Seal kit,E,2,1200
+S6,Gaskets,-,2,1000
+S7,Misc part 7,-,4,1500
+S8,Misc part 8,-,2,1500
+S9,Misc part 9,-,2,1500
+S10,Misc part 10,-,4,1500
+S11,Misc part 11,-,3,1500
+S12,Misc part 12,-,2,1500
+S13,Misc part 13,-,2,1500
+S14,Misc part 14,-,2,1500
+S15,Misc part 15,-,4,1500
+S16,Misc part 16,-,2,1500
+S17,Misc part 17,-,4,1500
+S18,Misc part 18,-,4,1500
+S19,Misc part 19,-,4,1500
+S20,Misc part 20,-,2,1500

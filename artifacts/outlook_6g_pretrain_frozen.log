@@ -1,0 +1,74 @@
+Training ['seed_0', 'seed_1', 'seed_2'] | scoring ['seed_3', 'seed_4', 'seed_5', 'seed_6', 'seed_7'] | scored weeks 1070 | episode cells 1179, G2 cells 238
+  history member 0 pre-training: {'loaded': 'artifacts\\outlook_6g_pretrain\\pretrain\\history\\member_0.pt'}
+  history member 0 (pre-trained + frozen fine-tune): best epoch 265, 270s
+  history member 1 pre-training: {'loaded': 'artifacts\\outlook_6g_pretrain\\pretrain\\history\\member_1.pt'}
+  history member 1 (pre-trained + frozen fine-tune): best epoch 297, 285s
+  history member 2 pre-training: {'loaded': 'artifacts\\outlook_6g_pretrain\\pretrain\\history\\member_2.pt'}
+  history member 2 (pre-trained + frozen fine-tune): best epoch 233, 254s
+  snapshot member 0 pre-training: {'loaded': 'artifacts\\outlook_6g_pretrain\\pretrain\\snapshot\\member_0.pt'}
+  snapshot member 0 (pre-trained + frozen fine-tune): best epoch 279, 270s
+  snapshot member 1 pre-training: {'loaded': 'artifacts\\outlook_6g_pretrain\\pretrain\\snapshot\\member_1.pt'}
+  snapshot member 1 (pre-trained + frozen fine-tune): best epoch 277, 302s
+  snapshot member 2 pre-training: {'loaded': 'artifacts\\outlook_6g_pretrain\\pretrain\\snapshot\\member_2.pt'}
+  snapshot member 2 (pre-trained + frozen fine-tune): best epoch 269, 377s
+
+== Outlook, held-out seeds: loss relative to the history rule (1.0 = rule; lower is better)
+column | group | n | history | snapshot | constant | forecast | MAE/Brier history / snapshot / rule
+dem_l1        | G3 | 10700 | 0.926 | 0.937 | 0.948 | 0.948 | 0.416 / 0.421 / 0.448
+dem_4w        | G3 | 10700 | 0.881 | 0.896 | 0.917 | 0.915 | 0.313 / 0.319 / 0.351
+disp_cancel   | G4 |   545 | 0.655 | 0.672 | 0.721 |   -   | 0.212 / 0.220 / 0.271
+disp_lump     | G4 |   545 | 0.733 | 0.756 | 0.852 |   -   | 0.120 / 0.119 / 0.157
+bl_cleared    | G4 |   902 | 0.493 | 0.458 | 0.716 |   -   | 0.315 / 0.296 / 0.446
+lot_late      | G5 |  8556 | 0.721 | 0.705 | 0.858 |   -   | 0.083 / 0.086 / 0.092
+ss_boost      | G6 | 35310 | 1.822 | 1.587 | 3.187 |   -   | 0.079 / 0.067 / 0.032
+sop_raise     | G6 |  9850 | 0.435 | 0.433 | 0.438 |   -   | 0.155 / 0.155 / 0.273
+sop_trim      | G6 |  9850 | 0.495 | 0.487 | 0.622 |   -   | 0.011 / 0.011 / 0.022
+sop_realloc   | G6 |  9850 | 0.521 | 0.514 | 0.619 |   -   | 0.008 / 0.008 / 0.017
+sop_expedite  | G6 | 14775 | 0.467 | 0.463 | 0.514 |   -   | 0.092 / 0.091 / 0.162
+attain        | G7 | 33495 | 0.527 | 0.524 | 0.618 |   -   | 0.198 / 0.196 / 0.295
+line_attain   | G5 |  4280 | 0.594 | 0.554 | 0.724 |   -   | 0.075 / 0.072 / 0.091
+sop_overtime  | G6 |  3940 | 0.561 | 0.546 | 0.547 |   -   | 0.073 / 0.072 / 0.123
+late_share    | G1 | 12249 | 0.729 | 0.699 | 0.799 |   -   | 0.179 / 0.173 / 0.183
+delay         | G1 | 12249 | 0.744 | 0.747 | 0.855 |   -   | 0.327 / 0.329 / 0.400
+short_share   | G1 | 12249 | 0.792 | 0.796 | 0.830 |   -   | 0.110 / 0.112 / 0.111
+
+== all suppliers, windows in sub-supplier episode weeks (+4 after) - late_share (n = 1162, actual mean 0.285)
+  history   loss vs rule 0.817  MAE 0.290  mean predicted 0.142
+  snapshot  loss vs rule 0.785  MAE 0.287  mean predicted 0.150
+  rule      loss vs rule 1.000  MAE 0.299  mean predicted 0.120
+  constant  loss vs rule 0.865  MAE 0.304  mean predicted 0.130
+
+== all suppliers, windows in sub-supplier episode weeks (+4 after) - delay (n = 1162, actual mean 0.220)
+  history   loss vs rule 0.780  MAE 0.502  mean predicted -0.005
+  snapshot  loss vs rule 0.759  MAE 0.501  mean predicted 0.005
+  rule      loss vs rule 1.000  MAE 0.582  mean predicted -0.066
+  constant  loss vs rule 0.822  MAE 0.481  mean predicted -0.006
+
+== all suppliers, windows in sub-supplier episode weeks (+4 after) - short_share (n = 1162, actual mean 0.209)
+  history   loss vs rule 0.850  MAE 0.232  mean predicted 0.082
+  snapshot  loss vs rule 0.840  MAE 0.231  mean predicted 0.081
+  rule      loss vs rule 1.000  MAE 0.251  mean predicted 0.129
+  constant  loss vs rule 0.876  MAE 0.231  mean predicted 0.065
+
+== G2: follower suppliers, before their own record shows the episode - late_share (n = 234, actual mean 0.144)
+  history   loss vs rule 0.794  MAE 0.183  mean predicted 0.101
+  snapshot  loss vs rule 0.716  MAE 0.181  mean predicted 0.109
+  rule      loss vs rule 1.000  MAE 0.174  mean predicted 0.076
+  constant  loss vs rule 0.842  MAE 0.208  mean predicted 0.130
+
+== G2: follower suppliers, before their own record shows the episode - delay (n = 234, actual mean -0.012)
+  history   loss vs rule 0.697  MAE 0.309  mean predicted -0.068
+  snapshot  loss vs rule 0.663  MAE 0.306  mean predicted -0.039
+  rule      loss vs rule 1.000  MAE 0.403  mean predicted -0.147
+  constant  loss vs rule 0.730  MAE 0.288  mean predicted -0.006
+
+== G2: follower suppliers, before their own record shows the episode - short_share (n = 234, actual mean 0.053)
+  history   loss vs rule 0.436  MAE 0.098  mean predicted 0.066
+  snapshot  loss vs rule 0.440  MAE 0.101  mean predicted 0.070
+  rule      loss vs rule 1.000  MAE 0.109  mean predicted 0.097
+  constant  loss vs rule 0.433  MAE 0.103  mean predicted 0.065
+
+== 6F operators, held-out seeds (ensemble)
+  history   allocation units 1.627 | allocation units, rationed 9.729 | production units 1.189 | yield units 1.388 | fill units 38.567 | delay log loss 0.636 | P(late) Brier 0.117 | P(late) AUC 0.734
+  snapshot  allocation units 1.650 | allocation units, rationed 9.869 | production units 1.169 | yield units 1.386 | fill units 38.567 | delay log loss 0.640 | P(late) Brier 0.118 | P(late) AUC 0.734
+Wrote artifacts\outlook_6g_pretrain\report_6g.json

@@ -1,0 +1,11 @@
+parent_sku,child_sku,qty_per
+A,C,1
+A,D,1
+A,E,1
+A,F,1
+B,C,1
+B,D,1
+B,E,1
+B,F,1
+C,G,2
+F,G,1

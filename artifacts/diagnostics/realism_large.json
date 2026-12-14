@@ -1,0 +1,296 @@
+{
+  "targets": {
+    "util_peak_p95": [
+      0.85,
+      0.97
+    ],
+    "fill_rate": [
+      0.9,
+      0.97
+    ],
+    "supplier_otif": [
+      0.75,
+      0.9
+    ],
+    "forecast_accuracy_1wk": [
+      0.5,
+      0.7
+    ],
+    "rationed_share": [
+      0.1,
+      null
+    ]
+  },
+  "seeds": {
+    "seed_0": {
+      "lines": {
+        "Line1": {
+          "mean": 0.557,
+          "p95": 0.917,
+          "weeks_ge_98": 0
+        },
+        "Line2": {
+          "mean": 0.531,
+          "p95": 0.904,
+          "weeks_ge_98": 0
+        },
+        "Line3": {
+          "mean": 0.506,
+          "p95": 0.918,
+          "weeks_ge_98": 0
+        },
+        "Line4": {
+          "mean": 0.522,
+          "p95": 0.903,
+          "weeks_ge_98": 0
+        }
+      },
+      "util_peak_p95": 0.911,
+      "fill_rate": 0.9216,
+      "supplier_otif_by_supplier": {
+        "S1": 0.819,
+        "S10": 0.827,
+        "S11": 0.815,
+        "S12": 0.868,
+        "S2": 0.829,
+        "S3": 0.794,
+        "S4": 0.685,
+        "S5": 0.755,
+        "S6": 0.736,
+        "S7": 0.821,
+        "S8": 0.869,
+        "S9": 0.766
+      },
+      "supplier_otif": 0.787,
+      "forecast_accuracy_by_sku": {
+        "A": 0.595,
+        "A2": 0.613,
+        "A3": 0.582,
+        "A4": 0.556,
+        "A5": 0.573,
+        "A6": 0.496,
+        "B": 0.551,
+        "B2": 0.56,
+        "B3": 0.553,
+        "B4": 0.482
+      },
+      "forecast_accuracy_1wk": 0.556,
+      "rationed_share": 0.1305,
+      "rationed_rows": 575,
+      "binding_materials": {
+        "Z": 73,
+        "M2": 49,
+        "X": 48,
+        "F1": 38,
+        "M1": 36,
+        "L": 32,
+        "C2": 31,
+        "W": 30,
+        "H": 25,
+        "C1": 24,
+        "G": 23,
+        "P": 22,
+        "K1": 21,
+        "R2": 18,
+        "D": 18,
+        "F2": 16,
+        "E": 16,
+        "N": 14,
+        "E2": 14,
+        "C3": 13,
+        "Y": 6,
+        "R1": 4,
+        "Q": 4
+      },
+      "shared_parts": [
+        "C1",
+        "C2",
+        "C3",
+        "D",
+        "E",
+        "E2",
+        "F1",
+        "F2",
+        "G",
+        "H",
+        "K1",
+        "L",
+        "M1",
+        "M2",
+        "P",
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "shared_parts_never_binding": [],
+      "lines_never_at_98": [
+        "Line1",
+        "Line2",
+        "Line3",
+        "Line4"
+      ],
+      "multi_part_suppliers": {
+        "S4": [
+          "D",
+          "L"
+        ],
+        "S5": [
+          "E",
+          "E2"
+        ],
+        "S6": [
+          "R1",
+          "R2"
+        ]
+      },
+      "items": 33,
+      "finished": 10
+    },
+    "seed_1": {
+      "lines": {
+        "Line1": {
+          "mean": 0.556,
+          "p95": 0.919,
+          "weeks_ge_98": 0
+        },
+        "Line2": {
+          "mean": 0.529,
+          "p95": 0.909,
+          "weeks_ge_98": 0
+        },
+        "Line3": {
+          "mean": 0.496,
+          "p95": 0.92,
+          "weeks_ge_98": 0
+        },
+        "Line4": {
+          "mean": 0.508,
+          "p95": 0.891,
+          "weeks_ge_98": 0
+        }
+      },
+      "util_peak_p95": 0.91,
+      "fill_rate": 0.9413,
+      "supplier_otif_by_supplier": {
+        "S1": 0.875,
+        "S10": 0.886,
+        "S11": 0.844,
+        "S12": 0.791,
+        "S2": 0.806,
+        "S3": 0.854,
+        "S4": 0.825,
+        "S5": 0.815,
+        "S6": 0.841,
+        "S7": 0.887,
+        "S8": 0.862,
+        "S9": 0.833
+      },
+      "supplier_otif": 0.842,
+      "forecast_accuracy_by_sku": {
+        "A": 0.628,
+        "A2": 0.615,
+        "A3": 0.59,
+        "A4": 0.529,
+        "A5": 0.605,
+        "A6": 0.452,
+        "B": 0.65,
+        "B2": 0.582,
+        "B3": 0.581,
+        "B4": 0.541
+      },
+      "forecast_accuracy_1wk": 0.577,
+      "rationed_share": 0.095,
+      "rationed_rows": 421,
+      "binding_materials": {
+        "F1": 49,
+        "Y": 45,
+        "M1": 35,
+        "W": 33,
+        "G": 33,
+        "C1": 26,
+        "F2": 20,
+        "P": 20,
+        "K1": 17,
+        "L": 16,
+        "M2": 14,
+        "C3": 13,
+        "H": 13,
+        "C2": 12,
+        "N": 12,
+        "Z": 12,
+        "E": 10,
+        "D": 9,
+        "X": 9,
+        "R1": 8,
+        "R2": 6,
+        "Q": 5,
+        "E2": 4
+      },
+      "shared_parts": [
+        "C1",
+        "C2",
+        "C3",
+        "D",
+        "E",
+        "E2",
+        "F1",
+        "F2",
+        "G",
+        "H",
+        "K1",
+        "L",
+        "M1",
+        "M2",
+        "P",
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "shared_parts_never_binding": [],
+      "lines_never_at_98": [
+        "Line1",
+        "Line2",
+        "Line3",
+        "Line4"
+      ],
+      "multi_part_suppliers": {
+        "S4": [
+          "D",
+          "L"
+        ],
+        "S5": [
+          "E",
+          "E2"
+        ],
+        "S6": [
+          "R1",
+          "R2"
+        ]
+      },
+      "items": 33,
+      "finished": 10
+    }
+  },
+  "checks": {
+    "seed_0": {
+      "util_peak_p95": true,
+      "fill_rate": true,
+      "supplier_otif": true,
+      "forecast_accuracy_1wk": true,
+      "rationed_share": true,
+      "every_shared_part_binds": true,
+      "every_line_hits_98": false
+    },
+    "seed_1": {
+      "util_peak_p95": true,
+      "fill_rate": true,
+      "supplier_otif": true,
+      "forecast_accuracy_1wk": true,
+      "rationed_share": false,
+      "every_shared_part_binds": true,
+      "every_line_hits_98": false
+    }
+  }
+}

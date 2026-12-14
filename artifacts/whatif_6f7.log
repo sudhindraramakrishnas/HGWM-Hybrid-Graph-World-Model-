@@ -1,0 +1,69 @@
+E:\Conda\recon\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  seed_3 line2_outage t0=52: 39s
+  seed_3 line2_outage t0=141: 27s
+  seed_3 line2_outage t0=192: 37s
+  seed_3 s4_late t0=69: 37s
+  seed_3 s4_late t0=118: 24s
+  seed_3 s4_late t0=183: 36s
+  seed_3 agri_spike t0=67: 39s
+  seed_3 agri_spike t0=127: 34s
+  seed_3 agri_spike t0=186: 45s
+seed_3: 320s
+  seed_4 line2_outage t0=53: 56s
+  seed_4 line2_outage t0=141: 67s
+  seed_4 line2_outage t0=192: 42s
+  seed_4 s4_late t0=88: 41s
+  seed_4 s4_late t0=99: 41s
+  seed_4 s4_late t0=185: 43s
+  seed_4 agri_spike t0=69: 42s
+  seed_4 agri_spike t0=127: 28s
+  seed_4 agri_spike t0=185: 31s
+seed_4: 395s
+  seed_5 line2_outage t0=87: 33s
+  seed_5 line2_outage t0=141: 28s
+  seed_5 line2_outage t0=192: 27s
+  seed_5 s4_late t0=67: 28s
+  seed_5 s4_late t0=155: 28s
+  seed_5 s4_late t0=185: 27s
+  seed_5 agri_spike t0=71: 27s
+  seed_5 agri_spike t0=127: 27s
+  seed_5 agri_spike t0=185: 28s
+seed_5: 255s
+  seed_6 line2_outage t0=52: 33s
+  seed_6 line2_outage t0=141: 27s
+  seed_6 line2_outage t0=192: 27s
+  seed_6 s4_late t0=99: 27s
+  seed_6 s4_late t0=148: 27s
+  seed_6 s4_late t0=185: 27s
+  seed_6 agri_spike t0=69: 30s
+  seed_6 agri_spike t0=127: 28s
+  seed_6 agri_spike t0=181: 27s
+seed_6: 256s
+  seed_7 line2_outage t0=87: 32s
+  seed_7 line2_outage t0=141: 27s
+  seed_7 line2_outage t0=192: 27s
+  seed_7 s4_late t0=40: 27s
+  seed_7 s4_late t0=71: 27s
+  seed_7 s4_late t0=199: 27s
+  seed_7 agri_spike t0=69: 26s
+  seed_7 agri_spike t0=125: 27s
+  seed_7 agri_spike t0=185: 27s
+seed_7: 250s
+
+agri_spike  (accepted: True)
+  A      primary: dir 0.93 band 0.79 size 0.93 slope 0.86 peak±1 1.00 (214 cells) | all: dir 0.88 band 0.37 (5796 cells) | total gen 4495 model(a) 4455 frozen(b) 4250
+  rule   primary: dir 0.90 band 0.75 size 0.92 slope 0.88 peak±1 1.00 (214 cells) | all: dir 0.89 band 0.34 (5796 cells) | total gen 4495 model(a) 4547 frozen(b) 4413
+  world  primary: dir 0.97 band 0.89 size 0.92 slope 0.83 peak±1 1.00 (214 cells) | all: dir 0.90 band 0.83 (5796 cells) | total gen 4495 model(a) 4371 frozen(b) 4124
+
+line2_outage  (accepted: True)
+  A      primary: dir 0.97 band 0.11 size 0.98 slope 0.85 peak±1 1.00 (282 cells) | all: dir 0.77 band 0.25 (2398 cells) | total gen 2412 model(a) 2438 frozen(b) -2774
+  rule   primary: dir 0.96 band 0.27 size 1.02 slope 0.91 peak±1 0.92 (282 cells) | all: dir 0.73 band 0.20 (2398 cells) | total gen 2412 model(a) 3572 frozen(b) -3558
+  world  primary: dir 0.98 band 0.81 size 0.93 slope 0.82 peak±1 0.85 (282 cells) | all: dir 0.83 band 0.52 (2398 cells) | total gen 2412 model(a) 2481 frozen(b) -2666
+
+s4_late  (accepted: True)
+  A      primary: dir 1.00 band 0.21 size 0.72 slope 0.63 peak±1 0.93 (33 cells) | all: dir 0.90 band 0.34 (293 cells) | total gen -20080 model(a) -14990 frozen(b) -15048
+  rule   primary: dir 0.79 band 0.79 size 0.97 slope 0.85 peak±1 0.87 (33 cells) | all: dir 0.78 band 0.41 (293 cells) | total gen -20080 model(a) -16015 frozen(b) -16130
+  world  primary: dir 0.97 band 0.91 size 0.68 slope 0.59 peak±1 0.87 (33 cells) | all: dir 0.94 band 0.68 (293 cells) | total gen -20080 model(a) -14708 frozen(b) -14763
+
+Wrote artifacts\whatif_6f7\whatif_report.json

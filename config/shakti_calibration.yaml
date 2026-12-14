@@ -1,0 +1,62 @@
+# Public figures for Shakti Pumps (India) Ltd used to SHAPE synthetic demand.
+#
+# Only shapes are taken from here: growth trend, year-to-year swings and quarterly
+# seasonality. Absolute volumes come from config/data_gen.yaml (pilot scale).
+# Shakti does not publish weekly or per-product unit sales; revenue is a proxy.
+#
+# Units: Rs million, consolidated revenue from operations. Indian fiscal year
+# FYyy runs April (yy-1) to March (yy).
+
+sources:
+  q4fy23_release: "https://shaktipumps.com/wp-content/uploads/2025/07/Result_Release_Q4FY23_Shakti_Pumps_India_Limited.pdf"
+  q1fy26_presentation: "https://shaktipumps.com/wp-content/uploads/2025/11/Investor-Presentation-Shakti-Pumps-India-Limited-Q1-02.08.2025.pdf"
+  q3fy26_presentation: "https://shaktipumps.com/wp-content/uploads/2026/02/Investor-Presentation.pdf"
+  q1fy23_business_standard: "https://www.business-standard.com/amp/article/news-cm/shakti-pumps-q1-pat-surges-20-yoy-to-rs-8-74-cr-122071400539_1.html"
+  q4fy24_kotak_neo: "https://www.kotakneo.com/financial-results/shakti-pumps-india-ltd-q4fy25-results/"
+  q1q2fy27_press: "https://powerpeakdigest.com/shakti-pumps-h1-fy27-revenue-solar-pump-growth/"
+
+# Fiscal years of the synthetic history (week 1 = first week of FY22).
+window: [FY22, FY23, FY24, FY25, FY26]
+
+# Customer-wise revenue (Q3FY26 deck, "Customer-wise revenue" chart, FY21-FY25).
+# Chart labels were mapped to segments so that each year sums to the reported
+# total (FY22-FY25 exact; FY21 within 0.1%).
+#   govt   = customers under government projects (PM-KUSUM solar pumps)
+#   export = export customers
+#   other  = industrial / OEM / retail
+annual_by_customer:
+  FY21: {govt: 5420, export: 1800, other: 2070}
+  FY22: {govt: 8148, export: 1851, other: 1786}
+  FY23: {govt: 6453, export: 2348, other: 876}
+  FY24: {govt: 9451, export: 2861, other: 1395}
+  FY25: {govt: 19386, export: 4368, other: 1408}
+  # ESTIMATE: 9M FY26 revenue 18,398 (reported) + Q4FY26 estimate 7,000 (management
+  # guided "highest revenue quarter ever"; highest so far 6,663). Export from 9M run
+  # rate (3,070 -> ~4,100); other assumed ~1,700; govt = remainder.
+  FY26: {govt: 19598, export: 4100, other: 1700}
+
+estimated_years: [FY26]
+
+# Synthetic SKU <- revenue segment(s) whose shape it follows.
+#   A (conventional pump, steady)  <- export + other
+#   B (solar pump, tender-driven)  <- govt
+segment_map:
+  A: [export, other]
+  B: [govt]
+
+# Quarterly revenue from operations (Q1 = Apr-Jun ... Q4 = Jan-Mar).
+quarterly_total:
+  FY22: {annual: 11785, Q4: 3846}                                # Q4FY23 release
+  FY23: {annual: 9677, Q1: 2545, Q2: 2163, Q3: 3142, Q4: 1827}   # Q2 derived = annual - Q1 - Q3 - Q4
+  FY24: {annual: 13707, Q4: 6093}                                # Kotak Neo
+  FY25: {annual: 25162, Q1: 5676, Q2: 6345, Q3: 6488, Q4: 6653}  # Q2 = 9M - Q1 - Q3; Q4 = FY - 9M
+  FY26: {annual: 25398, Q1: 6225, Q2: 6663, Q3: 5510, Q4: 7000}  # Q2 = 9M - Q1 - Q3; Q4 ESTIMATE
+
+# FY23 is excluded from seasonality: Shakti stopped accepting new solar orders on
+# raw-material pricing and Q4FY23 collapsed (Q4FY23 release) — not a seasonal effect.
+seasonality_exclude: [FY23]
+
+# ASSUMPTION (industry pattern, not from Shakti filings): monthly demand shape for
+# conventional agricultural pumps — pre-summer/pre-kharif peak (Apr-May), monsoon
+# trough (Jul-Sep), pre-rabi pickup (Oct-Nov). Order Apr..Mar; mean = 1.
+agri_monthly_factors: [1.10, 1.15, 1.00, 0.85, 0.80, 0.88, 1.05, 1.10, 1.02, 0.98, 1.00, 1.07]

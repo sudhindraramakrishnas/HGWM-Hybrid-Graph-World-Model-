@@ -1,0 +1,15 @@
+node_id,node_type,name,stage
+ns_A,ns,Standard Pump,assembly
+ns_B,ns,Premium Pump,assembly
+ns_C,ns,Casting,manufacturing
+ns_D,ns,Motor,buy
+ns_E,ns,Seal kit,buy
+ns_F,ns,Impeller,manufacturing
+ns_G,ns,Steel bar,supplier
+res_Line1,res,Assembly,resource
+res_Line2,res,Manufacturing,resource
+sup_S1,sup,Steel,supplier
+sup_S4,sup,Motor,supplier
+sup_S5,sup,Seal kit,supplier
+dem_A,dem,Demand A,demand
+dem_B,dem,Demand B,demand

@@ -1,0 +1,44 @@
+E:\Conda\recon\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  seed_15: 120s
+  seed_16: 119s
+  seed_17: 119s
+  seed_18: 118s
+  seed_19: 119s
+
+backlog
+  h1: features-only 0.6u 10.5% cov 96% | rule 0.7u 12.0% | spec-compact-16 0.6u 11.1% cov 96% | spec-features-only 0.6u 11.3% cov 96%
+  h4: features-only 1.3u 25.3% cov 94% | rule 1.4u 26.1% | spec-compact-16 1.3u 24.0% cov 94% | spec-features-only 1.3u 23.9% cov 94%
+  h8: features-only 1.3u 36.7% cov 94% | rule 1.5u 42.2% | spec-compact-16 1.3u 34.4% cov 93% | spec-features-only 1.3u 35.5% cov 93%
+
+in_transit
+  h1: features-only 72.3u 9.4% cov 52% | rule 72.6u 9.4% | spec-compact-16 72.3u 9.4% cov 58% | spec-features-only 72.4u 9.4% cov 44%
+  h4: features-only 50.1u 6.5% cov 43% | rule 51.1u 6.6% | spec-compact-16 50.2u 6.5% cov 54% | spec-features-only 49.8u 6.4% cov 23%
+  h8: features-only 52.2u 6.6% cov 46% | rule 53.1u 6.8% | spec-compact-16 49.7u 6.3% cov 55% | spec-features-only 52.2u 6.6% cov 28%
+
+on_hand
+  h1: features-only 47.8u 9.0% cov 18% | rule 49.6u 9.4% | spec-compact-16 47.9u 9.1% cov 18% | spec-features-only 48.1u 9.1% cov 11%
+  h4: features-only 52.7u 9.9% cov 21% | rule 60.8u 11.4% | spec-compact-16 52.6u 9.9% cov 22% | spec-features-only 53.6u 10.0% cov 14%
+  h8: features-only 70.2u 13.1% cov 31% | rule 86.1u 16.1% | spec-compact-16 69.3u 13.0% cov 31% | spec-features-only 72.2u 13.5% cov 30%
+
+receipts
+  h1: features-only 63.4u 32.1% cov 90% | rule 63.4u 32.1% | spec-compact-16 63.4u 32.1% cov 90% | spec-features-only 63.4u 32.1% cov 90%
+  h4: features-only 67.6u 33.9% cov 59% | rule 67.7u 34.0% | spec-compact-16 67.9u 34.1% cov 62% | spec-features-only 66.9u 33.5% cov 56%
+  h8: features-only 66.4u 31.4% cov 60% | rule 68.7u 32.5% | spec-compact-16 66.9u 31.7% cov 64% | spec-features-only 68.3u 32.3% cov 53%
+
+shipped
+  h1: features-only 0.7u 1.0% cov 95% | rule 0.8u 1.1% | spec-compact-16 0.7u 1.0% cov 95% | spec-features-only 0.7u 1.0% cov 95%
+  h4: features-only 1.1u 1.5% cov 94% | rule 1.3u 1.8% | spec-compact-16 1.1u 1.6% cov 94% | spec-features-only 1.2u 1.6% cov 93%
+  h8: features-only 1.0u 1.5% cov 94% | rule 1.3u 1.8% | spec-compact-16 1.0u 1.4% cov 94% | spec-features-only 1.0u 1.5% cov 94%
+
+shipped_cum
+  h1: features-only 0.7u 1.0% cov 95% | rule 0.8u 1.1% | spec-compact-16 0.7u 1.0% cov 95% | spec-features-only 0.7u 1.0% cov 95%
+  h4: features-only 2.2u 0.8% cov 92% | rule 2.4u 0.8% | spec-compact-16 2.1u 0.7% cov 92% | spec-features-only 2.2u 0.8% cov 90%
+  h8: features-only 3.7u 0.6% cov 89% | rule 4.2u 0.7% | spec-compact-16 3.6u 0.6% cov 88% | spec-features-only 3.8u 0.7% cov 88%
+
+started
+  h1: features-only 5.2u 4.6% cov 20% | rule 6.7u 5.9% | spec-compact-16 5.3u 4.7% cov 21% | spec-features-only 5.5u 4.9% cov 13%
+  h4: features-only 4.9u 4.4% cov 21% | rule 6.5u 5.7% | spec-compact-16 5.0u 4.4% cov 22% | spec-features-only 5.1u 4.6% cov 14%
+  h8: features-only 4.9u 4.2% cov 23% | rule 6.6u 5.7% | spec-compact-16 4.9u 4.2% cov 24% | spec-features-only 5.3u 4.5% cov 18%
+
+Wrote artifacts\rollout_6e_E\backtest_report.json

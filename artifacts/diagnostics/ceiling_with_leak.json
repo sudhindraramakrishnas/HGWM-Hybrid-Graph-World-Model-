@@ -1,0 +1,148 @@
+{
+  "label": "with_leak",
+  "split": "validation",
+  "datasets": [
+    "seed_0",
+    "seed_1",
+    "seed_2",
+    "seed_3",
+    "seed_4",
+    "seed_5",
+    "seed_6",
+    "seed_7",
+    "seed_8",
+    "seed_9",
+    "seed_10",
+    "seed_11",
+    "seed_12",
+    "seed_13",
+    "seed_14",
+    "seed_15",
+    "seed_16",
+    "seed_17",
+    "seed_18",
+    "seed_19"
+  ],
+  "variants": {
+    "compact-16": {
+      "members": 5,
+      "allocation": {
+        "rows": 3045,
+        "model": 0.6754893623075291,
+        "baseline": 1.620195406383089,
+        "ceiling_full_information": 0.0,
+        "ceiling_priority_unknown": 0.31822660098522165,
+        "headroom_vs_priority_unknown": 0.2744019363913499
+      },
+      "allocation, rationed": {
+        "rows": 375,
+        "model": 5.484973621937136,
+        "baseline": 13.155986699830683,
+        "ceiling_full_information": 0.0,
+        "ceiling_priority_unknown": 2.584,
+        "headroom_vs_priority_unknown": 0.27440193639134985
+      },
+      "production": {
+        "rows": 3043,
+        "model": 1.6806950094940394,
+        "baseline": 2.478540426709729,
+        "ceiling": 1.4002628984554715,
+        "headroom": 0.26007414945630036
+      },
+      "yield": {
+        "rows": 3043,
+        "model": 1.7157057956218562,
+        "baseline": 1.7273497582966293,
+        "ceiling": 1.6878080841275058,
+        "headroom": 0.7055268164678422
+      },
+      "delay": {
+        "orders": 660,
+        "late_share": 0.12575757575757576,
+        "log_loss": {
+          "model": 0.6054539084434509,
+          "baseline_prior": 0.6217628892879393,
+          "ceiling_truth": 0.4735916282506244,
+          "headroom": 0.8899315512987286
+        },
+        "p_late_brier": {
+          "model": 0.10523143566590543,
+          "baseline_prior": 0.11316381249205941,
+          "ceiling_truth": 0.0756537964285548,
+          "headroom": 0.7885264348401121
+        },
+        "p_late_auc": {
+          "model": 0.6483472886346078,
+          "ceiling_truth": 0.7665323338414316
+        }
+      },
+      "fill": {
+        "orders": 660,
+        "model": 16.930578671079694,
+        "baseline": 32.42121212121212,
+        "ceiling": 16.23787878787879,
+        "headroom": 0.042803288354329894
+      }
+    },
+    "features-only": {
+      "members": 5,
+      "allocation": {
+        "rows": 3045,
+        "model": 0.7005234101013401,
+        "baseline": 1.620195406383089,
+        "ceiling_full_information": 0.0,
+        "ceiling_priority_unknown": 0.31822660098522165,
+        "headroom_vs_priority_unknown": 0.29362977632885207
+      },
+      "allocation, rationed": {
+        "rows": 375,
+        "model": 5.688250090022882,
+        "baseline": 13.155986699830683,
+        "ceiling_full_information": 0.0,
+        "ceiling_priority_unknown": 2.584,
+        "headroom_vs_priority_unknown": 0.293629776328852
+      },
+      "production": {
+        "rows": 3043,
+        "model": 1.6681922713354,
+        "baseline": 2.478540426709729,
+        "ceiling": 1.4002628984554715,
+        "headroom": 0.24847904723908046
+      },
+      "yield": {
+        "rows": 3043,
+        "model": 1.7196219952687049,
+        "baseline": 1.7273497582966293,
+        "ceiling": 1.6878080841275058,
+        "headroom": 0.8045666201468337
+      },
+      "delay": {
+        "orders": 660,
+        "late_share": 0.12575757575757576,
+        "log_loss": {
+          "model": 0.6146591901779175,
+          "baseline_prior": 0.6217628892879393,
+          "ceiling_truth": 0.4735916282506244,
+          "headroom": 0.952057510611097
+        },
+        "p_late_brier": {
+          "model": 0.10852561081959665,
+          "baseline_prior": 0.11316381249205941,
+          "ceiling_truth": 0.0756537964285548,
+          "headroom": 0.8763476489956639
+        },
+        "p_late_auc": {
+          "model": 0.6534004301434507,
+          "ceiling_truth": 0.7665323338414316
+        }
+      },
+      "fill": {
+        "orders": 660,
+        "model": 16.71074928298141,
+        "baseline": 32.42121212121212,
+        "ceiling": 16.23787878787879,
+        "headroom": 0.029219598049595615
+      }
+    }
+  }
+}

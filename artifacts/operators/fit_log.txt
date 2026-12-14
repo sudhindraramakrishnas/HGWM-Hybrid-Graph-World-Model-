@@ -1,0 +1,6 @@
+Datasets 20 | train rows: allocation 13546, production 13487, yield 13487, lead_time 2548
+  full-32 seed 0: best epoch 56, 201s, encoder weights 31840, validation (1.0 = baseline) allocation 0.589, production 0.822, yield 0.808, delay 0.922, fill 0.540, total 3.682
+  compact-32 seed 0: best epoch 71, 251s, encoder weights 9024, validation (1.0 = baseline) allocation 0.563, production 0.729, yield 0.806, delay 0.867, fill 0.547, total 3.511
+  full-16 seed 0: best epoch 45, 149s, encoder weights 8752, validation (1.0 = baseline) allocation 0.561, production 0.844, yield 0.810, delay 0.814, fill 0.554, total 3.583
+  compact-16 seed 0: best epoch 137, 329s, encoder weights 2992, validation (1.0 = baseline) allocation 0.557, production 0.708, yield 0.807, delay 0.856, fill 0.548, total 3.476
+  features-only seed 0: best epoch 99, 74s, encoder weights 0, validation (1.0 = baseline) allocation 0.552, production 0.731, yield 0.812, delay 0.844, fill 0.549, total 3.488

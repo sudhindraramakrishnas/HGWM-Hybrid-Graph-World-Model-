@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.coverage
+
+# Generated datasets: regenerate with scripts/gen_synthetic.py (deterministic per seed)
+data/seed_*/
+data_large/
+data_large_v300/
+data_subtier/
+data_scenarios/
+
+# Derived data: recreated by the build scripts
+artifacts/data_large/
+artifacts/data_large_v300/
+artifacts/data_subtier/
+artifacts/data_scenarios/
+artifacts/graph/
+artifacts/kpi/
+artifacts/triples/
+artifacts/decisions/
+artifacts/splits/

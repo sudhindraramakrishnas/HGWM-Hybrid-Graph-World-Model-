@@ -1,0 +1,38 @@
+# L0 network schema: node types, relation types and feature settings.
+# Master data is the wiring; this file says how to read it. [DOC §3.1, §4.1, §4.3]
+schema_version: "1.0"
+cadence: weekly
+horizon_weeks: 8
+
+# Weeks from end of manufacturing to availability at assembly staging
+# (pilot README §1: castings/impellers carry a +1 week transfer).
+mfg_transfer_wk: 1
+
+node_types:
+  ns:  {description: "Stocked SKU at a location (main node)", id_prefix: "ns_"}
+  res: {description: "Capacity resource (production line)",   id_prefix: "res_"}
+  sup: {description: "Supplier",                               id_prefix: "sup_"}
+  dem: {description: "Demand stream of a finished SKU",        id_prefix: "dem_"}
+
+# Forward relations as they appear in gnn_edges.csv. `reverse` is added for
+# message passing so information flows both up and down the network.
+relations:
+  component_of: {src: ns,  dst: ns,  reverse: has_component, description: "child SKU -> parent SKU, attr = qty_per"}
+  consumes:     {src: ns,  dst: res, reverse: consumed_by,   description: "made SKU -> line it is produced on"}
+  supplies:     {src: sup, dst: ns,  reverse: supplied_by,   description: "supplier -> SKU it supplies"}
+  serves:       {src: ns,  dst: dem, reverse: served_by,     description: "finished SKU -> its demand stream"}
+
+# Suppliers in master data that feed no SKU in the BOM have no edges.
+# false keeps them out of the graph (matches gnn_nodes.csv).
+include_unlinked_suppliers: false
+
+features:
+  binding_utilization: 0.90   # a line counts as binding at or above this utilization
+  no_binding_distance: 10     # hop distance reported when no line is binding
+  cover_cap_weeks: 52         # cap on coverage (weeks) when requirement is ~0
+  trailing_window_weeks: 4    # window for trailing supplier lead time / fill rate
+  pipeline_buckets: 8         # fixed L so every dataset has the same features; longer promises
+                              # (e.g. re-quoted lead times) are counted in the last bucket
+
+# Commodity price series are graph-level (global) exogenous inputs.
+commodities: [steel, copper]

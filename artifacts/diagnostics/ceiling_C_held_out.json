@@ -1,0 +1,133 @@
+{
+  "label": "C_held_out",
+  "split": "holdout",
+  "datasets": [
+    "seed_15",
+    "seed_16",
+    "seed_17",
+    "seed_18",
+    "seed_19"
+  ],
+  "variants": {
+    "compact-16": {
+      "members": 5,
+      "allocation": {
+        "rows": 4124,
+        "model": 0.8025470092519124,
+        "baseline": 1.3797425166539954,
+        "ceiling_full_information": 0.0,
+        "ceiling_priority_unknown": 0.23423860329776916,
+        "headroom_vs_priority_unknown": 0.4961208768716026
+      },
+      "allocation, rationed": {
+        "rows": 382,
+        "model": 8.664146246478762,
+        "baseline": 14.895440153615386,
+        "ceiling_full_information": 0.0,
+        "ceiling_priority_unknown": 2.5287958115183247,
+        "headroom_vs_priority_unknown": 0.49612087687160256
+      },
+      "production": {
+        "rows": 4108,
+        "model": 1.3144419394368205,
+        "baseline": 1.700126211719409,
+        "ceiling": 1.0701071080817917,
+        "headroom": 0.38782130564658024
+      },
+      "yield": {
+        "rows": 4108,
+        "model": 1.2909838219464347,
+        "baseline": 1.3153185786295039,
+        "ceiling": 1.2665530671859786,
+        "headroom": 0.5009842824831038
+      },
+      "delay": {
+        "orders": 811,
+        "late_share": 0.17262638717632553,
+        "log_loss": {
+          "model": 0.6784840822219849,
+          "baseline_prior": 0.7077364860432005,
+          "ceiling_truth": 0.565877252344018,
+          "headroom": 0.7937927404623771
+        },
+        "p_late_brier": {
+          "model": 0.12691270723517536,
+          "baseline_prior": 0.14405571043132975,
+          "ceiling_truth": 0.09888824178662349,
+          "headroom": 0.6204568528955278
+        },
+        "p_late_auc": {
+          "model": 0.6517883755588673,
+          "ceiling_truth": 0.8025920800510964
+        }
+      },
+      "fill": {
+        "orders": 811,
+        "model": 29.092330281669792,
+        "baseline": 29.091245376078916,
+        "ceiling": 15.601726263871763,
+        "headroom": 1.0000804258166545
+      }
+    },
+    "features-only": {
+      "members": 5,
+      "allocation": {
+        "rows": 4124,
+        "model": 0.801659745050736,
+        "baseline": 1.3797425166539954,
+        "ceiling_full_information": 0.0,
+        "ceiling_priority_unknown": 0.23423860329776916,
+        "headroom_vs_priority_unknown": 0.49534631452324995
+      },
+      "allocation, rationed": {
+        "rows": 382,
+        "model": 8.654567509395903,
+        "baseline": 14.895440153615386,
+        "ceiling_full_information": 0.0,
+        "ceiling_priority_unknown": 2.5287958115183247,
+        "headroom_vs_priority_unknown": 0.4953463145232498
+      },
+      "production": {
+        "rows": 4108,
+        "model": 1.364956879482297,
+        "baseline": 1.700126211719409,
+        "ceiling": 1.0701071080817917,
+        "headroom": 0.46800131884588214
+      },
+      "yield": {
+        "rows": 4108,
+        "model": 1.3050231261663103,
+        "baseline": 1.3153185786295039,
+        "ceiling": 1.2665530671859786,
+        "headroom": 0.7888784069225531
+      },
+      "delay": {
+        "orders": 811,
+        "late_share": 0.17262638717632553,
+        "log_loss": {
+          "model": 0.681395411491394,
+          "baseline_prior": 0.7077364860432005,
+          "ceiling_truth": 0.565877252344018,
+          "headroom": 0.8143154036228363
+        },
+        "p_late_brier": {
+          "model": 0.1273429801012357,
+          "baseline_prior": 0.14405571043132975,
+          "ceiling_truth": 0.09888824178662349,
+          "headroom": 0.629983020267114
+        },
+        "p_late_auc": {
+          "model": 0.673674685969768,
+          "ceiling_truth": 0.8025920800510964
+        }
+      },
+      "fill": {
+        "orders": 811,
+        "model": 29.093608077372046,
+        "baseline": 29.091245376078916,
+        "ceiling": 15.601726263871763,
+        "headroom": 1.0001751508911085
+      }
+    }
+  }
+}

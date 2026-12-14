@@ -1,0 +1,529 @@
+{
+  "seeds": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "horizon": 8,
+  "samples": 20,
+  "modes": [
+    "world",
+    "A",
+    "rule"
+  ],
+  "runs": [
+    {
+      "dataset": "seed_3",
+      "scenario": "s4_delay",
+      "start": 69,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 69): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_3",
+      "scenario": "s4_delay",
+      "start": 118,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 118): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_3",
+      "scenario": "s4_delay",
+      "start": 183,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 183): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_4",
+      "scenario": "s4_delay",
+      "start": 88,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 88): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_4",
+      "scenario": "s4_delay",
+      "start": 99,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 99): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_4",
+      "scenario": "s4_delay",
+      "start": 185,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 185): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_5",
+      "scenario": "s4_delay",
+      "start": 67,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 67): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_5",
+      "scenario": "s4_delay",
+      "start": 155,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 155): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_5",
+      "scenario": "s4_delay",
+      "start": 185,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 218.0,
+        "known_capacity": 218.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 185): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_6",
+      "scenario": "s4_delay",
+      "start": 99,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 99): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_6",
+      "scenario": "s4_delay",
+      "start": 148,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 148): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_6",
+      "scenario": "s4_delay",
+      "start": 185,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 185): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_7",
+      "scenario": "s4_delay",
+      "start": 40,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 40): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_7",
+      "scenario": "s4_delay",
+      "start": 71,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 71): S4 deliveries due in the window arrive +2 wk late"
+    },
+    {
+      "dataset": "seed_7",
+      "scenario": "s4_delay",
+      "start": 199,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_delay (start 199): S4 deliveries due in the window arrive +2 wk late"
+    }
+  ],
+  "accepted_world": {
+    "s4_delay": false
+  },
+  "metrics": {
+    "s4_delay": {
+      "A": {
+        "all": {
+          "cells": 2518,
+          "direction": 0.8165210484511517,
+          "band": 0.2692613185067514,
+          "slope": 0.7940123318308866
+        },
+        "primary": {
+          "cells": 699,
+          "direction": 0.6938483547925608,
+          "band": 0.2374821173104435,
+          "slope": 0.4597141367544672,
+          "size": 0.8475893983581747,
+          "runs": 46,
+          "peak_within_1wk": 0.6304347826086957,
+          "gen_peak_week_mean": 5.065217391304348,
+          "model_peak_week_mean": 5.456521739130435
+        },
+        "primary_per_quantity": {
+          "backlog": {
+            "cells": 59,
+            "direction": 0.4576271186440678,
+            "band": 0.1694915254237288,
+            "slope": 0.03539861413124285,
+            "size": 0.4027677360254164
+          },
+          "on_hand": {
+            "cells": 269,
+            "direction": 0.6765799256505576,
+            "band": 0.2527881040892193,
+            "slope": 0.3065023610777676,
+            "size": 0.8479973232975765
+          },
+          "shipped": {
+            "cells": 58,
+            "direction": 0.5517241379310345,
+            "band": 0.1724137931034483,
+            "slope": -0.04319136400046536,
+            "size": 0.5025958597837159
+          },
+          "started": {
+            "cells": 313,
+            "direction": 0.7795527156549521,
+            "band": 0.24920127795527156,
+            "slope": 0.6478062451888258,
+            "size": 0.901276715032259
+          }
+        },
+        "per_quantity": {
+          "backlog": {
+            "cells": 59,
+            "direction": 0.4576271186440678,
+            "band": 0.1694915254237288,
+            "slope": 0.03539861413124285,
+            "size": 0.4027677360254164
+          },
+          "in_transit": {
+            "cells": 651,
+            "direction": 0.9231950844854071,
+            "band": 0.2980030721966206,
+            "slope": 0.9418415033320158,
+            "size": 1.0017554585051456
+          },
+          "on_hand": {
+            "cells": 963,
+            "direction": 0.7622014537902388,
+            "band": 0.2866043613707165,
+            "slope": 0.7548785372093435,
+            "size": 0.9607440492686857
+          },
+          "receipts": {
+            "cells": 322,
+            "direction": 0.8478260869565217,
+            "band": 0.27639751552795033,
+            "slope": 0.5658535180539042,
+            "size": 0.7881428915105296
+          },
+          "shipped": {
+            "cells": 58,
+            "direction": 0.5517241379310345,
+            "band": 0.1724137931034483,
+            "slope": -0.04319136400046536,
+            "size": 0.5025958597837159
+          },
+          "started": {
+            "cells": 465,
+            "direction": 0.8365591397849462,
+            "band": 0.2129032258064516,
+            "slope": 0.6113671384719854,
+            "size": 0.8668056983286793
+          }
+        },
+        "primary_total": {
+          "generator": -14936.0,
+          "model_a": -10929.331616758958,
+          "model_b_frozen_plan": -28016.656523697387
+        },
+        "check": {
+          "size": 0.9949286190974188,
+          "generator": -4635.0,
+          "model_a": -4038.5140831569825
+        }
+      },
+      "rule": {
+        "all": {
+          "cells": 2518,
+          "direction": 0.7867355043685464,
+          "band": 0.27204130262112786,
+          "slope": 0.8998804034695808
+        },
+        "primary": {
+          "cells": 699,
+          "direction": 0.6366237482117311,
+          "band": 0.09585121602288985,
+          "slope": 0.4953065500628452,
+          "size": 0.9193690222037383,
+          "runs": 46,
+          "peak_within_1wk": 0.782608695652174,
+          "gen_peak_week_mean": 5.065217391304348,
+          "model_peak_week_mean": 4.739130434782608
+        },
+        "primary_per_quantity": {
+          "backlog": {
+            "cells": 59,
+            "direction": 0.3050847457627119,
+            "band": 0.0,
+            "slope": 0.09025421331717223,
+            "size": 0.39759694678731966
+          },
+          "on_hand": {
+            "cells": 269,
+            "direction": 0.6617100371747212,
+            "band": 0.0,
+            "slope": 0.31755388179646393,
+            "size": 0.946277867867134
+          },
+          "shipped": {
+            "cells": 58,
+            "direction": 0.3448275862068966,
+            "band": 0.0,
+            "slope": -0.040917088749174955,
+            "size": 0.49736434140060415
+          },
+          "started": {
+            "cells": 313,
+            "direction": 0.731629392971246,
+            "band": 0.21405750798722045,
+            "slope": 0.7114880267839174,
+            "size": 0.9610019391623591
+          }
+        },
+        "per_quantity": {
+          "backlog": {
+            "cells": 59,
+            "direction": 0.3050847457627119,
+            "band": 0.0,
+            "slope": 0.09025421331717223,
+            "size": 0.39759694678731966
+          },
+          "in_transit": {
+            "cells": 651,
+            "direction": 0.9155145929339478,
+            "band": 0.5852534562211982,
+            "slope": 0.9810319792161526,
+            "size": 1.017488654960146
+          },
+          "on_hand": {
+            "cells": 963,
+            "direction": 0.7538940809968847,
+            "band": 0.03426791277258567,
+            "slope": 0.8822877202860891,
+            "size": 1.0612553273453131
+          },
+          "receipts": {
+            "cells": 322,
+            "direction": 0.7919254658385093,
+            "band": 0.4161490683229814,
+            "slope": 0.7739388869197068,
+            "size": 1.0265426957965311
+          },
+          "shipped": {
+            "cells": 58,
+            "direction": 0.3448275862068966,
+            "band": 0.0,
+            "slope": -0.040917088749174955,
+            "size": 0.49736434140060415
+          },
+          "started": {
+            "cells": 465,
+            "direction": 0.7870967741935484,
+            "band": 0.2946236559139785,
+            "slope": 0.6757686179497888,
+            "size": 0.9135456964204991
+          }
+        },
+        "primary_total": {
+          "generator": -14936.0,
+          "model_a": -11330.03352152166,
+          "model_b_frozen_plan": -31862.806491586925
+        },
+        "check": {
+          "size": 1.0140620342608666,
+          "generator": -4635.0,
+          "model_a": -4765.0
+        }
+      },
+      "world": {
+        "all": {
+          "cells": 2518,
+          "direction": 0.8566322478157268,
+          "band": 0.7315329626687848,
+          "slope": 0.7486226389926859
+        },
+        "primary": {
+          "cells": 699,
+          "direction": 0.7682403433476395,
+          "band": 0.6194563662374821,
+          "slope": 0.32483008603902186,
+          "size": 0.6650709246302665,
+          "runs": 46,
+          "peak_within_1wk": 0.7391304347826086,
+          "gen_peak_week_mean": 5.065217391304348,
+          "model_peak_week_mean": 5.282608695652174
+        },
+        "primary_per_quantity": {
+          "backlog": {
+            "cells": 59,
+            "direction": 0.7966101694915254,
+            "band": 0.576271186440678,
+            "slope": 0.1884394605197801,
+            "size": 0.531942440646948
+          },
+          "on_hand": {
+            "cells": 269,
+            "direction": 0.7137546468401487,
+            "band": 0.5464684014869888,
+            "slope": 0.19185957190742792,
+            "size": 0.7178650972537652
+          },
+          "shipped": {
+            "cells": 58,
+            "direction": 0.6379310344827587,
+            "band": 0.5172413793103449,
+            "slope": 0.06027319988974175,
+            "size": 0.4736851608819026
+          },
+          "started": {
+            "cells": 313,
+            "direction": 0.8338658146964856,
+            "band": 0.7092651757188498,
+            "slope": 0.48190294002763334,
+            "size": 0.6423988110894787
+          }
+        },
+        "per_quantity": {
+          "backlog": {
+            "cells": 59,
+            "direction": 0.7966101694915254,
+            "band": 0.576271186440678,
+            "slope": 0.1884394605197801,
+            "size": 0.531942440646948
+          },
+          "in_transit": {
+            "cells": 651,
+            "direction": 0.9247311827956989,
+            "band": 0.8417818740399385,
+            "slope": 0.9067334280449222,
+            "size": 0.9695293862551341
+          },
+          "on_hand": {
+            "cells": 963,
+            "direction": 0.8099688473520249,
+            "band": 0.667705088265836,
+            "slope": 0.6712795072302257,
+            "size": 0.847982404719316
+          },
+          "receipts": {
+            "cells": 322,
+            "direction": 0.8819875776397516,
+            "band": 0.7608695652173914,
+            "slope": 0.5347040678573042,
+            "size": 0.7028095748418983
+          },
+          "shipped": {
+            "cells": 58,
+            "direction": 0.6379310344827587,
+            "band": 0.5172413793103449,
+            "slope": 0.06027319988974175,
+            "size": 0.4736851608819026
+          },
+          "started": {
+            "cells": 465,
+            "direction": 0.875268817204301,
+            "band": 0.7354838709677419,
+            "slope": 0.4749039764335119,
+            "size": 0.6604268229743662
+          }
+        },
+        "primary_total": {
+          "generator": -14936.0,
+          "model_a": -9222.310328733483,
+          "model_b_frozen_plan": -22747.670896239048
+        },
+        "check": {
+          "size": 0.8330519265262994,
+          "generator": -4635.0,
+          "model_a": -4683.810133288303
+        }
+      }
+    }
+  }
+}

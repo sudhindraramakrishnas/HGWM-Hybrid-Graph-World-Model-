@@ -1,0 +1,8 @@
+sku,policy,safety_stock,z,service_target
+A,"Make-to-stock (s,S)",50,2.05,0.98
+B,"Make-to-stock (s,S)",25,2.05,0.98
+C,"Make-to-stock buffer (s,S)",130,2.05,0.98
+D,"Min-max (s,S)",165,2.05,0.98
+E,"Min-max (s,S)",105,2.05,0.98
+F,"Make-to-stock buffer (s,S)",105,2.05,0.98
+G,"Min-max (s,S)",440,2.05,0.98

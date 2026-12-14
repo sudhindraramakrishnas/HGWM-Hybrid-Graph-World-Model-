@@ -1,0 +1,44 @@
+E:\Conda\recon\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  seed_15: 124s
+  seed_16: 124s
+  seed_17: 120s
+  seed_18: 122s
+  seed_19: 123s
+
+backlog
+  h1: encoder 0.6u 10.5% cov 96% | features-only 0.6u 10.5% cov 96% | rule 0.7u 12.0%
+  h4: encoder 1.3u 24.7% cov 94% | features-only 1.3u 25.3% cov 94% | rule 1.4u 26.1%
+  h8: encoder 1.3u 36.1% cov 94% | features-only 1.3u 36.7% cov 94% | rule 1.5u 42.2%
+
+in_transit
+  h1: encoder 72.3u 9.4% cov 56% | features-only 72.3u 9.4% cov 52% | rule 72.6u 9.4%
+  h4: encoder 49.7u 6.4% cov 51% | features-only 50.1u 6.5% cov 43% | rule 51.1u 6.6%
+  h8: encoder 52.3u 6.7% cov 52% | features-only 52.2u 6.6% cov 46% | rule 53.1u 6.8%
+
+on_hand
+  h1: encoder 47.8u 9.1% cov 15% | features-only 47.8u 9.0% cov 18% | rule 49.6u 9.4%
+  h4: encoder 52.5u 9.8% cov 17% | features-only 52.7u 9.9% cov 21% | rule 60.8u 11.4%
+  h8: encoder 70.7u 13.2% cov 27% | features-only 70.2u 13.1% cov 31% | rule 86.1u 16.1%
+
+receipts
+  h1: encoder 63.4u 32.1% cov 90% | features-only 63.4u 32.1% cov 90% | rule 63.4u 32.1%
+  h4: encoder 67.2u 33.7% cov 59% | features-only 67.6u 33.9% cov 59% | rule 67.7u 34.0%
+  h8: encoder 68.2u 32.3% cov 60% | features-only 66.4u 31.4% cov 60% | rule 68.7u 32.5%
+
+shipped
+  h1: encoder 0.7u 1.0% cov 95% | features-only 0.7u 1.0% cov 95% | rule 0.8u 1.1%
+  h4: encoder 1.0u 1.5% cov 94% | features-only 1.1u 1.5% cov 94% | rule 1.3u 1.8%
+  h8: encoder 1.0u 1.4% cov 94% | features-only 1.0u 1.5% cov 94% | rule 1.3u 1.8%
+
+shipped_cum
+  h1: encoder 0.7u 1.0% cov 95% | features-only 0.7u 1.0% cov 95% | rule 0.8u 1.1%
+  h4: encoder 2.1u 0.8% cov 92% | features-only 2.2u 0.8% cov 92% | rule 2.4u 0.8%
+  h8: encoder 3.7u 0.6% cov 89% | features-only 3.7u 0.6% cov 89% | rule 4.2u 0.7%
+
+started
+  h1: encoder 5.2u 4.7% cov 18% | features-only 5.2u 4.6% cov 20% | rule 6.7u 5.9%
+  h4: encoder 5.0u 4.4% cov 17% | features-only 4.9u 4.4% cov 21% | rule 6.5u 5.7%
+  h8: encoder 5.0u 4.3% cov 21% | features-only 4.9u 4.2% cov 23% | rule 6.6u 5.7%
+
+Wrote artifacts\rollout_6e\backtest_report.json

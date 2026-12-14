@@ -1,0 +1,214 @@
+{
+  "in_dims": {
+    "ns": 28,
+    "res": 9,
+    "sup": 11,
+    "dem": 3
+  },
+  "edge_types": [
+    [
+      "ns",
+      "component_of",
+      "ns"
+    ],
+    [
+      "ns",
+      "has_component",
+      "ns"
+    ],
+    [
+      "ns",
+      "consumes",
+      "res"
+    ],
+    [
+      "res",
+      "consumed_by",
+      "ns"
+    ],
+    [
+      "sup",
+      "supplies",
+      "ns"
+    ],
+    [
+      "ns",
+      "supplied_by",
+      "sup"
+    ],
+    [
+      "ns",
+      "serves",
+      "dem"
+    ],
+    [
+      "dem",
+      "served_by",
+      "ns"
+    ]
+  ],
+  "global_dim": 4,
+  "encoder": {
+    "kind": "rgcn",
+    "hidden_dim": 16,
+    "latent_dim": 16,
+    "layers": 2,
+    "dropout": 0.3,
+    "hgt_heads": 2,
+    "use_global": true,
+    "num_bases": 2,
+    "shared_root": true,
+    "output_layer": false
+  },
+  "hidden": 32,
+  "dropout": 0.3,
+  "inputs": "known (6E)",
+  "training_histories": [
+    "seed_0",
+    "seed_1",
+    "seed_2",
+    "seed_3",
+    "seed_4",
+    "seed_5",
+    "seed_6",
+    "seed_7",
+    "seed_8",
+    "seed_9",
+    "seed_10",
+    "seed_11",
+    "seed_12",
+    "seed_13",
+    "seed_14"
+  ],
+  "shuffled_edges": true,
+  "edge_index": {
+    "dem|served_by|ns": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "ns|serves|dem": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ns|component_of|ns": [
+      [
+        2,
+        3,
+        4,
+        5,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        5,
+        1,
+        1,
+        1,
+        0,
+        2
+      ]
+    ],
+    "ns|has_component|ns": [
+      [
+        0,
+        0,
+        1,
+        0,
+        5,
+        1,
+        1,
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        3,
+        4,
+        5,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6
+      ]
+    ],
+    "ns|consumes|res": [
+      [
+        0,
+        1,
+        2,
+        5
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "res|consumed_by|ns": [
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        5
+      ]
+    ],
+    "ns|supplied_by|sup": [
+      [
+        3,
+        4,
+        6
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "sup|supplies|ns": [
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        4,
+        6
+      ]
+    ]
+  },
+  "variant": "compact-16-shuffled",
+  "seed": 2,
+  "best_epoch": 71,
+  "seconds": 143
+}

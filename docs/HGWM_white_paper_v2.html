@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Learning to Simulate and Recommend: A Hybrid Graph World Model for Supply Chain Decision Support (v2)</title>
+<style>
+  @page { size: A4; margin: 17mm 16mm 17mm 16mm;
+          @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "Segoe UI", Arial, sans-serif; color: #777; }
+          @bottom-left { content: "HGWM white paper v2 · December 2026"; font: 8pt "Segoe UI", Arial, sans-serif; color: #777; } }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Georgia, "Times New Roman", serif; font-size: 10.2pt; line-height: 1.42; color: #1d1d1f; margin: 0; }
+  h1 { font-family: "Segoe UI", Arial, sans-serif; font-size: 19pt; line-height: 1.2; margin: 0 0 6pt 0; color: #10233f; }
+  h2 { font-family: "Segoe UI", Arial, sans-serif; font-size: 13pt; color: #10233f; margin: 16pt 0 6pt 0; border-bottom: 1.2pt solid #10233f; padding-bottom: 2pt; break-after: avoid; }
+  h3 { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.8pt; color: #1f4e79; margin: 10pt 0 4pt 0; break-after: avoid; }
+  .part { font-family: "Segoe UI", Arial, sans-serif; font-size: 15pt; color: #fff; background: #10233f; padding: 7pt 12pt; margin: 0 0 8pt 0; break-before: page; }
+  .part small { display: block; font-size: 9.3pt; color: #c9d7ea; font-weight: 400; margin-top: 2pt; }
+  p { margin: 0 0 6pt 0; }
+  ul, ol { margin: 0 0 6pt 0; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  .subtitle { font-family: "Segoe UI", Arial, sans-serif; font-size: 11.5pt; color: #1f4e79; margin-bottom: 4pt; }
+  .byline { font-family: "Segoe UI", Arial, sans-serif; font-size: 9pt; color: #555; margin-bottom: 10pt; }
+  .box { border: 1pt solid #9fb7d3; background: #f2f6fb; padding: 7pt 10pt; margin: 6pt 0 9pt 0; break-inside: avoid; }
+  .box h3 { margin-top: 0; }
+  .note { font-size: 8.8pt; color: #555; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.4pt; line-height: 1.3; break-inside: avoid; }
+  th { background: #10233f; color: #fff; text-align: left; padding: 3pt 5pt; font-weight: 600; }
+  td { border-bottom: 0.6pt solid #c9d3df; padding: 2.6pt 5pt; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7f9fc; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .good { color: #1e6b35; font-weight: 600; } .bad { color: #a12a25; font-weight: 600; } .mid { color: #9a6700; font-weight: 600; }
+  .fig { margin: 6pt 0 9pt 0; text-align: center; break-inside: avoid; }
+  .fig svg { width: 100%; height: auto; }
+  .cap { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.5pt; color: #444; margin-top: 3pt; text-align: left; }
+  .math { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; }
+  .eq { font-family: "Cambria Math", "Times New Roman", serif; text-align: center; margin: 5pt 0 7pt 0; font-size: 10.5pt; }
+  .refs li { font-size: 8.8pt; margin-bottom: 2pt; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8pt; line-height: 1.33; background: #f5f7fa; border: 0.6pt solid #d5dce6; padding: 6pt 8pt; white-space: pre-wrap; break-inside: avoid; margin: 4pt 0 8pt 0; }
+  .toc { columns: 3; column-gap: 14pt; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.6pt; }
+  .toc div { margin-bottom: 1.5pt; } .toc .p { font-weight: 700; color: #10233f; margin-top: 4pt; }
+  .tag { font-family: "Segoe UI", Arial, sans-serif; font-size: 7.4pt; font-weight: 700; padding: 0 4pt; border-radius: 2pt; color: #fff; white-space: nowrap; }
+  .t-done { background: #2e7d32; } .t-prog { background: #b26a00; } .t-todo { background: #78909c; }
+</style>
+</head>
+<body>
+
+<h1>Learning to Simulate and Recommend: A Hybrid Graph World Model with Exploratory Planning for Supply Chain Decision Support</h1>
+<div class="subtitle">White paper, version 2: business case, method, system design, build status and results to date</div>
+<div class="byline">Sudhindra Ramakrishna · December 2026 · version 1 (November 2026) specified the method; this version adds the business case and reports what has been built and measured</div>
+
+<div class="box">
+<h3>Abstract</h3>
+<p>We propose a <b>hybrid graph world model (HGWM)</b>: a simulator of one company’s supply chain, learned from its own master and transaction data, paired with a planner that proposes, simulates and ranks decisions within limits the user sets.</p>
+<p>The network is a graph; a graph neural network (GNN) encodes each weekly state. The weekly transition is <b>hybrid</b>: uncertain behaviours (allocation under scarcity, realised production, yield, supplier delay and fill) are learned; accounting (bill-of-materials explosion, pipeline, stock balance) is fixed arithmetic, so every predicted state conserves units. The planner draws candidates from past decisions, policy rules and bounded exploration (Latin hypercube sampling, cross-entropy method), simulates each, and ranks them by cost with an uncertainty penalty. An optional mixed-integer program makes a plan exact, a small language model handles the conversation, and RL fine-tuning inside the world model is a later stage.</p>
+<p><b>New in this version:</b> results on a calibrated synthetic supply chain whose true behaviour is known. They show exact conservation, learned operators that beat a hand-built simulator over 8 weeks, and calibrated uncertainty bands. What-if tests are checked against the true system. Negative findings are reported too. The planner, language and optimisation layers are specified but not yet built.</p>
+</div>
+
+<div class="box">
+<h3>At a glance (for business readers)</h3>
+<ul>
+<li><b>What:</b> a simulator of <em>your</em> supply chain that anyone can question in plain language: “what happens if…?”, “what are our options?”</li>
+<li><b>Does:</b> plays a scenario or decision forward week by week (supply, production, stock, service, cost), compares it with the current plan, and suggests a few ranked responses, each with a confidence flag.</li>
+<li><b>Different:</b> learns how the network <em>really</em> behaves while keeping the accounting exact; every number traces to data, the simulation or a similar past week.</li>
+<li><b>Status:</b> the learned simulator is built and validated on a realistic synthetic pump manufacturer; recommendations, language interface and real-data deployment come next.</li>
+</ul>
+</div>
+
+<h3>Contents</h3>
+<div class="toc">
+<div class="p">Part I. Business case</div>
+<div>1. The business problem</div><div>2. The solution: use cases and boundaries</div>
+<div class="p">Part II. Method and system design</div>
+<div>3. Related work and positioning</div><div>4. Problem formulation</div><div>5. System architecture</div><div>6. Data foundation (L0)</div><div>7. Hybrid graph world model (L2)</div><div>8. Planner (L4)</div><div>9. MIP, language, RL and routing (L3, L5)</div><div>10. Training</div>
+<div class="p">Part III. Evidence and evaluation</div>
+<div>11. Test bed</div><div>12. Build status</div><div>13. Results to date</div><div>14. Evaluation protocol and gates</div>
+<div class="p">Part IV. Discussion and outlook</div>
+<div>15. Discussion</div><div>16. Limitations</div><div>17. Roadmap and candidate focused studies</div>
+<div>References · Appendices A–C</div>
+</div>
+
+<!-- ========================= PART I ========================= -->
+<div class="part">Part I. Business case<small>Why supply chains need a simulator they can question</small></div>
+
+<h2>1. The business problem</h2>
+<p>A change in demand or supply ripples through demand planning, production, manufacturing and inventory at once. A planner facing “demand for B is up 40% and Supplier S is two weeks late” must reason across shared parts, shared lines and supplier behaviour that no single report shows, under time pressure.</p>
+<table>
+<tr><th style="width:22%">Decision</th><th>Examples</th><th style="width:30%">Drives</th></tr>
+<tr><td>Production plan</td><td>What each line builds; frozen window; pre-build before shutdowns</td><td>Service, utilisation, overtime</td></tr>
+<tr><td>Purchase orders</td><td>Quantity, timing, minimum orders, supplier choice</td><td>Inventory, cash, supplier exposure</td></tr>
+<tr><td>Ordering policy</td><td>Safety stock, reorder points, order sizes, review frequency</td><td>Most of working capital and service</td></tr>
+<tr><td>Exceptions</td><td>Expedite, overtime, reallocate, trim or raise the plan in S&amp;OP</td><td>Premium cost; who gets served</td></tr>
+<tr><td>Allocation</td><td>Who gets a scarce part</td><td>Customer service, penalties</td></tr>
+</table>
+<table>
+<tr><th style="width:22%">Today’s tool</th><th>Gap</th></tr>
+<tr><td>Optimisation (OR)</td><td>Decides over a hand-built model; one plan; does not learn real lateness, throughput or rationing</td></tr>
+<tr><td>Forecasting / ML</td><td>Predicts, but does not decide or show consequences</td></tr>
+<tr><td>Reinforcement learning</td><td>Needs a practice environment, huge experience and safeguards</td></tr>
+<tr><td>Spreadsheet / ERP what-ifs</td><td>Run on master-data values (quoted lead times, nameplate capacity), so are optimistic exactly when it matters</td></tr>
+<tr><td>Live experiment</td><td>Impossible: a supply chain cannot be A/B tested without risking real stock-outs</td></tr>
+</table>
+<p><b>The need:</b> ask in plain language, see the week-by-week impact before committing, compare several realistic options, and trust the numbers because they trace to the company’s own history.</p>
+
+<h2>2. The solution: use cases and boundaries</h2>
+<div class="fig">
+<svg viewBox="0 0 720 76" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <g font-size="9" text-anchor="middle">
+    <polygon points="6,6 166,6 182,38 166,70 6,70" fill="#e3f2fd" stroke="#1f4e79"/>
+    <text x="90" y="26" font-weight="700" font-size="10.5">1 Ask</text><text x="90" y="42">a situation or a decision</text><text x="90" y="55">“S4 is two weeks late?”</text>
+    <polygon points="184,6 344,6 360,38 344,70 184,70 200,38" fill="#fff3e0" stroke="#b5651d"/>
+    <text x="274" y="26" font-weight="700" font-size="10.5">2 Simulate</text><text x="274" y="42">week by week on your network</text><text x="274" y="55">stock, backlog, service, cost</text>
+    <polygon points="362,6 522,6 538,38 522,70 362,70 378,38" fill="#e8f5e9" stroke="#2e7d32"/>
+    <text x="452" y="26" font-weight="700" font-size="10.5">3 Compare</text><text x="452" y="42">vs the current plan</text><text x="452" y="55">and vs other options</text>
+    <polygon points="540,6 714,6 714,70 540,70 556,38" fill="#f3e5f5" stroke="#6a1b9a"/>
+    <text x="633" y="26" font-weight="700" font-size="10.5">4 Decide</text><text x="633" y="42">confidence flag + nearest past</text><text x="633" y="55">week; the planner decides</text>
+  </g>
+</svg>
+<div class="cap"><b>Figure 1.</b> How it is used. “Current plan” = production plan, open and planned orders and allocation rules as they stand; the forecast is an input the scenario changes.</div>
+</div>
+
+<table>
+<tr><th style="width:15%">Who asks</th><th style="width:38%">Question</th><th>What HGWM simulates</th></tr>
+<tr><td>Sales director</td><td>“Demand for B +40% for four weeks while S is two weeks late on C?”</td><td>Current plan unchanged: when B runs short, who is hit, backlog build-up, the bottleneck, the cost</td></tr>
+<tr><td>Supply planner</td><td>“What if we expedite C and add overtime on Line 1?”</td><td>Shortfall recovered, backlog cleared sooner, extra cost, vs the unchanged plan</td></tr>
+<tr><td>Finance</td><td>“What are our options, and what does each cost?”</td><td>A few responses side by side: lowest cost, highest service, balanced, usual practice, a flagged new idea</td></tr>
+</table>
+
+<h3>Use cases</h3>
+<table>
+<tr><th style="width:26%">Use case</th><th style="width:9%">Scope</th><th>Example question → what is shown</th></tr>
+<tr><td>Demand spike or drop</td><td>Core</td><td>“B up 40% for four weeks” → where stock runs short, backlog build and clear</td></tr>
+<tr><td>Supplier delay or shortfall</td><td>Core</td><td>“S two weeks late / ships 60%” → exposed parts and products, from which week</td></tr>
+<tr><td>Capacity loss; yield problem</td><td>Core</td><td>“Line 1 −30% for three weeks” → lost output, orders at risk, moving bottleneck</td></tr>
+<tr><td>Cost, tariff, re-sourcing</td><td>Core</td><td>“Steel +15% from week 3” → cost of the plan, week by week</td></tr>
+<tr><td>Test my own action</td><td>Core</td><td>“Expedite C, add a shift?” → effect vs doing nothing</td></tr>
+<tr><td>Suggested responses; allocation</td><td>Core</td><td>“Our options?” / “Who gets scarce stock?” → ranked, simulated options</td></tr>
+<tr><td>S&amp;OP; ordering-policy change</td><td>Core</td><td>“Cut safety stock 30%?” → policy run forward; confidence falls with distance from past practice</td></tr>
+<tr><td>KPIs, early warning, root cause, inventory sizing</td><td>Planned</td><td>“What breaks in 8 weeks?” / “Why did service fall to 95%?”</td></tr>
+</table>
+
+<p><b>What makes it different:</b> it simulates exactly the question asked; learns real behaviour rather than textbook values; always compares against the unchanged plan; never invents a number; and still recommends when nobody has faced the situation before (such options are flagged exploratory).</p>
+<p><b>Boundaries:</b> HGWM simulates stated shocks but does not forecast them; network design, pricing and transport routing are out of scope; every learned part must beat today’s simple planning rule before it is used.</p>
+
+<!-- ========================= PART II ========================= -->
+<div class="part">Part II. Method and system design<small>Formulation, architecture, world model, planner, interfaces and training</small></div>
+
+<h2>3. Related work and positioning</h2>
+<p>HGWM sits where four lines of work meet. <b>Learned world models</b> (Dreamer/RSSM, IRIS, action-conditioned JEPA) learn dynamics in a latent space but give no guarantee that decoded quantities balance. <b>Offline model-based RL and planning</b> (MBOP, MOPO, MOReL, MOPP) plan from logs; their central hazard is distribution shift, which MOPO handles with an ensemble-variance penalty. <b>Off-policy evaluation</b> (Precup; Jiang &amp; Li; Fu et al.; Voloshin et al.) scores new policies from logged data. <b>Learning for inventory</b> (Gijsbrechts, Boute; Alvo et al.; ORPR at JD.com) learns policies, but against coded simulators. Relation-specific <b>GNNs</b> (R-GCN, HGT) give BOM links and supply lanes separate weights.</p>
+<table>
+<tr><th>Approach</th><th>Learns dynamics</th><th>Checkable quantities</th><th>Proposes actions</th><th>Ranked options</th><th>Data need</th></tr>
+<tr><td>Hand-built OR model</td><td>No</td><td>Yes</td><td>One plan</td><td>No</td><td>Low</td></tr>
+<tr><td>RSSM / Dreamer</td><td>Yes</td><td>Decoded, unconstrained</td><td>Learned policy</td><td>No</td><td>Very high</td></tr>
+<tr><td>Action-conditioned JEPA</td><td>Yes</td><td>No (latent)</td><td>Latent planning</td><td>Possible</td><td>High</td></tr>
+<tr><td>Deep RL / ORPR</td><td>No (coded)</td><td>Yes</td><td>Yes</td><td>No</td><td>High / moderate</td></tr>
+<tr><td>MBOP (robotics)</td><td>Yes</td><td>State vectors</td><td>Behaviour-guided</td><td>No</td><td>Moderate</td></tr>
+<tr><td><b>HGWM + planner</b></td><td><b>Uncertain parts only</b></td><td><b>Yes, conserving</b></td><td><b>Precedent, rules, exploration</b></td><td><b>Yes</b></td><td><b>Low–moderate</b></td></tr>
+</table>
+
+<h2>4. Problem formulation</h2>
+<p>We frame the task as <b>offline model-based planning</b>: learn from a fixed log how the network responds to actions, then evaluate options without experimenting on the real network. History teaches consequences; it does not limit the choices.</p>
+<ul>
+<li><b>Graph</b> <span class="math">G = (V, E)</span> compiled from master data. Nodes: item-at-location (ns), resource (res), supplier (sup), demand stream (dem). Relations: component_of, flows_to, consumes, supplies, substitutes, serves.</li>
+<li><b>State</b> <span class="math">s<sub>t</sub></span>: inventory <span class="math">I</span>, backlog <span class="math">B</span>, pipeline <span class="math">P</span> (held as an order book), remaining capacity <span class="math">C</span>. Keeping the pipeline explicit makes the process Markov.</li>
+<li><b>Action</b> <span class="math">a<sub>t</sub></span>: planned production, orders per supply edge, allocation weights, expedites, S&amp;OP levers.</li>
+<li><b>Exogenous</b> <span class="math">ξ<sub>t</sub></span>: demand, realised lead times, supplier availability, yield, prices, capacity events. A <b>scenario</b> <span class="math">σ</span> edits <span class="math">ξ</span> over <span class="math">H</span> weeks.</li>
+</ul>
+<div class="eq">s<sub>t+1</sub> = F(s<sub>t</sub>, a<sub>t</sub>, ξ<sub>t</sub> ; G),   𝒟 = {(s<sub>t</sub>, a<sub>t</sub>, ξ<sub>t</sub>, s<sub>t+1</sub>)},   a<sub>t</sub> ~ π<sub>β</sub>(a | s)</div>
+<p>The log was produced by planners following an unknown <b>behaviour policy</b> <span class="math">π<sub>β</sub></span>, so judging any other way of running the network is an off-policy question. A plan’s cost over the horizon (holding, backlog, production, purchase at time-varying prices, expedite) is</p>
+<div class="eq">J(a) = Σ<sub>t</sub> ( c<sub>h</sub>ᵀI<sub>t</sub> + c<sub>b</sub>ᵀB<sub>t</sub> + c<sub>p,t</sub>ᵀq<sub>t</sub> + c<sub>o,t</sub>ᵀo<sub>t</sub> + c<sub>e</sub>ᵀx<sub>t</sub> ),    min<sub>a ∈ 𝒜(s<sub>0</sub>, σ)</sub> 𝔼[J(a)] + λ<sub>u</sub> Std[J(a)]</div>
+<p>Business limits <span class="math">𝒜</span> are hard; model confidence is a soft penalty, so plans that only look good because the model is wrong are pushed down. Service is reported beside <span class="math">J</span>, not folded in. The user supplies only the situation; the system returns options. Assumptions: weekly periods, executed (not only planned) actions are logged, dynamics are roughly stationary between retrains.</p>
+
+<h2>5. System architecture</h2>
+<p>Two halves rest on one compiled graph and one log: a <b>world model</b> (“what happens if we do X”) and a <b>planner</b> (“which X to consider”). Figure 2 shows the components and data flow across six layers.</p>
+
+<div class="fig">
+<svg viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="m" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#10233f"/></marker>
+  </defs>
+  <!-- top: user + L5 -->
+  <g font-size="8.4">
+    <rect x="8" y="6" width="168" height="44" rx="5" fill="#fff" stroke="#555"/>
+    <text x="16" y="19" font-weight="700" font-size="9.4">User</text>
+    <text x="16" y="31">planner, buyer, finance, S&amp;OP</text>
+    <text x="16" y="43" font-style="italic">“What if S4 is two weeks late?”</text>
+    <rect x="192" y="6" width="520" height="44" rx="5" fill="#f3e5f5" stroke="#6a1b9a" stroke-dasharray="4,2"/>
+    <text x="200" y="19" font-weight="700" font-size="9.4">L5 Language interface · Qwen3-1.7B + LoRA, JSON-schema-constrained decoding</text>
+    <text x="200" y="31">inbound: question → scenario σ, limits, state query (Text-to-SQL), routing</text>
+    <text x="200" y="43">outbound: option set and impact in plain words; every number quoted from L4, never computed</text>
+  </g>
+  <!-- L0 column -->
+  <rect x="8" y="72" width="168" height="330" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="16" y="87" font-weight="700" font-size="9.6">L0 Data foundation</text>
+  <g font-size="8.2">
+    <rect x="16" y="94" width="152" height="32" rx="4" fill="#fff" stroke="#8aa"/>
+    <text x="22" y="106" font-weight="700">ERP / MES (or generator v3.1)</text><text x="22" y="119">master data, weekly transactions</text>
+    <rect x="16" y="134" width="152" height="40" rx="4" fill="#fff" stroke="#8aa"/>
+    <text x="22" y="146" font-weight="700">Knowledge graph</text><text x="22" y="158">items, BOMs, lines, suppliers, lanes</text><text x="22" y="169">name resolution, provenance</text>
+    <rect x="16" y="182" width="152" height="40" rx="4" fill="#fff" stroke="#8aa"/>
+    <text x="22" y="194" font-weight="700">Schema compiler → G</text><text x="22" y="206">4 node types, 6 relations</text><text x="22" y="217">stable indices, BOM levels, version</text>
+    <rect x="16" y="230" width="152" height="40" rx="4" fill="#fff" stroke="#8aa"/>
+    <text x="22" y="242" font-weight="700">ETL + known-at-time tags</text><text x="22" y="254">field mapping, leakage test</text><text x="22" y="265">on every model input</text>
+    <rect x="16" y="278" width="152" height="52" rx="4" fill="#fff" stroke="#8aa"/>
+    <text x="22" y="290" font-weight="700">Datasets</text><text x="22" y="302">training records (s, a, ξ, s′)</text><text x="22" y="313">decision examples (s, a)</text><text x="22" y="324">exogenous series ξ</text>
+    <rect x="16" y="338" width="152" height="56" rx="4" fill="#fff" stroke="#8aa"/>
+    <text x="22" y="350" font-weight="700">Plans of record + KPIs</text><text x="22" y="362">13-week supply plan, S&amp;OP</text><text x="22" y="373">consensus, forecasts</text><text x="22" y="385">plan-vs-actual metrics</text>
+  </g>
+  <g stroke="#10233f" stroke-width="1.1" marker-end="url(#m)">
+    <line x1="92" y1="126" x2="92" y2="132"/><line x1="92" y1="174" x2="92" y2="180"/><line x1="92" y1="222" x2="92" y2="228"/><line x1="92" y1="270" x2="92" y2="276"/>
+  </g>
+  <!-- L2 column -->
+  <rect x="192" y="72" width="320" height="256" rx="6" fill="#e3f2fd" stroke="#1f4e79"/>
+  <text x="204" y="87" font-weight="700" font-size="9.6">L2 Hybrid graph world model (one week, ×H)</text>
+  <g font-size="8.2">
+    <rect x="208" y="96" width="92" height="38" rx="4" fill="#fff" stroke="#1f4e79"/>
+    <text x="214" y="108" font-weight="700">state sₜ</text><text x="214" y="119">I, B, order book,</text><text x="214" y="129">capacity C</text>
+    <rect x="306" y="96" width="96" height="38" rx="4" fill="#fff" stroke="#1f4e79"/>
+    <text x="312" y="108" font-weight="700">action aₜ</text><text x="312" y="119">plan, orders,</text><text x="312" y="129">expedite, levers</text>
+    <rect x="408" y="96" width="96" height="38" rx="4" fill="#fff" stroke="#1f4e79"/>
+    <text x="414" y="108" font-weight="700">exogenous ξₜ ⊕ σ</text><text x="414" y="119">demand, lead time,</text><text x="414" y="129">capacity, prices</text>
+    <rect x="208" y="144" width="196" height="50" rx="4" fill="#fff" stroke="#1f4e79" stroke-width="1.3"/>
+    <text x="214" y="156" font-weight="700">GNN encoder (relation-specific)</text><text x="214" y="167">message passing over G: sum · mean · max</text><text x="214" y="178">K layers, residual, dropout → zₜ(v)</text><text x="214" y="189">plan aₜ conditions after the state</text>
+    <rect x="410" y="144" width="78" height="50" rx="4" fill="#e8f5e9" stroke="#2e7d32"/>
+    <text x="415" y="156" font-weight="700">Rationing</text><text x="415" y="167">arithmetic</text><text x="415" y="178">share, material</text><text x="415" y="189">&amp; capacity cover</text>
+    <rect x="208" y="204" width="296" height="54" rx="4" fill="#fff3e0" stroke="#b5651d" stroke-width="1.3"/>
+    <text x="214" y="216" font-weight="700">Learned operator heads × M ensemble copies</text>
+    <text x="214" y="228">f_alloc: share under scarcity · f_prod: realised output</text>
+    <text x="214" y="239">f_yield: good fraction · f_sup: delay class, fill per order</text>
+    <text x="214" y="251">+ sampled residuals, sampled outcomes of open orders</text>
+    <rect x="208" y="266" width="296" height="40" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.3"/>
+    <text x="214" y="278" font-weight="700">Fixed bookkeeping (no parameters)</text>
+    <text x="214" y="290">BOM explosion · output = min(f_prod, feasible) · consume</text>
+    <text x="214" y="301">order-book advance · settle stock I and backlog B</text>
+    <text x="214" y="320" font-weight="700" fill="#1f4e79">→ sₜ₊₁ in real units, conserved; re-encoded next week (dashed); median, P10–P90</text>
+  </g>
+  <g stroke="#10233f" stroke-width="1.1" marker-end="url(#m)">
+    <line x1="254" y1="134" x2="254" y2="142"/><line x1="340" y1="134" x2="340" y2="142"/><line x1="380" y1="134" x2="430" y2="142"/>
+    <line x1="306" y1="194" x2="306" y2="202"/><line x1="449" y1="194" x2="449" y2="202"/><line x1="498" y1="134" x2="498" y2="202"/>
+    <line x1="356" y1="258" x2="356" y2="264"/>
+  </g>
+  <path d="M208,302 L199,302 L199,115 L206,115" fill="none" stroke="#1f4e79" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#m)"/>
+  <!-- L1 strip -->
+  <rect x="192" y="336" width="320" height="30" rx="5" fill="#f2f2f2" stroke="#777"/>
+  <text x="200" y="348" font-size="8.6" font-weight="700">L1 Concurrency (runtime)</text>
+  <text x="200" y="360" font-size="8.2">one batch: plans × M copies × H weeks × paths; s₀ encoded once</text>
+  <!-- L4 column -->
+  <rect x="544" y="72" width="168" height="294" rx="6" fill="#fff3e0" stroke="#b5651d" stroke-dasharray="4,2"/>
+  <text x="552" y="87" font-weight="700" font-size="9.6">L4 Planner</text>
+  <g font-size="8.2">
+    <rect x="552" y="94" width="152" height="28" rx="4" fill="#fff" stroke="#b5651d"/>
+    <text x="558" y="105" font-weight="700">Envelope 𝒜(s₀, σ)</text><text x="558" y="116">bounds, budgets, user limits</text>
+    <rect x="552" y="128" width="152" height="48" rx="4" fill="#fff" stroke="#b5651d"/>
+    <text x="558" y="139" font-weight="700">Candidates, N = 30–100</text><text x="558" y="150">① precedent: kNN prior π̂β</text><text x="558" y="160">② rules: (s, S), cover, levers</text><text x="558" y="170">③ explore: LHS → CEM</text>
+    <rect x="552" y="182" width="152" height="28" rx="4" fill="#fff" stroke="#b5651d"/>
+    <text x="558" y="193" font-weight="700">Project into 𝒜, simulate</text><text x="558" y="204">every plan via L1 → L2</text>
+    <rect x="552" y="216" width="152" height="28" rx="4" fill="#fff" stroke="#b5651d"/>
+    <text x="558" y="227" font-weight="700">Score (lower is better)</text><text x="558" y="238">J̄(a) + λᵤ · std over M copies</text>
+    <rect x="552" y="250" width="152" height="28" rx="4" fill="#fff" stroke="#b5651d"/>
+    <text x="558" y="261" font-weight="700">Option set, K = 8–12</text><text x="558" y="272">Pareto, per lever, usual, new</text>
+    <rect x="552" y="284" width="152" height="28" rx="4" fill="#fff" stroke="#b5651d"/>
+    <text x="558" y="295" font-weight="700">Stage 2: impact</text><text x="558" y="306">option − baseline, week by week</text>
+    <rect x="552" y="320" width="152" height="38" rx="4" fill="#fde9e7" stroke="#c0504d" stroke-dasharray="3,2"/>
+    <text x="558" y="332" font-weight="700">L3 MIP refine (optional)</text><text x="558" y="343">CP-SAT: batches, MOQ, overtime</text><text x="558" y="353">re-simulated through L2</text>
+  </g>
+  <g stroke="#10233f" stroke-width="1.1" marker-end="url(#m)">
+    <line x1="628" y1="122" x2="628" y2="127"/><line x1="628" y1="176" x2="628" y2="181"/><line x1="628" y1="210" x2="628" y2="215"/><line x1="628" y1="244" x2="628" y2="249"/><line x1="628" y1="278" x2="628" y2="283"/><line x1="628" y1="312" x2="628" y2="319"/>
+  </g>
+  <!-- cross arrows -->
+  <g stroke="#10233f" stroke-width="1.2" marker-end="url(#m)">
+    <line x1="176" y1="22" x2="190" y2="22"/><line x1="192" y1="36" x2="178" y2="36"/>
+    <line x1="600" y1="50" x2="600" y2="70"/><line x1="676" y1="72" x2="676" y2="52"/>
+    <line x1="470" y1="50" x2="470" y2="94"/>
+    <line x1="176" y1="115" x2="206" y2="115"/>
+    <line x1="552" y1="196" x2="514" y2="196"/><line x1="512" y1="230" x2="550" y2="230"/>
+  </g>
+  <g font-size="7.2" fill="#333">
+    <text x="604" y="64">σ, limits</text><text x="672" y="64" text-anchor="end">options</text>
+    <text x="474" y="64">σ</text>
+    
+    <text x="528" y="192" text-anchor="middle">plans</text><text x="528" y="226" text-anchor="middle">KPIs</text>
+  </g>
+  <!-- bottom: training + behaviour prior -->
+  <rect x="192" y="378" width="320" height="64" rx="5" fill="#fff" stroke="#1f4e79"/>
+  <g font-size="8.2">
+    <text x="200" y="391" font-weight="700" font-size="8.8">World-model training (offline, strictly temporal split)</text>
+    <text x="200" y="403">per-operator losses + state loss; backprop into the encoder</text>
+    <text x="200" y="414">M independent copies; residuals calibrated on validation weeks</text>
+    <text x="200" y="425">leakage test; gates G1–G4 before a part is used</text>
+    <text x="200" y="436" fill="#555">planned: multi-week rollout training</text>
+  </g>
+  <rect x="544" y="378" width="168" height="64" rx="5" fill="#fff" stroke="#b5651d" stroke-dasharray="4,2"/>
+  <g font-size="8.2">
+    <text x="552" y="391" font-weight="700" font-size="8.8">Behaviour prior π̂β</text>
+    <text x="552" y="403">kNN retrieval → MDN → diffusion</text>
+    <text x="552" y="414">trained on decision examples</text>
+    <text x="552" y="425" fill="#555">later: GRPO inside L2,</text>
+    <text x="552" y="436" fill="#555">KL penalty to π̂β</text>
+  </g>
+  <g stroke="#10233f" stroke-width="1.2" fill="none" marker-end="url(#m)">
+    <line x1="340" y1="378" x2="340" y2="368"/>
+    <line x1="628" y1="378" x2="628" y2="368"/>
+    <path d="M176,300 L184,300 L184,456 L620,456 L620,444"/>
+    <line x1="184" y1="410" x2="190" y2="410"/>
+  </g>
+  <g font-size="7.2" fill="#333"><text x="344" y="375">weights θ₁…θ_M</text><text x="400" y="466" text-anchor="middle">decision examples (s, a) → behaviour prior; training records → world model</text></g>
+  <!-- legend -->
+  <g font-size="8">
+    <rect x="8" y="478" width="12" height="9" fill="#fff3e0" stroke="#b5651d"/><text x="24" y="486">learned</text>
+    <rect x="72" y="478" width="12" height="9" fill="#e8f5e9" stroke="#2e7d32"/><text x="88" y="486">fixed arithmetic / data</text>
+    <rect x="190" y="478" width="12" height="9" fill="#e3f2fd" stroke="#1f4e79"/><text x="206" y="486">world model</text>
+    <rect x="270" y="478" width="12" height="9" fill="#f3e5f5" stroke="#6a1b9a"/><text x="286" y="486">language</text>
+    <rect x="338" y="478" width="12" height="9" fill="#f2f2f2" stroke="#777"/><text x="354" y="486">runtime</text>
+    <line x1="410" y1="483" x2="430" y2="483" stroke="#333"/><text x="434" y="486">built</text>
+    <line x1="470" y1="483" x2="490" y2="483" stroke="#333" stroke-dasharray="4,2"/><text x="494" y="486">specified, not yet built</text>
+  </g>
+</svg>
+<div class="cap"><b>Figure 2.</b> Technical architecture. A question enters at L5 as a scenario σ and limits; L4 generates candidate plans, L1 runs them in one batch through the L2 world model (encoder → learned heads → fixed bookkeeping, re-encoded each week, M ensemble copies), L4 ranks them and L5 explains the result. L0 supplies the graph, start state and training data.</div>
+</div>
+
+<table>
+<tr><th style="width:7%">Layer</th><th style="width:24%">Component</th><th>Output</th><th style="width:15%">Status</th></tr>
+<tr><td>L5</td><td>Language interface</td><td>Scenario and limits in; plain-language explanation out</td><td><span class="tag t-todo">specified</span></td></tr>
+<tr><td>L4</td><td>Planner</td><td>8–12 options; then week-by-week impact of the chosen ones</td><td><span class="tag t-todo">specified</span></td></tr>
+<tr><td>L3</td><td>MIP refinement (optional)</td><td>Exact plan: batches, minimum orders, overtime on/off</td><td><span class="tag t-todo">specified</span></td></tr>
+<tr><td>L2</td><td>Hybrid graph world model</td><td>Next state in real units; ensemble band</td><td><span class="tag t-done">built</span> <span class="tag t-prog">improving</span></td></tr>
+<tr><td>L1</td><td>Concurrency</td><td>Batched plans × copies × weeks; same answers, faster</td><td><span class="tag t-prog">batched rollouts</span></td></tr>
+<tr><td>L0</td><td>Data foundation</td><td>Compiled graph, training records, decision examples, KPIs</td><td><span class="tag t-done">built</span></td></tr>
+</table>
+<p><b>One question, end to end (illustrative).</b> L5 turns “B +40% for four weeks while S is two weeks late on C — what should we do?” into σ and default limits. L4 builds about 80 candidates (a similar past week, expedite C, overtime on Line 1, reallocation, and explored mixes). L1 runs them × 5 copies × 8 weeks (about 3,200 weekly steps) in one batch. L4 returns 8–12 options; the user picks three; each is simulated in full against the unchanged plan. L5 explains the impact, citing the nearest past week; L3 can make the chosen plan exact.</p>
+
+<h2>6. Data foundation (L0)</h2>
+<p><b>Knowledge graph → compiled graph.</b> Master data lives in a knowledge graph (source of truth, name resolution, provenance). A compiler extracts it as of a date, assigns stable indices by business key, sorts edges for fast neighbour sums, proves the BOM acyclic by topological sort, and versions the result; the index map is saved with every model checkpoint.</p>
+<table>
+<tr><th>Raw source</th><th>Becomes</th><th style="width:30%">Role</th></tr>
+<tr><td>Inventory snapshots; backlog ledger</td><td>I<sub>t</sub>, B<sub>t</sub></td><td>State</td></tr>
+<tr><td>Open purchase orders (qty, promised week)</td><td>Order book / P<sub>t</sub></td><td>State</td></tr>
+<tr><td>Production plan, POs, expedites, S&amp;OP decisions</td><td>a<sub>t</sub></td><td>Action</td></tr>
+<tr><td>Production confirmations, allocation records, scrap</td><td>Realised output, allocated qty, yield</td><td>Labels for learned operators</td></tr>
+<tr><td>Receipts vs orders and quotes</td><td>Realised delay and fill</td><td>Exogenous; supplier labels</td></tr>
+<tr><td>Sales, shipments, forecasts; capacity calendar</td><td>d<sub>t</sub>, forecasts, C<sub>t</sub></td><td>Exogenous / state</td></tr>
+</table>
+<p>The pipeline yields <b>training records</b> (s, a, ξ, s′) for the world model and <b>decision examples</b> (s, a) for the behaviour model, one record per network-week. <b>Information discipline:</b> every input is tagged by when it becomes known (an unannounced breakdown only from the next week; a supplier’s true reliability never), and a leakage test checks that garbling hidden values changes no input. A rolling 13-week <b>supply plan of record</b>, the S&amp;OP consensus and a <b>KPI layer</b> (forecast accuracy and bias, plan attainment, supplier OTIF, cover, stock-outs, service, lever costs) are kept alongside.</p>
+
+<h2>7. Hybrid graph world model (L2)</h2>
+<div class="fig">
+<svg viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#10233f"/></marker></defs>
+  <g font-size="9.3" text-anchor="middle">
+    <rect x="5" y="15" width="130" height="95" rx="6" fill="#f2f2f2" stroke="#777"/>
+    <text x="70" y="33" font-weight="700" font-size="10.3">Inputs, week t</text>
+    <text x="70" y="50">state: stock, backlog,</text><text x="70" y="62">open orders, capacity</text>
+    <text x="70" y="78">action: plan, orders,</text><text x="70" y="90">expedites, levers</text><text x="70" y="104">exogenous: demand, events</text>
+    <rect x="160" y="15" width="120" height="95" rx="6" fill="#e3f2fd" stroke="#1f4e79"/>
+    <text x="220" y="33" font-weight="700" font-size="10.3">Graph encoder</text>
+    <text x="220" y="52">message passing over</text><text x="220" y="64">BOM, lines, suppliers;</text><text x="220" y="76">plan enters after the</text><text x="220" y="88">state is encoded</text><text x="220" y="102">→ one vector per node</text>
+    <rect x="305" y="15" width="135" height="95" rx="6" fill="#fff3e0" stroke="#b5651d"/>
+    <text x="372" y="33" font-weight="700" font-size="10.3">Learned operators</text>
+    <text x="372" y="52">allocation under scarcity</text><text x="372" y="66">realised production</text><text x="372" y="80">yield</text><text x="372" y="94">supplier delay and fill</text>
+    <rect x="465" y="15" width="135" height="95" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
+    <text x="532" y="33" font-weight="700" font-size="10.3">Fixed bookkeeping</text>
+    <text x="532" y="52">BOM explosion</text><text x="532" y="66">component consumption</text><text x="532" y="80">pipeline advance</text><text x="532" y="94">stock and backlog balance</text>
+    <rect x="625" y="15" width="90" height="95" rx="6" fill="#f2f2f2" stroke="#777"/>
+    <text x="670" y="45" font-weight="700" font-size="10.3">State t+1</text><text x="670" y="62">real units,</text><text x="670" y="76">units conserved</text>
+  </g>
+  <g stroke="#10233f" stroke-width="1.4" marker-end="url(#a3)">
+    <line x1="135" y1="62" x2="158" y2="62"/><line x1="280" y1="62" x2="303" y2="62"/><line x1="440" y1="62" x2="463" y2="62"/><line x1="600" y1="62" x2="623" y2="62"/>
+  </g>
+  <path d="M670,110 C670,140 70,140 70,112" fill="none" stroke="#10233f" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#a3)"/>
+  <text x="370" y="153" font-size="9" text-anchor="middle" fill="#444">re-encode the bookkept state and repeat for the next week</text>
+</svg>
+<div class="cap"><b>Figure 3.</b> One week of the world model. Only the orange block is learned; the encoder is trained through it.</div>
+</div>
+<table>
+<tr><th style="width:22%">Operator</th><th style="width:9%">Type</th><th>Computes</th><th style="width:19%">Fallback rule</th><th style="width:14%">Status</th></tr>
+<tr><td>BOM explosion, availability</td><td>Fixed</td><td>Component needs from the plan; on-hand plus arrivals</td><td>—</td><td><span class="tag t-done">exact</span></td></tr>
+<tr><td>Allocation under scarcity</td><td>Learned</td><td>Share of its need each item gets when a part is short</td><td>Proportional</td><td><span class="tag t-prog">weakest</span></td></tr>
+<tr><td>Realised production</td><td>Learned</td><td>Output given plan, materials, capacity, congestion</td><td>Feasible plan</td><td><span class="tag t-done">built</span></td></tr>
+<tr><td>Yield</td><td>Learned</td><td>Good fraction of output</td><td>Mean yield</td><td><span class="tag t-done">built</span></td></tr>
+<tr><td>Supplier delay and fill</td><td>Learned</td><td>Distribution of weeks late and share delivered, per order</td><td>Quote, in full</td><td><span class="tag t-done">built</span></td></tr>
+<tr><td>Consumption, pipeline, balance</td><td>Fixed</td><td>Use components; advance order book; settle stock and backlog</td><td>—</td><td><span class="tag t-done">exact</span></td></tr>
+</table>
+<div class="eq">q̂<sub>t</sub>(v) = min( f<sub>prod</sub>(z<sub>t</sub>(v), a<sub>t</sub><sup>plan</sup>(v), ξ<sub>t</sub>), feasible<sub>t</sub>(v) )</div>
+<div class="eq">I<sub>t+1</sub> = I<sub>t</sub> + arr<sub>t</sub> + ŷ<sub>t</sub>⊙q̂<sub>t</sub> − cons<sub>t</sub> − ship<sub>t</sub>,    B<sub>t+1</sub> = max(0, B<sub>t</sub> + d<sub>t</sub> − ship<sub>t</sub>)</div>
+<p><b>What is learned.</b> A function is learned only if it is behavioural (not an identity), endogenous (not set from outside, like demand) and genuinely uncertain with enough data. Everything else stays fixed, exogenous or a parameter. The physical state is carried in real units outside the latent; operators read the latent and emit real quantities, so no decoder is needed.</p>
+<p><b>Encoder.</b> Specified as relation-specific message passing, <span class="math">h<sub>v</sub><sup>(k+1)</sup> = σ( W<sub>0</sub>h<sub>v</sub><sup>(k)</sup> + Σ<sub>r</sub> Σ<sub>u∈N<sub>r</sub>(v)</sub> W<sub>r</sub>h<sub>u</sub><sup>(k)</sup> / |N<sub>r</sub>(v)| )</span>. The implemented “world encoder” adds, from experiment (13.3): BOM-weighted sum, mean and max messages; the plan entering <em>after</em> the state, so one encoding serves every candidate; an exact rationing-arithmetic input (proportional share, material and capacity cover); and dropout with pre-training for small data. It has no loss of its own and is trained through the operators.</p>
+<p><b>Re-encoding and uncertainty.</b> Each week the encoder re-runs on the bookkept state rather than predicting the next latent, so conservation is checked every step and errors cannot compound unseen. Uncertainty comes from M independently trained copies (3 for diagnostics, 5 final), sampled residuals fitted on validation weeks, and sampled outcomes of orders already open. Rollouts return a median and a P10–P90 band; copy disagreement is the confidence signal.</p>
+<p><b>Scenarios.</b> In replay, ξ is actual; in forward use it comes from forecasts, the supplier operator, the capacity calendar and price forecasts. A scenario edits these inputs (demand ×1.4, availability 0.6, an outage, steel +15%) or overrides an operator (“every S4 delivery due in these weeks arrives two weeks late”), announced to planners or not.</p>
+
+<h2>8. Planner (L4)</h2>
+<p>Every candidate must fit an <b>action envelope</b> <span class="math">𝒜(s, σ) = { a : l ≤ a ≤ u, g<sub>k</sub>(a) ≤ b<sub>k</sub> }</span>: production between 0 and capacity plus allowed overtime, orders within supplier minimums and approved suppliers, expedite budget, protected-customer shares, at most ±30% change from the current plan, a cost cap. Defaults come from master data; the user can tighten or loosen them (“overtime up to 20%, no new suppliers”). Candidates are projected into 𝒜 (clipped, rounded to order multiples, scaled to budget) before simulation.</p>
+<table>
+<tr><th style="width:20%">Source</th><th>How</th><th style="width:30%">Share of N (close / weak / no precedent)</th></tr>
+<tr><td>① Precedent (behaviour prior π̂β)</td><td>Nearest past weeks by encoder or feature distance; actions rescaled to today; “as done in week 37”. Later a mixture density network, then a diffusion policy. Weeks beyond threshold τ are dropped.</td><td>40% / 20% / 0%</td></tr>
+<tr><td>② Policy rules</td><td>Produce-to-cover at several safety-stock settings; base-stock and (s, S); targeted levers (expedite, overtime on the bottleneck, reallocate)</td><td>20% / 30% / 30%</td></tr>
+<tr><td>③ Bounded exploration</td><td>Latin hypercube samples across 𝒜, then 3–5 rounds of the cross-entropy method (sample, simulate, keep the best, refit), seeded from ① and ② when they exist</td><td>40% / 50% / 70%</td></tr>
+</table>
+<div class="eq">score(a) = J̄(a) + λ<sub>u</sub> std<sub>M</sub>(J(a)) + λ<sub>d</sub> · distance to nearest historical (s, a),    λ<sub>d</sub> = 0 by default</div>
+<p><b>Keeping exploration honest.</b> The fixed operators enforce BOM, capacity and balance for any action, so explored plans cannot create impossible states; only learned behaviour extrapolates. When an input leaves its training range, that operator is flagged and blended toward its rule, and the plan is labelled exploratory with its distance to the nearest precedent. How far this holds is an open question (17.4).</p>
+<p><b>Two stages.</b> <em>Stage 1</em> returns K = 8–12 options from the situation alone: lowest cost (service above a floor), highest service, balanced (these three lie on the cost–service Pareto front), best per lever, usual practice, and at least one exploratory plan if it scores close to the best. <em>Stage 2</em> simulates the selected options and a baseline (current plan unchanged) in full and reports weekly states, KPIs (service, stock-out weeks, cost by type), <b>impact = option − baseline</b>, and confidence.</p>
+
+<h2>9. MIP, language, RL and routing (L3, L5)</h2>
+<ul>
+<li><b>MIP refinement (L3, optional).</b> CP-SAT, warm-started from the planner’s direction (“about 500 extra units”), returns an exact plan (“480 in four batches of 120, at S’s minimum order”), re-simulated through L2 so its KPIs share one source.</li>
+<li><b>Language interface (L5).</b> Qwen3-1.7B with LoRA and JSON-schema-constrained decoding. Inbound: question → scenario, limits, state query, routing. Outbound: presents options and explains impact, citing the historical analogue. It never computes a number; narration is checked for number faithfulness.</li>
+<li><b>RL fine-tuning (later stage, after gates pass).</b> For each historical start state, sample G actions from π<sub>θ</sub>, roll them through L2, score with R(a) = −J(a) − λ<sub>u</sub> std<sub>M</sub>(J(a)), and update by group-relative advantage (GRPO) with a KL penalty to the prior:
+<div class="eq">max<sub>θ</sub> 𝔼[ (1/G) Σ<sub>i</sub> (R<sub>i</sub> − R̄) log π<sub>θ</sub>(a<sub>i</sub> | s) ] − β KL(π<sub>θ</sub> ‖ π<sub>β</sub>)</div>
+The penalty stops the policy exploiting model error; the KL limits drift; actions are always projected into 𝒜.</li>
+</ul>
+<table>
+<tr><th style="width:26%">Case the model cannot handle</th><th>Routing</th></tr>
+<tr><td>New node (&lt; 26 weeks history)</td><td>Fixed operators with stated planning parameters</td></tr>
+<tr><td>Never-seen situation</td><td>Disagreement flag above a calibrated threshold → hand-written fallback rule</td></tr>
+<tr><td>Action beyond historical range</td><td>Capped by fixed operators; learned output blended to rule; plan labelled exploratory</td></tr>
+<tr><td>No precedent at all</td><td>Planner uses rules and exploration only; reported as “no historical analogue”</td></tr>
+<tr><td>Strategic (new site or line)</td><td>Separate design optimiser; HGWM simulates each configuration</td></tr>
+</table>
+
+<h2>10. Training</h2>
+<div class="eq">ℒ = Σ<sub>j</sub> w<sub>j</sub> ℒ<sub>j</sub> + w<sub>s</sub> ‖ ŝ<sub>t+1</sub> − s<sub>t+1</sub> ‖²<sub>normalised</sub></div>
+<p>Each learned operator has a supervised next-week target (allocated share, output, yield, delay class by cross-entropy, fill; MSE or Huber), plus a state-level term for errors that compound through bookkeeping. Targets are normalised per node; rationed weeks are up-weighted. Phases: (1) one-step, teacher-forced, with encoder pre-training through the operators; (2) scheduled multi-week rollout training, 2 → 4 → 8 weeks (planned); (3) strictly temporal validation, never shuffled across time. Small neural heads trained jointly with the encoder matched or beat gradient-boosted trees and keep the model differentiable, so only neural heads are used.</p>
+<table>
+<tr><th>Item</th><th>Value</th><th>Item</th><th>Value</th></tr>
+<tr><td>Encoder width</td><td>16–32 dims; dropout 0.3–0.5 on node vectors</td><td>Ensemble M</td><td>3 (diagnostics), 5 (final)</td></tr>
+<tr><td>Rollout</td><td>copies × 20 paths; 8 weeks ≈ 1 s on CPU</td><td>Planner N / H / K</td><td>30–100 / 8 weeks / 8–12</td></tr>
+<tr><td>λ<sub>u</sub>, λ<sub>d</sub></td><td>Tuned on validation; λ<sub>d</sub> = 0</td><td>RL G / β</td><td>8–10 / 0.1 (later)</td></tr>
+</table>
+
+<!-- ========================= PART III ========================= -->
+<div class="part">Part III. Evidence and evaluation<small>Test bed, build status, results to date, evaluation protocol</small></div>
+
+<h2>11. Test bed: a supply chain with known truth</h2>
+<p>With company data, the outcome of an action never taken cannot be observed, so offline evaluation is partly a model grading itself. We therefore built a calibrated <b>generator</b> of a pump manufacturer that plays the real company: its true behaviour is known, any scenario or policy can be re-run for the true answer, and it can be made as messy as real data. The method retrains on real history before use.</p>
+<table>
+<tr><th style="width:16%">Area</th><th>What the generator simulates</th></tr>
+<tr><td>Demand</td><td>Calibrated from a listed Indian pump maker’s public revenue: farm pumps (monthly seasonality), solar pumps via government tenders (quarter-end lumps). Forecasts from past data only, ~56–58% one-week accuracy, drifting bias. Unmet demand ships late, lumps or cancels.</td></tr>
+<tr><td>Planning</td><td>Weekly MRP from frozen plans; (s, S) with EOQ, MOQ, lot multiples; safety stock from forecast error, reviewed quarterly, over-reacting after stock-outs; 13-week plan of record; monthly S&amp;OP levers applied with judgement.</td></tr>
+<tr><td>Suppliers</td><td>Drifting re-quoted lead times; late, short and early deliveries (more for large orders); reliability patches; hidden sub-suppliers hitting several suppliers 2–3 weeks apart.</td></tr>
+<tr><td>Production</td><td>Congestion losses, variable yield, stretching make times; maintenance, festival shutdowns, breakdowns, power cuts (some unannounced).</td></tr>
+<tr><td>Allocation, events</td><td>Scarce parts rationed by priority with week-to-week variation; 62–72 events per 5-year dataset.</td></tr>
+</table>
+<p>Units are conserved every week (the run fails otherwise); regeneration is byte-identical per seed; random numbers are drawn up front, so adding a scenario or changing a rule leaves everything else identical and comparisons are exactly paired.</p>
+<table>
+<tr><th style="width:18%"></th><th>Reference pilot (7 items)</th><th>Large network (current results)</th></tr>
+<tr><td>Products</td><td>2 pumps</td><td>10 pumps: 6 farm (Line 1), 4 solar (Line 3)</td></tr>
+<tr><td>Made parts</td><td>Casting, impeller</td><td>8 (castings, impellers, motors, controller), each shared by 3–6 pumps</td></tr>
+<tr><td>Bought parts</td><td>Motor, seal kit, steel</td><td>15 (steel, copper, laminations, bearings, electronics, …)</td></tr>
+<tr><td>Lines / suppliers / BOM</td><td>2 / 3 in BOM / 2 levels</td><td>4 / 12 + 2 hidden sub-suppliers / 3 levels</td></tr>
+<tr><td>Datasets</td><td>20 seeds × 260 weeks</td><td>8 seeds × 260 weeks</td></tr>
+</table>
+<table>
+<tr><th>Realism (large network)</th><th class="num">Range</th><th>Target</th><th>Realism</th><th class="num">Range</th><th>Target</th></tr>
+<tr><td>Line utilisation P95</td><td class="num">0.88–0.91</td><td>0.85–0.95</td><td>Supplier OTIF</td><td class="num">79–87%</td><td>75–90%</td></tr>
+<tr><td>Pump fill rate</td><td class="num">91.7–96.0%</td><td>90–97%</td><td>Forecast accuracy (1 wk)</td><td class="num">56–58%</td><td>~60%</td></tr>
+<tr><td>Rationed allocation rows</td><td class="num">8.9–13.1%</td><td>≥ 10%</td><td>Shared parts binding</td><td class="num">all</td><td>all</td></tr>
+</table>
+<p><b>Data rules.</b> Train on at most 15 years (datasets 0–2, weeks 2–182); select on weeks 183–221; score only on datasets 3–7; weeks 222–260 kept untouched.</p>
+
+<h2>12. Build status</h2>
+<table>
+<tr><th style="width:32%">Component</th><th style="width:13%">Status</th><th>What exists</th></tr>
+<tr><td>Synthetic generator v3.1</td><td><span class="tag t-done">done</span></td><td>Planning cycle, suppliers, lines, events, hidden sub-suppliers; scenario events</td></tr>
+<tr><td>L0 graph, pipeline, KPI layer</td><td><span class="tag t-done">done</span></td><td>Compiled graph, known-at-time features, records, decision examples, KPIs</td></tr>
+<tr><td>L2 bookkeeping, operators, rollouts</td><td><span class="tag t-done">done</span></td><td>Exact replay; neural operator heads; batched rollouts, re-encoding, calibrated bands</td></tr>
+<tr><td>L2 world encoder</td><td><span class="tag t-prog">in progress</span></td><td>Beats hand-made features over 8 weeks; allocation still behind</td></tr>
+<tr><td>Scenario (what-if) engine</td><td><span class="tag t-done">done</span></td><td>True answers from the generator; model-side edits and overrides</td></tr>
+<tr><td>History-driven operators</td><td><span class="tag t-prog">in progress</span></td><td>Supplier risk, demand bias, backlog fate, line and planner behaviour</td></tr>
+<tr><td>Network viewer</td><td><span class="tag t-done">done</span></td><td>Network map, plans vs actuals, week view</td></tr>
+<tr><td>Rollout training; closed-loop policy</td><td><span class="tag t-todo">next</span></td><td>Specified</td></tr>
+<tr><td>L4 prior and planner; L3; L5; gates</td><td><span class="tag t-todo">planned</span></td><td>Specified (Sections 8, 9, 14)</td></tr>
+</table>
+<p>More than 300 automated tests; coverage about 97–98%.</p>
+
+<h2>13. Results to date</h2>
+<p>All results are on held-out data unless stated.</p>
+<h3>13.1 Exact accounting</h3>
+<p>The bookkeeping replays history with <b>0 mismatches over 8 datasets × 260 weeks × 33 items</b>. With actual outcomes in place of the learned operators, 8-week rollouts reproduce history exactly. With random weights and random plans every state stays non-negative and conserved. Re-encoding reproduces the training inputs exactly.</p>
+
+<h3>13.2 Multi-week rollouts</h3>
+<p>Rollouts start from what planners knew at a week’s close, with actual decisions and exogenous values. Median-path error, % of actual, at 4 / 8 weeks (datasets 3–7, 46 start weeks each):</p>
+<table>
+<tr><th>Quantity</th><th class="num">World model (graph encoder)</th><th class="num">Hand-made features</th><th class="num">Fixed rules (hand-built simulator)</th></tr>
+<tr><td>Stock</td><td class="num"><b>18.1 / 22.5</b></td><td class="num">18.4 / 23.2</td><td class="num">20.4 / 25.7</td></tr>
+<tr><td>Production started</td><td class="num"><b>9.8 / 10.2</b></td><td class="num">10.4 / 10.7</td><td class="num">10.8 / 11.4</td></tr>
+<tr><td>Receipts</td><td class="num"><b>38.7 / 34.5</b></td><td class="num">38.9 / 36.9</td><td class="num">40.3 / 37.4</td></tr>
+<tr><td>In transit</td><td class="num"><b>8.5 / 8.5</b></td><td class="num">8.7 / 8.9</td><td class="num">9.1 / 8.9</td></tr>
+<tr><td>Backlog</td><td class="num">32.0 / <b>47.3</b></td><td class="num"><b>31.7</b> / 53.7</td><td class="num">35.7 / 52.1</td></tr>
+</table>
+<p>Learned operators beat the hand-built simulator on every quantity, and the graph encoder now beats hand-made features over 8 weeks. Receipts are the largest error: they depend on when open orders really arrive, which the model can only sample.</p>
+
+<h3>13.3 Does a graph encoder earn its place?</h3>
+<p>Rule set in advance: beat features-only by ≥ 5% on a key measure without losing &gt; 2% on any.</p>
+<table>
+<tr><th style="width:28%">Finding</th><th>Evidence</th></tr>
+<tr><td>A leak found and removed</td><td>Supplier true reliability had been an input. After removal all models got worse on delays (the honest level); a leakage test now guards every input.</td></tr>
+<tr><td>Pilot (7 items): encoder fails</td><td>−1.3% / +1.1% / −0.8% (rationed allocation / late-order loss / 8-week stock). A randomly rewired graph scored as well; a hidden shared sub-supplier was not picked up. Hand-made features became the default.</td></tr>
+<tr><td>Why</td><td>On 7 items a few exact ratios capture almost every cross-item effect; this motivated the 33-item network.</td></tr>
+<tr><td>Large network: free-form encoder memorises</td><td>It learned which week it was, not the rationing: allocation error 13.2 units, no better than proportional. Exact rationing arithmetic plus dropout brought it to ~9, still behind features (9.07 vs 8.26).</td></tr>
+<tr><td>History adds little here</td><td>Extra history changed most gradient-boosting targets by &lt; ±4%: the data carries little history signal.</td></tr>
+</table>
+
+<h3>13.4 Calibrated uncertainty</h3>
+<table>
+<tr><th>Share inside P10–P90 (target ~80%), 1 / 4 / 8 weeks</th><th class="num">Before calibration</th><th class="num">After calibration</th></tr>
+<tr><td>Stock</td><td class="num">11 / 27 / 55%</td><td class="num"><b>65 / 75 / 76%</b></td></tr>
+<tr><td>Production started</td><td class="num">12 / 22 / 30%</td><td class="num"><b>79 / 80 / 80%</b></td></tr>
+<tr><td>Receipts</td><td class="num">88 / 62 / 67%</td><td class="num"><b>94 / 87 / 88%</b></td></tr>
+<tr><td>In transit</td><td class="num">55 / 58 / 63%</td><td class="num"><b>83 / 85 / 85%</b></td></tr>
+</table>
+<p>Most missing spread came from open orders assumed to arrive on promise in full. One-week stock bands are still narrow.</p>
+
+<h3>13.5 What-if tests against the true system</h3>
+<p>The generator re-runs a held-out dataset with one added event (true answer); the model gets the same change. Effect = scenario − base, per item and week, on directly affected items. Columns: <b>direction</b> (share of material cells with the right sign) / <b>band</b> (true effect inside P10–P90) / <b>size</b> (model total ÷ true total).</p>
+<table>
+<tr><th>Scenario (15 runs each)</th><th class="num">World model</th><th class="num">Features</th><th class="num">Fixed rules</th><th>Verdict</th></tr>
+<tr><td>Line 2 −50% capacity, 2 weeks, unannounced</td><td class="num">0.98 / 0.81 / 0.93</td><td class="num">0.97 / 0.11 / 0.98</td><td class="num">0.96 / 0.27 / 1.02</td><td class="good">pass</td></tr>
+<tr><td>Orders placed with S4 arrive 2 weeks late, 4 weeks</td><td class="num">0.97 / 0.91 / 0.68</td><td class="num">1.00 / 0.21 / 0.72</td><td class="num">0.79 / 0.79 / 0.97</td><td class="good">pass</td></tr>
+<tr><td>Farm-pump demand +50%, 2 weeks</td><td class="num">0.97 / 0.89 / 0.92</td><td class="num">0.93 / 0.79 / 0.93</td><td class="num">0.90 / 0.75 / 0.92</td><td class="good">pass</td></tr>
+<tr><td>All S4 deliveries in a 4-week window 2 weeks late: knock-on to products using S4 parts</td><td class="num">0.77 / 0.62 / 0.67</td><td class="num">0.69 / 0.24 / 0.85</td><td class="num">0.64 / 0.10 / 0.92</td><td class="bad">not yet (bar 0.80 / 0.70)</td></tr>
+</table>
+<p>The world model’s bands are where it most clearly wins. In the last test the delay itself is exact (receipts within 1%), but the knock-on fails on <b>rationing a scarce shared part</b>: when laminations run short the true system cuts motor M1 by 370 and M2 by 115; the world model raises M1 (+268) and cuts M2 (−268). Line-outage knock-on to pump backlog is also weak.</p>
+
+<h3>13.6 History-driven operators</h3>
+<p>Operators that predict what builds up over time (supplier late share and delay, demand bias, backlog fate, late lots, planner safety-stock boosts and S&amp;OP levers, plan reliability) beat their best simple baseline on 14 of 17 targets; e.g. loss vs a trailing rule: backlog cleared 0.39, S&amp;OP expedite / overtime 0.47 / 0.51, supplier late share 0.73. Negative: history-aware versions do not yet beat snapshot-only ones, and a supplier’s problem is not anticipated from its sub-supplier’s earlier effect on others (too few episodes).</p>
+
+<h3>13.7 Lessons so far</h3>
+<ol>
+<li><b>Exact structure is the cheapest accuracy</b>: rationing arithmetic did more for allocation than any encoder change.</li>
+<li><b>A graph encoder helps only with shared structure</b> that features cannot summarise; always test against a shuffled graph.</li>
+<li><b>Information discipline beats model size</b>: leaked inputs flattered every model.</li>
+<li><b>Bands must include what is already in flight.</b></li>
+<li><b>Rationing of shared scarce parts is the hardest learned behaviour</b> and decides disruption knock-on.</li>
+</ol>
+
+<h2>14. Evaluation protocol and acceptance gates</h2>
+<p><b>Baselines.</b> Prediction: persistence; fixed-rule simulator (plan = output, quote = lead time, mean yield, proportional allocation); features-only; a fully latent model (not yet built). Recommendation: the historical action; tuned produce-to-cover and base-stock; the behaviour prior alone; unguided search.</p>
+<table>
+<tr><th style="width:22%">Aspect</th><th>Metric</th></tr>
+<tr><td>Accuracy</td><td>Per-operator error vs fixed rule and vs best possible (from the generator); 1 / 4 / 8-week rollout error</td></tr>
+<tr><td>Physical validity</td><td>Conservation error, negative values: must be zero</td></tr>
+<tr><td>Uncertainty</td><td>P10–P90 coverage; rank correlation of disagreement with error; AUROC for flagging worst errors</td></tr>
+<tr><td>Scenario fidelity</td><td>Direction, band, size and timing of effects vs the true system</td></tr>
+<tr><td>Policy ranking</td><td>Rank agreement with true costs; regret of the top pick; error vs distance from past practice</td></tr>
+<tr><td>Recommendation</td><td>Top plan vs historical action, judged by the true system; levers covered; impact (option − baseline) error</td></tr>
+</table>
+<table>
+<tr><th style="width:6%">RQ</th><th>Question</th><th style="width:24%">Evidence so far</th></tr>
+<tr><td>RQ1</td><td>Does the hybrid model predict better than naive and mechanistic baselines?</td><td><span class="good">Yes</span> (13.2)</td></tr>
+<tr><td>RQ2</td><td>Do fixed identities + re-encoding beat fully latent dynamics on conservation and multi-week stability?</td><td><span class="mid">Conservation yes; latent comparison pending</span></td></tr>
+<tr><td>RQ3</td><td>Does the three-source planner beat the historical decision, including without precedent?</td><td>Pending (planner)</td></tr>
+<tr><td>RQ4</td><td>Do disagreement flags identify unreliable predictions (new nodes, unseen situations, unfamiliar policies)?</td><td><span class="mid">Bands calibrated; flag test pending</span></td></tr>
+<tr><td>RQ5</td><td>Does constrained RL improve on the prior without exploiting model error?</td><td>Later stage</td></tr>
+</table>
+<p><b>Ablations</b> remove one choice each: encoder, true graph (shuffled), fixed bookkeeping (all learned), re-encoding, rationing arithmetic, prior, uncertainty penalty, diversity, exploration, envelope projection, KL. <b>Exploration tests</b>: no-precedent weeks and out-of-history scenarios; exploration on vs off; tight, medium and loose envelopes.</p>
+
+<div class="fig">
+<svg viewBox="0 0 720 132" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs><marker id="m4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#10233f"/></marker></defs>
+  <g font-size="8.8" text-anchor="middle">
+    <rect x="6" y="40" width="160" height="52" rx="5" fill="#f2f2f2" stroke="#777"/>
+    <text x="86" y="58" font-weight="700">Held-out start week s₀</text><text x="86" y="71">datasets 3–7, identical</text><text x="86" y="83">history up to s₀</text>
+    <rect x="214" y="6" width="190" height="50" rx="5" fill="#e8f5e9" stroke="#2e7d32"/>
+    <text x="309" y="24" font-weight="700">Generator = true system</text><text x="309" y="37">re-run with the scenario or policy</text><text x="309" y="49">(paired random numbers)</text>
+    <rect x="214" y="76" width="190" height="50" rx="5" fill="#e3f2fd" stroke="#1f4e79"/>
+    <text x="309" y="94" font-weight="700">World model (trained on 0–2)</text><text x="309" y="107">same change as input edit</text><text x="309" y="119">or operator override</text>
+    <rect x="444" y="6" width="120" height="50" rx="5" fill="#fff" stroke="#2e7d32"/>
+    <text x="504" y="27" font-weight="700">true effect Δ*</text><text x="504" y="41">or true policy cost</text>
+    <rect x="444" y="76" width="120" height="50" rx="5" fill="#fff" stroke="#1f4e79"/>
+    <text x="504" y="97" font-weight="700">predicted Δ̂</text><text x="504" y="111">+ P10–P90 band</text>
+    <rect x="600" y="34" width="114" height="64" rx="5" fill="#fff3e0" stroke="#b5651d"/>
+    <text x="657" y="52" font-weight="700">Compare</text><text x="657" y="65">direction · band · size</text><text x="657" y="77">rank agreement</text><text x="657" y="89">regret of top pick</text>
+  </g>
+  <g stroke="#10233f" stroke-width="1.2" fill="none" marker-end="url(#m4)">
+    <path d="M166,58 L190,58 L190,31 L212,31"/><path d="M166,74 L190,74 L190,101 L212,101"/>
+    <line x1="404" y1="31" x2="442" y2="31"/><line x1="404" y1="101" x2="442" y2="101"/>
+    <path d="M564,31 L582,31 L582,56 L598,56"/><path d="M564,101 L582,101 L582,76 L598,76"/>
+  </g>
+</svg>
+<div class="cap"><b>Figure 4.</b> Scoring against truth. On company data the outcome of an untaken action is unobservable; the generator supplies it, so what-if answers, recommendations and policy rankings can be scored before deployment. Shadow mode remains the only test with real outcomes.</div>
+</div>
+
+<table>
+<tr><th style="width:6%">Gate</th><th>Test</th><th style="width:27%">Threshold</th><th style="width:25%">Status</th></tr>
+<tr><td>G1</td><td>Conservation over full replay</td><td>Rel. error &lt; 1e-4; no negatives</td><td><span class="good">passed (exact)</span></td></tr>
+<tr><td>G2</td><td>Each learned operator vs its rule</td><td>Clear improvement, else rule</td><td><span class="good">passed</span></td></tr>
+<tr><td>G3</td><td>GNN encoder vs features-only</td><td>Improvement, else features</td><td><span class="mid">failed on pilot; narrow pass on large network; allocation behind</span></td></tr>
+<tr><td>G4</td><td>Ensemble disagreement vs error</td><td>Positive rank correlation</td><td>pending</td></tr>
+<tr><td>G5</td><td>Top plan vs historical action</td><td>Better under the true system</td><td>pending</td></tr>
+<tr><td>G6</td><td>Shadow mode</td><td>Judged useful in most reviewed weeks</td><td>pending (real data)</td></tr>
+<tr><td>G7</td><td>RL-tuned policy</td><td>Beats prior with penalties on</td><td>later</td></tr>
+</table>
+<p class="note">Failing a gate means falling back to the simpler rule, which is an acceptable result.</p>
+
+<!-- ========================= PART IV ========================= -->
+<div class="part">Part IV. Discussion and outlook<small>Design choices, limitations, roadmap and candidate focused studies</small></div>
+
+<h2>15. Discussion</h2>
+<p>The main bet is that <b>separating known accounting from learned behaviour</b>, and <b>proposing from history and rules before optimising</b>, buy trust and data efficiency at a modest cost in flexibility. Results so far support the first: exact structure gave the largest, most reliable gains.</p>
+<table>
+<tr><th style="width:24%">Alternative</th><th>Why not (as the core)</th></tr>
+<tr><td>Fully coded simulator</td><td>Knows only master data, so misses overrides, chronic lateness and real throughput; beaten on every rollout quantity (13.2). Kept as fallback and reference judge.</td></tr>
+<tr><td>RSSM / Dreamer</td><td>No conservation guarantee; learns arithmetic that needs no learning; needs far more data than one company has.</td></tr>
+<tr><td>Latent rollout (JEPA-AC)</td><td>Latent trajectories cannot be checked against physical law; optimisers need real numbers.</td></tr>
+<tr><td>Discrete latents (IRIS)</td><td>Codebooks serve a token transformer HGWM does not have, and block encoder gradients.</td></tr>
+</table>
+<p><b>Behaviour prior.</b> Precedent gives realistic, explainable candidates where the model has evidence, at the cost of conservatism; rules and bounded exploration add what history never contained, the envelope keeps them legal and the uncertainty penalty keeps them credible. <b>ORPR</b>, the nearest deployed system, differs in using a coded replay, OR-derived labels, single-echelon scope and one decision; its finding that expert fine-tuning fixed over-conservative behaviour in promotions supports learning from planners. <b>Human in the loop:</b> fixed operators trace to the knowledge graph, learned ones can be swapped for their rule, plans cite an analogue, and planners’ accepted or rejected recommendations become new decision examples.</p>
+
+<h2>16. Limitations</h2>
+<ul>
+<li><b>Synthetic evidence.</b> Real data adds unlogged reasons, mislabelled fields and regime changes; retraining and re-validation are required.</li>
+<li><b>Data scale.</b> A company has a few years of weekly history; flexible models memorise. Gates make this measurable.</li>
+<li><b>Hidden reasons and confounding.</b> The log shows actions, not why; some learned operators (notably allocation) partly encode planners’ own priority habits, and may be wrong when a plan changes them.</li>
+<li><b>Counterfactual evaluation and shift.</b> On real data offline scores are model estimates; exploration deliberately leaves covered ground. Envelope, penalty and range checks reduce but cannot remove extrapolation error.</li>
+<li><b>Non-stationarity and scope.</b> Drift sets retraining cadence; network design, pricing, routing and dual sourcing are out of scope for now.</li>
+</ul>
+
+<h2>17. Roadmap and candidate focused studies</h2>
+<table>
+<tr><th style="width:20%">Milestone</th><th>Contents</th><th style="width:14%">Status</th></tr>
+<tr><td>A: world model works</td><td>Data and planning cycle, graph, bookkeeping, operators, rollouts, ensembles, encoder tests, history-driven operators, rollout training</td><td><span class="tag t-prog">mostly done</span></td></tr>
+<tr><td>B: planner recommends</td><td>Exogenous generators, behaviour prior, planner, validation gates</td><td><span class="tag t-todo">next</span></td></tr>
+<tr><td>C: language in and out</td><td>Language interface, serving</td><td><span class="tag t-todo">planned</span></td></tr>
+<tr><td>D: extensions</td><td>MIP, RL fine-tuning, root-cause analysis, monitoring, multi-echelon inventory and buffer sizing, multi-cadence planning</td><td><span class="tag t-todo">planned</span></td></tr>
+</table>
+<p><b>Next on A:</b> better rationing of shared scarce parts; final 5-copy comparison; encoder diagnostics; multi-week rollout training; a closed-loop rule policy inside the rollout (the first step toward comparing policies). <b>Further operators</b> as data allows (ceiling about 8–10): supplier response under stress, sourcing split, load-dependent make time, labour-limited capacity, rework, customer response to shortfalls, promotions, dispatch delay.</p>
+<p>The full system is larger than one research project. Each study below fits about two months on the existing test bed:</p>
+<table>
+<tr><th style="width:23%">Study</th><th>Question</th><th style="width:27%">Builds on</th></tr>
+<tr><td>Ranking unseen ordering policies</td><td>Trained on history logged under one policy, does the model rank other ordering policies (safety stock, order size, review period, expediting, allocation) as the true system does? Where does it break as policies move from past practice, and does disagreement predict it?</td><td>Generator re-runs; rollouts; ensembles; needs a closed-loop policy</td></tr>
+<tr><td>Hybrid vs fully learned extrapolation</td><td>Does fixed accounting extrapolate further than a fully latent model outside the training range?</td><td>Bookkeeping; a latent baseline to build</td></tr>
+<tr><td>Scenario fidelity under disruptions</td><td>How faithful are multi-echelon knock-on effects, and which learned behaviour limits them?</td><td>What-if engine (13.5)</td></tr>
+<tr><td>When does a graph encoder help?</td><td>Which network properties make a GNN beat hand-made features on small data?</td><td>Encoder tests, two networks</td></tr>
+<tr><td>Three-source planner</td><td>Does it beat the historical decision under the true system, especially without precedent?</td><td>Planner build</td></tr>
+</table>
+
+<h2>References</h2>
+<p class="note">Cited from standard knowledge of the literature; to be checked against the originals before formal submission.</p>
+<ol class="refs">
+<li>Ahmadian, A. et al. (2024). Back to basics: revisiting REINFORCE-style optimization for learning from human feedback in LLMs (RLOO). arXiv:2402.14740.</li>
+<li>Alvo, M., Russo, D., Kanoria, Y., Lee, M. Neural inventory control in networks via hindsight differentiable policy optimization. arXiv:2306.11246.</li>
+<li>Argenson, A., Dulac-Arnold, G. (2021). Model-based offline planning (MBOP). ICLR 2021.</li>
+<li>Assran, M. et al. (2023). Self-supervised learning from images with a joint-embedding predictive architecture (I-JEPA). CVPR 2023.</li>
+<li>Assran, M. et al. (2025). V-JEPA 2: self-supervised video models enable understanding, prediction and planning. Meta AI.</li>
+<li>Battaglia, P. et al. (2018). Relational inductive biases, deep learning, and graph networks. arXiv:1806.01261.</li>
+<li>Boute, R. N., Gijsbrechts, J., van Jaarsveld, W., Vanvuchelen, N. (2022). Deep reinforcement learning for inventory control: a roadmap. European Journal of Operational Research 298(2).</li>
+<li>Fu, J., Norouzi, M., Nachum, O., et al. (2021). Benchmarks for deep off-policy evaluation. ICLR 2021.</li>
+<li>Gijsbrechts, J., Boute, R. N., Van Mieghem, J. A., Zhang, D. J. (2022). Can deep reinforcement learning improve inventory management? Manufacturing &amp; Service Operations Management 24(3).</li>
+<li>Hafner, D. et al. (2023). Mastering diverse domains through world models (DreamerV3). arXiv:2301.04104.</li>
+<li>Hu, Z., Dong, Y., Wang, K., Sun, Y. (2020). Heterogeneous graph transformer. WWW 2020.</li>
+<li>Janner, M., Fu, J., Zhang, M., Levine, S. (2019). When to trust your model: model-based policy optimization. NeurIPS 2019.</li>
+<li>Jiang, N., Li, L. (2016). Doubly robust off-policy value evaluation for reinforcement learning. ICML 2016.</li>
+<li>Kidambi, R. et al. (2020). MOReL: model-based offline reinforcement learning. NeurIPS 2020.</li>
+<li>Levine, S., Kumar, A., Tucker, G., Fu, J. (2020). Offline reinforcement learning: tutorial, review, and perspectives on open problems. arXiv:2005.01643.</li>
+<li>Micheli, V., Alonso, E., Fleuret, F. (2023). Transformers are sample-efficient world models (IRIS). ICLR 2023.</li>
+<li>Precup, D., Sutton, R. S., Singh, S. (2000). Eligibility traces for off-policy policy evaluation. ICML 2000.</li>
+<li>Schlichtkrull, M. et al. (2018). Modeling relational data with graph convolutional networks (R-GCN). ESWC 2018.</li>
+<li>Shao, Z. et al. (2024). DeepSeekMath (introduces GRPO). arXiv:2402.03300.</li>
+<li>Voloshin, C., Le, H. M., Jiang, N., Yue, Y. (2021). Empirical study of off-policy policy evaluation for reinforcement learning. NeurIPS 2021 Datasets and Benchmarks.</li>
+<li>Yu, T. et al. (2020). MOPO: model-based offline policy optimization. NeurIPS 2020.</li>
+<li>Zhan, X. et al. (2022). Model-based offline planning with trajectory pruning (MOPP). IJCAI 2022.</li>
+<li>Zhao, L., Yu, X., Qi, Y. et al. (2025). ORPR: an OR-guided pretrain-then-reinforce learning model for inventory management. arXiv:2512.19001.</li>
+</ol>
+
+<h2>Appendix A. Data types and world-model step</h2>
+<pre>SimState  : I, B [N_ns]  ·  P [E_sup, L] (order book)  ·  C [N_res]
+SimAction : produce_plan [N_ns]  ·  order, expedite [E_sup]  ·  alloc_w [E_serve]  ·  S&amp;OP levers
+SimExog   : demand [N_dem]  ·  lead_time [E_sup]  ·  sup_avail [N_sup]  ·  yield_ [N_ns]  ·  capacity [N_res]  ·  prices
+
+def wm_step(s, a, x, graph, ops):
+    z     = encoder(s, a, graph)                          # node vectors; plan enters after state
+    req   = explode_bom(a.produce_plan, graph)            # fixed
+    avail = s.I + arrivals(s.order_book)                  # fixed
+    phys  = rationing_arithmetic(req, avail, s.C)         # fixed: share, material and capacity cover
+    alloc = ops.allocation(z, phys, a)                    # learned (fallback: proportional)
+    feas  = project(alloc, s.C, avail)                    # fixed capacity and material bounds
+    q     = min(ops.production(z, a.produce_plan, x), feas)   # learned, capped
+    made  = q * ops.yield_(z, x)                          # learned or constant
+    s     = consume_components(s, made, graph)            # fixed
+    delay, fill = ops.supplier(z, a.order, a.expedite, x) # learned, sampled
+    s     = dispatch_and_advance(s, a.order, delay, fill) # fixed (order book)
+    s     = settle_balance(s, x.demand, graph)            # fixed
+    return s                                              # real units; re-encoded next step</pre>
+
+<h2>Appendix B. Planner</h2>
+<pre># Stage 1: situation in, option set out (no user actions)
+def offer_options(s0, scenario, ensemble, prior, K=10, N=80, H=8):
+    env   = envelope(s0, scenario)                   # default limits + user edits
+    prec  = prior.retrieve(s0, max_dist=tau)         # may be empty
+    mix   = source_mix(has_precedent=bool(prec))
+    cands = prec[: int(mix.precedent * N)]
+    cands += rule_candidates(s0, n=int(mix.rules * N))
+    cands += explore(env, seeds=cands, n=int(mix.explore * N), model=ensemble)  # LHS + CEM
+    cands = [project(a, env) for a in cands]          # hard limits, never broken
+    scored = [(score(s0, a, scenario, ensemble, H), a) for a in cands]
+    return build_option_set(scored, K)                # Pareto points, one per lever, usual, exploratory
+
+# Stage 2: user's selection in, impact per option out
+def simulate_selected(s0, scenario, selected, ensemble, H=8, paths=50):
+    base = rollout(s0, current_plan(s0), scenario, ensemble, H, paths)
+    return {opt.id: rollout(s0, opt.actions, scenario, ensemble, H, paths).report(minus=base)
+            for opt in selected}</pre>
+
+<h2>Appendix C. Glossary and technology</h2>
+<table>
+<tr><th style="width:24%">Term</th><th>Meaning</th></tr>
+<tr><td>World model</td><td>Learned model of the next state given the current state and an action</td></tr>
+<tr><td>Operator</td><td>One named part of the weekly step: fixed arithmetic or a learned behaviour</td></tr>
+<tr><td>Behaviour policy</td><td>How planners actually decided; the policy behind the log</td></tr>
+<tr><td>Off-policy evaluation</td><td>Estimating how another policy would have done from data logged under this one</td></tr>
+<tr><td>Distribution shift</td><td>Moving to states or actions the data never covered</td></tr>
+<tr><td>Ensemble disagreement</td><td>Spread across independently trained copies; an uncertainty proxy</td></tr>
+<tr><td>Action envelope</td><td>Business and user limits every candidate is projected into</td></tr>
+<tr><td>LHS / CEM</td><td>Space-filling samples / iterative search: sample, keep the best, refit</td></tr>
+<tr><td>Pareto front</td><td>Plans where cost cannot fall without service falling</td></tr>
+<tr><td>Plan of record; S&amp;OP; OTIF</td><td>Current rolling plan; monthly planning meeting; supplier on-time-in-full</td></tr>
+<tr><td>MIP; GRPO / KL</td><td>Exact whole-number optimisation; group-relative RL update / penalty for drifting from a reference</td></tr>
+</table>
+<table>
+<tr><th style="width:24%">Area</th><th>Technology</th></tr>
+<tr><td>Data and graph</td><td>Python 3.11, pandas, NetworkX, pydantic; Neo4j in deployment</td></tr>
+<tr><td>Models</td><td>PyTorch (relation-aware message passing, neural operator heads)</td></tr>
+<tr><td>Planner, MIP (planned)</td><td>NumPy / SciPy (LHS, CEM), scikit-learn neighbours, OR-Tools CP-SAT</td></tr>
+<tr><td>Language (planned)</td><td>Qwen3-1.7B + LoRA, schema-constrained decoding, FastAPI</td></tr>
+<tr><td>Quality</td><td>pytest (300+ tests), ruff</td></tr>
+</table>
+
+</body>
+</html>

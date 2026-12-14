@@ -1,0 +1,69 @@
+{
+  "in_dims": {
+    "ns": 28,
+    "res": 9,
+    "sup": 11,
+    "dem": 3
+  },
+  "edge_types": [
+    [
+      "ns",
+      "component_of",
+      "ns"
+    ],
+    [
+      "ns",
+      "has_component",
+      "ns"
+    ],
+    [
+      "ns",
+      "consumes",
+      "res"
+    ],
+    [
+      "res",
+      "consumed_by",
+      "ns"
+    ],
+    [
+      "sup",
+      "supplies",
+      "ns"
+    ],
+    [
+      "ns",
+      "supplied_by",
+      "sup"
+    ],
+    [
+      "ns",
+      "serves",
+      "dem"
+    ],
+    [
+      "dem",
+      "served_by",
+      "ns"
+    ]
+  ],
+  "global_dim": 4,
+  "encoder": {
+    "kind": "rgcn",
+    "hidden_dim": 16,
+    "latent_dim": 16,
+    "layers": 2,
+    "dropout": 0.3,
+    "hgt_heads": 2,
+    "use_global": true,
+    "num_bases": 2,
+    "shared_root": true,
+    "output_layer": false
+  },
+  "hidden": 32,
+  "dropout": 0.3,
+  "variant": "compact-16",
+  "seed": 1,
+  "best_epoch": 85,
+  "seconds": 227
+}

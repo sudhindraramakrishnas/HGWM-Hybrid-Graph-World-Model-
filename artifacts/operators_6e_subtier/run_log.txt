@@ -1,0 +1,68 @@
+E:\Conda\recon\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+E:\Supply Chain - SLM\Hybrid Graph World Model\src\hgwm\operators\train.py:106: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  sku_pos=torch.from_numpy(sku_pos.to_numpy()).long(),
+  tables: seed_0
+  tables: seed_1
+  tables: seed_2
+  tables: seed_3
+  tables: seed_4
+  tables: seed_5
+  tables: seed_6
+  tables: seed_7
+  tables: seed_8
+  tables: seed_9
+  tables: seed_10
+  tables: seed_11
+  tables: seed_12
+  tables: seed_13
+  tables: seed_14
+  tables: seed_15
+  tables: seed_16
+  tables: seed_17
+  tables: seed_18
+  tables: seed_19
+Training histories seed_0..seed_14 | held out seed_15..seed_19 | rows: allocation train 10168 / held out 4124, production train 10133 / held out 4108, yield train 10133 / held out 4108, lead_time train 1897 / held out 811
+E:\Supply Chain - SLM\Hybrid Graph World Model\src\hgwm\operators\train.py:263: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  running.append(float(loss))
+  compact-16 seed 0 (trained): best epoch 97, 205s, encoder weights 2992, validation (1.0 = baseline) allocation 0.909, production 0.833, yield 0.808, delay 0.731, fill 0.872, total 4.153
+  compact-16 seed 1 (trained): best epoch 100, 281s, encoder weights 2992, validation (1.0 = baseline) allocation 0.922, production 0.754, yield 0.807, delay 0.735, fill 0.872, total 4.090
+  compact-16 seed 2 (trained): best epoch 82, 158s, encoder weights 2992, validation (1.0 = baseline) allocation 0.952, production 0.776, yield 0.809, delay 0.735, fill 0.872, total 4.143
+  compact-16 seed 3 (trained): best epoch 96, 178s, encoder weights 2992, validation (1.0 = baseline) allocation 0.963, production 0.757, yield 0.807, delay 0.747, fill 0.872, total 4.145
+  compact-16 seed 4 (trained): best epoch 65, 130s, encoder weights 2992, validation (1.0 = baseline) allocation 0.959, production 0.835, yield 0.808, delay 0.728, fill 0.872, total 4.203
+  features-only seed 0 (trained): best epoch 144, 79s, encoder weights 0, validation (1.0 = baseline) allocation 0.928, production 0.852, yield 0.811, delay 0.758, fill 0.872, total 4.221
+  features-only seed 1 (trained): best epoch 109, 61s, encoder weights 0, validation (1.0 = baseline) allocation 0.937, production 0.851, yield 0.811, delay 0.771, fill 0.872, total 4.242
+  features-only seed 2 (trained): best epoch 104, 58s, encoder weights 0, validation (1.0 = baseline) allocation 0.923, production 0.739, yield 0.807, delay 0.758, fill 0.872, total 4.099
+  features-only seed 3 (trained): best epoch 113, 63s, encoder weights 0, validation (1.0 = baseline) allocation 0.935, production 0.854, yield 0.809, delay 0.770, fill 0.872, total 4.241
+  features-only seed 4 (trained): best epoch 145, 76s, encoder weights 0, validation (1.0 = baseline) allocation 0.908, production 0.860, yield 0.810, delay 0.754, fill 0.872, total 4.205
+
+== held-out histories  (baselines: allocation units 1.380, allocation units, rationed 14.895, production units 1.700, yield units 1.315, fill units 29.091, delay log loss 0.708, P(late) Brier 0.144)
+  compact-16             allocation units 0.803 (0.817±0.017) | allocation units, rationed 8.664 (8.825±0.181) | production units 1.314 (1.325±0.058) | yield units 1.291 (1.292±0.003) | fill units 29.092 (29.092±0.001) | delay log loss 0.678 (0.694±0.010) | P(late) Brier 0.127 (0.129±0.001) | P(late) AUC 0.652 (0.648±0.017) | rows {'allocation': 4124, 'rationed': 382, 'orders': 811}
+  features-only          allocation units 0.802 (0.808±0.014) | allocation units, rationed 8.655 (8.723±0.156) | production units 1.365 (1.374±0.066) | yield units 1.305 (1.306±0.005) | fill units 29.094 (29.094±0.001) | delay log loss 0.681 (0.687±0.005) | P(late) Brier 0.127 (0.128±0.000) | P(late) AUC 0.674 (0.671±0.002) | rows {'allocation': 4124, 'rationed': 382, 'orders': 811}
+
+== held-out, disruption weeks  (baselines: allocation units 2.176, allocation units, rationed 19.120, production units 1.692, yield units 1.339, fill units 51.800, delay log loss 0.749, P(late) Brier 0.165)
+  compact-16             allocation units 1.551 (1.567±0.020) | allocation units, rationed 13.631 (13.767±0.173) | production units 1.361 (1.371±0.066) | yield units 1.314 (1.315±0.004) | fill units 51.800 (51.800±0.003) | delay log loss 0.722 (0.736±0.011) | P(late) Brier 0.147 (0.150±0.002) | P(late) AUC 0.639 (0.634±0.010) | rows {'allocation': 1687, 'rationed': 192, 'orders': 345}
+  features-only          allocation units 1.530 (1.538±0.013) | allocation units, rationed 13.442 (13.516±0.111) | production units 1.421 (1.430±0.074) | yield units 1.327 (1.328±0.004) | fill units 51.803 (51.803±0.001) | delay log loss 0.713 (0.718±0.005) | P(late) Brier 0.146 (0.147±0.001) | P(late) AUC 0.677 (0.674±0.005) | rows {'allocation': 1687, 'rationed': 192, 'orders': 345}
+
+== training histories, validation weeks  (baselines: allocation units 2.983, allocation units, rationed 23.249, production units 2.680, yield units 1.741, fill units 29.982, delay log loss 0.613, P(late) Brier 0.116)
+  compact-16             allocation units 1.756 (1.793±0.041) | allocation units, rationed 13.687 (13.971±0.318) | production units 1.787 (1.811±0.083) | yield units 1.731 (1.733±0.002) | fill units 29.984 (29.984±0.001) | delay log loss 0.559 (0.570±0.005) | P(late) Brier 0.102 (0.105±0.001) | P(late) AUC 0.668 (0.655±0.009) | rows {'allocation': 2299, 'rationed': 295, 'orders': 496}
+  features-only          allocation units 1.746 (1.765±0.020) | allocation units, rationed 13.610 (13.751±0.152) | production units 1.887 (1.903±0.106) | yield units 1.736 (1.737±0.003) | fill units 29.989 (29.989±0.004) | delay log loss 0.588 (0.591±0.005) | P(late) Brier 0.107 (0.107±0.001) | P(late) AUC 0.651 (0.648±0.009) | rows {'allocation': 2299, 'rationed': 295, 'orders': 496}
+
+== held-out, sub-supplier episode weeks  (baselines: allocation units 1.477, allocation units, rationed 23.632, production units 1.421, yield units 1.316, fill units 34.487, delay log loss 0.796, P(late) Brier 0.182)
+  compact-16             allocation units 0.725 (0.730±0.066) | allocation units, rationed 11.608 (11.678±1.058) | production units 1.126 (1.135±0.068) | yield units 1.287 (1.287±0.006) | fill units 34.487 (34.487±0.001) | delay log loss 0.845 (0.863±0.047) | P(late) Brier 0.189 (0.191±0.008) | P(late) AUC 0.485 (0.495±0.056) | rows {'allocation': 384, 'rationed': 24, 'orders': 80}
+  features-only          allocation units 0.672 (0.677±0.014) | allocation units, rationed 10.759 (10.837±0.223) | production units 1.187 (1.202±0.067) | yield units 1.303 (1.304±0.005) | fill units 34.488 (34.488±0.000) | delay log loss 0.790 (0.794±0.014) | P(late) Brier 0.173 (0.174±0.003) | P(late) AUC 0.647 (0.639±0.018) | rows {'allocation': 384, 'rationed': 24, 'orders': 80}
+
+DR (one step, held out): {
+ "allocation error on rationed rows (units)": {
+  "encoder": 8.664146246478762,
+  "no_encoder": 8.654567509395903,
+  "encoder_gain": -0.0011067840273311096
+ },
+ "late-order log loss": {
+  "encoder": 0.6784840822219849,
+  "no_encoder": 0.681395411491394,
+  "encoder_gain": 0.004272598876234067
+ }
+}
+Wrote artifacts\operators_6e_subtier\report_6e.json

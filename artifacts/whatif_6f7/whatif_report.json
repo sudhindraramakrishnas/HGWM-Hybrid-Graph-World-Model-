@@ -1,0 +1,1228 @@
+{
+  "seeds": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "horizon": 8,
+  "samples": 20,
+  "modes": [
+    "world",
+    "A",
+    "rule"
+  ],
+  "runs": [
+    {
+      "dataset": "seed_3",
+      "scenario": "line2_outage",
+      "start": 52,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 52): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_3",
+      "scenario": "line2_outage",
+      "start": 141,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 141): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_3",
+      "scenario": "line2_outage",
+      "start": 192,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 192): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_3",
+      "scenario": "s4_late",
+      "start": 69,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 69): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_3",
+      "scenario": "s4_late",
+      "start": 118,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 118): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_3",
+      "scenario": "s4_late",
+      "start": 183,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 183): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_3",
+      "scenario": "agri_spike",
+      "start": 67,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 67): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_3",
+      "scenario": "agri_spike",
+      "start": 127,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 127): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_3",
+      "scenario": "agri_spike",
+      "start": 186,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 186): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_4",
+      "scenario": "line2_outage",
+      "start": 53,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 53): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_4",
+      "scenario": "line2_outage",
+      "start": 141,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 141): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_4",
+      "scenario": "line2_outage",
+      "start": 192,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 192): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_4",
+      "scenario": "s4_late",
+      "start": 88,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 88): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_4",
+      "scenario": "s4_late",
+      "start": 99,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 99): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_4",
+      "scenario": "s4_late",
+      "start": 185,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 185): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_4",
+      "scenario": "agri_spike",
+      "start": 69,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 69): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_4",
+      "scenario": "agri_spike",
+      "start": 127,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 127): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_4",
+      "scenario": "agri_spike",
+      "start": 185,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 185): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_5",
+      "scenario": "line2_outage",
+      "start": 87,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 87): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_5",
+      "scenario": "line2_outage",
+      "start": 141,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 141): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_5",
+      "scenario": "line2_outage",
+      "start": 192,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 192): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_5",
+      "scenario": "s4_late",
+      "start": 67,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 67): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_5",
+      "scenario": "s4_late",
+      "start": 155,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 155): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_5",
+      "scenario": "s4_late",
+      "start": 185,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 185): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_5",
+      "scenario": "agri_spike",
+      "start": 71,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 71): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_5",
+      "scenario": "agri_spike",
+      "start": 127,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 127): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_5",
+      "scenario": "agri_spike",
+      "start": 185,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 185): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_6",
+      "scenario": "line2_outage",
+      "start": 52,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 52): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_6",
+      "scenario": "line2_outage",
+      "start": 141,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 141): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_6",
+      "scenario": "line2_outage",
+      "start": 192,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 192): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_6",
+      "scenario": "s4_late",
+      "start": 99,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 99): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_6",
+      "scenario": "s4_late",
+      "start": 148,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 148): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_6",
+      "scenario": "s4_late",
+      "start": 185,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 185): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_6",
+      "scenario": "agri_spike",
+      "start": 69,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 69): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_6",
+      "scenario": "agri_spike",
+      "start": 127,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 127): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_6",
+      "scenario": "agri_spike",
+      "start": 181,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 181): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_7",
+      "scenario": "line2_outage",
+      "start": 87,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 87): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_7",
+      "scenario": "line2_outage",
+      "start": 141,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 141): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_7",
+      "scenario": "line2_outage",
+      "start": 192,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "line2_outage (start 192): Line2 outage: capacity -50%"
+    },
+    {
+      "dataset": "seed_7",
+      "scenario": "s4_late",
+      "start": 40,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 40): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_7",
+      "scenario": "s4_late",
+      "start": 71,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 71): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_7",
+      "scenario": "s4_late",
+      "start": 199,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 0.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "s4_late (start 199): S4 lead time drifts up to +2 wk (quote unchanged)"
+    },
+    {
+      "dataset": "seed_7",
+      "scenario": "agri_spike",
+      "start": 69,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 69): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_7",
+      "scenario": "agri_spike",
+      "start": 125,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 125): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    },
+    {
+      "dataset": "seed_7",
+      "scenario": "agri_spike",
+      "start": 185,
+      "start_differences": {},
+      "input_fidelity": {
+        "demand": 1.0,
+        "available_capacity": 0.0,
+        "known_capacity": 0.0,
+        "quoted_lt": 0.0
+      },
+      "describe": "agri_spike (start 185): A & A2 & A3 & A4 & A5 & A6 demand spike +50%"
+    }
+  ],
+  "accepted_world": {
+    "agri_spike": true,
+    "line2_outage": true,
+    "s4_late": true
+  },
+  "metrics": {
+    "agri_spike": {
+      "A": {
+        "all": {
+          "cells": 5796,
+          "direction": 0.878191856452726,
+          "band": 0.3668046928916494,
+          "slope": 0.7979297957798058
+        },
+        "primary": {
+          "cells": 214,
+          "direction": 0.9252336448598131,
+          "band": 0.7850467289719626,
+          "slope": 0.8595703139767135,
+          "size": 0.9272177070996519,
+          "runs": 15,
+          "peak_within_1wk": 1.0,
+          "gen_peak_week_mean": 1.6,
+          "model_peak_week_mean": 1.6
+        },
+        "per_quantity": {
+          "backlog": {
+            "cells": 46,
+            "direction": 0.6086956521739131,
+            "band": 0.2391304347826087,
+            "slope": 0.8571166030755658,
+            "size": 1.0321940803235008
+          },
+          "in_transit": {
+            "cells": 1578,
+            "direction": 0.9347275031685678,
+            "band": 0.2946768060836502,
+            "slope": 0.9270957106624133,
+            "size": 1.007494419983063
+          },
+          "on_hand": {
+            "cells": 2281,
+            "direction": 0.834721613327488,
+            "band": 0.4682156948706708,
+            "slope": 0.7179389496965578,
+            "size": 1.016777586055132
+          },
+          "receipts": {
+            "cells": 732,
+            "direction": 0.8920765027322405,
+            "band": 0.24180327868852458,
+            "slope": 0.6643292872049201,
+            "size": 0.8581581079577273
+          },
+          "shipped": {
+            "cells": 215,
+            "direction": 0.9209302325581395,
+            "band": 0.7813953488372093,
+            "slope": 0.8588624423524808,
+            "size": 0.9311656684444825
+          },
+          "started": {
+            "cells": 944,
+            "direction": 0.8813559322033898,
+            "band": 0.2510593220338983,
+            "slope": 0.6687559904266953,
+            "size": 0.8799931319121908
+          }
+        },
+        "primary_total": {
+          "generator": 4495.0,
+          "model_a": 4454.5094497511855,
+          "model_b_frozen_plan": 4249.556111293867
+        }
+      },
+      "rule": {
+        "all": {
+          "cells": 5796,
+          "direction": 0.8864734299516909,
+          "band": 0.33747412008281574,
+          "slope": 0.9455981331210369
+        },
+        "primary": {
+          "cells": 214,
+          "direction": 0.9018691588785047,
+          "band": 0.7476635514018691,
+          "slope": 0.8834419981247714,
+          "size": 0.9185967658620324,
+          "runs": 15,
+          "peak_within_1wk": 1.0,
+          "gen_peak_week_mean": 1.6,
+          "model_peak_week_mean": 1.6
+        },
+        "per_quantity": {
+          "backlog": {
+            "cells": 46,
+            "direction": 0.5434782608695652,
+            "band": 0.10869565217391304,
+            "slope": 0.8031889035586185,
+            "size": 0.8013576181331511
+          },
+          "in_transit": {
+            "cells": 1578,
+            "direction": 0.9467680608365019,
+            "band": 0.5487959442332065,
+            "slope": 1.0012542438342904,
+            "size": 1.0454348750709026
+          },
+          "on_hand": {
+            "cells": 2281,
+            "direction": 0.8619026742656729,
+            "band": 0.1192459447610697,
+            "slope": 0.8799337388656808,
+            "size": 1.1222993716490965
+          },
+          "receipts": {
+            "cells": 732,
+            "direction": 0.8729508196721312,
+            "band": 0.41530054644808745,
+            "slope": 0.9093728656650285,
+            "size": 1.1410701445316267
+          },
+          "shipped": {
+            "cells": 215,
+            "direction": 0.8976744186046511,
+            "band": 0.7441860465116279,
+            "slope": 0.8819381825661099,
+            "size": 0.9329765682136163
+          },
+          "started": {
+            "cells": 944,
+            "direction": 0.8697033898305084,
+            "band": 0.3697033898305085,
+            "slope": 0.7456177628638841,
+            "size": 1.0193079485456618
+          }
+        },
+        "primary_total": {
+          "generator": 4495.0,
+          "model_a": 4547.160594441771,
+          "model_b_frozen_plan": 4412.917372995946
+        }
+      },
+      "world": {
+        "all": {
+          "cells": 5796,
+          "direction": 0.8978605935127675,
+          "band": 0.8290200138026225,
+          "slope": 0.7858247323454207
+        },
+        "primary": {
+          "cells": 214,
+          "direction": 0.9719626168224299,
+          "band": 0.8925233644859814,
+          "slope": 0.834040929007775,
+          "size": 0.915629938308471,
+          "runs": 15,
+          "peak_within_1wk": 1.0,
+          "gen_peak_week_mean": 1.6,
+          "model_peak_week_mean": 1.6
+        },
+        "per_quantity": {
+          "backlog": {
+            "cells": 46,
+            "direction": 0.8913043478260869,
+            "band": 0.8260869565217391,
+            "slope": 1.1143471969568317,
+            "size": 1.4676084947863162
+          },
+          "in_transit": {
+            "cells": 1578,
+            "direction": 0.9429657794676806,
+            "band": 0.8624841571609633,
+            "slope": 0.9075814665413434,
+            "size": 1.0001996657852874
+          },
+          "on_hand": {
+            "cells": 2281,
+            "direction": 0.8553266111354669,
+            "band": 0.8009644892590969,
+            "slope": 0.703102129910919,
+            "size": 0.9984489089310552
+          },
+          "receipts": {
+            "cells": 732,
+            "direction": 0.9057377049180327,
+            "band": 0.8210382513661202,
+            "slope": 0.6649495100740355,
+            "size": 0.8981881604331191
+          },
+          "shipped": {
+            "cells": 215,
+            "direction": 0.9674418604651163,
+            "band": 0.8930232558139535,
+            "slope": 0.8334317401300475,
+            "size": 0.925263820714938
+          },
+          "started": {
+            "cells": 944,
+            "direction": 0.9036016949152542,
+            "band": 0.8326271186440678,
+            "slope": 0.6059475628821529,
+            "size": 0.8119572146426114
+          }
+        },
+        "primary_total": {
+          "generator": 4495.0,
+          "model_a": 4371.403250470672,
+          "model_b_frozen_plan": 4123.659766555847
+        }
+      }
+    },
+    "line2_outage": {
+      "A": {
+        "all": {
+          "cells": 2398,
+          "direction": 0.7727272727272727,
+          "band": 0.24728940783986655,
+          "slope": 0.7756405539222926
+        },
+        "primary": {
+          "cells": 282,
+          "direction": 0.9716312056737588,
+          "band": 0.10638297872340426,
+          "slope": 0.8467184419059529,
+          "size": 0.9766451203881145,
+          "runs": 13,
+          "peak_within_1wk": 1.0,
+          "gen_peak_week_mean": 3.3076923076923075,
+          "model_peak_week_mean": 3.230769230769231
+        },
+        "per_quantity": {
+          "backlog": {
+            "cells": 17,
+            "direction": 0.4117647058823529,
+            "band": 0.11764705882352941,
+            "slope": -0.15376424522961454,
+            "size": 0.47349923341144723
+          },
+          "in_transit": {
+            "cells": 611,
+            "direction": 0.9296235679214403,
+            "band": 0.27986906710310966,
+            "slope": 0.8895827922837652,
+            "size": 0.9663988751699942
+          },
+          "on_hand": {
+            "cells": 875,
+            "direction": 0.6194285714285714,
+            "band": 0.288,
+            "slope": 0.7560600494428564,
+            "size": 0.934877428268435
+          },
+          "receipts": {
+            "cells": 362,
+            "direction": 0.8121546961325967,
+            "band": 0.1464088397790055,
+            "slope": 0.6061559565696171,
+            "size": 0.6833742144916064
+          },
+          "shipped": {
+            "cells": 27,
+            "direction": 0.4074074074074074,
+            "band": 0.1111111111111111,
+            "slope": -0.12213514272736443,
+            "size": 0.3198019593763232
+          },
+          "started": {
+            "cells": 506,
+            "direction": 0.8517786561264822,
+            "band": 0.22134387351778656,
+            "slope": 0.75952929988214,
+            "size": 0.948066397027814
+          }
+        },
+        "primary_total": {
+          "generator": 2412.0,
+          "model_a": 2437.9297320201413,
+          "model_b_frozen_plan": -2773.8789206083284
+        }
+      },
+      "rule": {
+        "all": {
+          "cells": 2398,
+          "direction": 0.7281067556296914,
+          "band": 0.19683069224353628,
+          "slope": 0.8909599400568328
+        },
+        "primary": {
+          "cells": 282,
+          "direction": 0.9574468085106383,
+          "band": 0.2695035460992908,
+          "slope": 0.9127332035408446,
+          "size": 1.0245683098914296,
+          "runs": 13,
+          "peak_within_1wk": 0.9230769230769231,
+          "gen_peak_week_mean": 3.3076923076923075,
+          "model_peak_week_mean": 3.0
+        },
+        "per_quantity": {
+          "backlog": {
+            "cells": 17,
+            "direction": 0.058823529411764705,
+            "band": 0.0,
+            "slope": -0.16930619256416332,
+            "size": 0.21142361208847144
+          },
+          "in_transit": {
+            "cells": 611,
+            "direction": 0.9198036006546645,
+            "band": 0.4206219312602291,
+            "slope": 0.9345059234172639,
+            "size": 0.984466374870093
+          },
+          "on_hand": {
+            "cells": 875,
+            "direction": 0.5611428571428572,
+            "band": 0.005714285714285714,
+            "slope": 0.9279721879425573,
+            "size": 1.1446105637727313
+          },
+          "receipts": {
+            "cells": 362,
+            "direction": 0.7458563535911602,
+            "band": 0.22099447513812154,
+            "slope": 0.7996058849825012,
+            "size": 0.9767919758684027
+          },
+          "shipped": {
+            "cells": 27,
+            "direction": 0.037037037037037035,
+            "band": 0.0,
+            "slope": -0.11286462755678055,
+            "size": 0.24179274539308512
+          },
+          "started": {
+            "cells": 506,
+            "direction": 0.8320158102766798,
+            "band": 0.25691699604743085,
+            "slope": 0.8230137951068609,
+            "size": 0.9969952672719191
+          }
+        },
+        "primary_total": {
+          "generator": 2412.0,
+          "model_a": 3571.9595489128087,
+          "model_b_frozen_plan": -3558.441796534884
+        }
+      },
+      "world": {
+        "all": {
+          "cells": 2398,
+          "direction": 0.8277731442869057,
+          "band": 0.5233527939949958,
+          "slope": 0.7793430405419868
+        },
+        "primary": {
+          "cells": 282,
+          "direction": 0.975177304964539,
+          "band": 0.8085106382978723,
+          "slope": 0.8190841278437055,
+          "size": 0.9337386214914185,
+          "runs": 13,
+          "peak_within_1wk": 0.8461538461538461,
+          "gen_peak_week_mean": 3.3076923076923075,
+          "model_peak_week_mean": 2.6923076923076925
+        },
+        "per_quantity": {
+          "backlog": {
+            "cells": 17,
+            "direction": 0.6470588235294118,
+            "band": 0.11764705882352941,
+            "slope": -0.15392624991017864,
+            "size": 0.5560696038284924
+          },
+          "in_transit": {
+            "cells": 611,
+            "direction": 0.9296235679214403,
+            "band": 0.6530278232405892,
+            "slope": 0.8755194761654396,
+            "size": 0.9579623291576277
+          },
+          "on_hand": {
+            "cells": 875,
+            "direction": 0.7245714285714285,
+            "band": 0.368,
+            "slope": 0.770581399771434,
+            "size": 0.9483197552848867
+          },
+          "receipts": {
+            "cells": 362,
+            "direction": 0.8287292817679558,
+            "band": 0.4585635359116022,
+            "slope": 0.6317103037253569,
+            "size": 0.7026357010343032
+          },
+          "shipped": {
+            "cells": 27,
+            "direction": 0.5925925925925926,
+            "band": 0.1111111111111111,
+            "slope": -0.11277599957894514,
+            "size": 0.3794006778768178
+          },
+          "started": {
+            "cells": 506,
+            "direction": 0.9011857707509882,
+            "band": 0.717391304347826,
+            "slope": 0.7382568998902257,
+            "size": 0.8952111892516877
+          }
+        },
+        "primary_total": {
+          "generator": 2412.0,
+          "model_a": 2480.9294418303257,
+          "model_b_frozen_plan": -2666.265089846935
+        }
+      }
+    },
+    "s4_late": {
+      "A": {
+        "all": {
+          "cells": 293,
+          "direction": 0.8976109215017065,
+          "band": 0.3412969283276451,
+          "slope": 0.7382618093989106
+        },
+        "primary": {
+          "cells": 33,
+          "direction": 1.0,
+          "band": 0.21212121212121213,
+          "slope": 0.6282930067550173,
+          "size": 0.7151418082596693,
+          "runs": 15,
+          "peak_within_1wk": 0.9333333333333333,
+          "gen_peak_week_mean": 7.466666666666667,
+          "model_peak_week_mean": 7.333333333333333
+        },
+        "per_quantity": {
+          "backlog": {
+            "cells": 1,
+            "direction": 1.0,
+            "band": 1.0,
+            "slope": 0.6569975136072035,
+            "size": 1.0186107135357505
+          },
+          "in_transit": {
+            "cells": 103,
+            "direction": 0.9611650485436893,
+            "band": 0.3106796116504854,
+            "slope": 0.8541005321961682,
+            "size": 0.8907923023785228
+          },
+          "on_hand": {
+            "cells": 116,
+            "direction": 0.8189655172413793,
+            "band": 0.3706896551724138,
+            "slope": 0.6594261249860492,
+            "size": 0.804134523779651
+          },
+          "receipts": {
+            "cells": 39,
+            "direction": 0.9743589743589743,
+            "band": 0.23076923076923078,
+            "slope": 0.6278629237246314,
+            "size": 0.7224205587905654
+          },
+          "shipped": {
+            "cells": 1,
+            "direction": 1.0,
+            "band": 1.0,
+            "slope": 0.6569975136072035,
+            "size": 1.0186107135357505
+          },
+          "started": {
+            "cells": 33,
+            "direction": 0.8787878787878788,
+            "band": 0.42424242424242425,
+            "slope": 0.4605100583978531,
+            "size": 0.5841016409087901
+          }
+        },
+        "primary_total": {
+          "generator": -20080.0,
+          "model_a": -14990.295736496646,
+          "model_b_frozen_plan": -15047.7211937805
+        }
+      },
+      "rule": {
+        "all": {
+          "cells": 293,
+          "direction": 0.7781569965870307,
+          "band": 0.40955631399317405,
+          "slope": 0.8641130849232707
+        },
+        "primary": {
+          "cells": 33,
+          "direction": 0.7878787878787878,
+          "band": 0.7878787878787878,
+          "slope": 0.8522332545464725,
+          "size": 0.9707989967753493,
+          "runs": 15,
+          "peak_within_1wk": 0.8666666666666667,
+          "gen_peak_week_mean": 7.466666666666667,
+          "model_peak_week_mean": 7.0
+        },
+        "per_quantity": {
+          "backlog": {
+            "cells": 1,
+            "direction": 0.0,
+            "band": 0.0,
+            "slope": 0.0,
+            "size": 1.2259261510866328
+          },
+          "in_transit": {
+            "cells": 103,
+            "direction": 0.8932038834951457,
+            "band": 0.6893203883495146,
+            "slope": 0.9178856413049792,
+            "size": 0.9690555636546209
+          },
+          "on_hand": {
+            "cells": 116,
+            "direction": 0.7068965517241379,
+            "band": 0.16379310344827586,
+            "slope": 0.8043375315756394,
+            "size": 0.8053422046681108
+          },
+          "receipts": {
+            "cells": 39,
+            "direction": 0.7948717948717948,
+            "band": 0.6923076923076923,
+            "slope": 0.8537631905989143,
+            "size": 0.9788005609061888
+          },
+          "shipped": {
+            "cells": 1,
+            "direction": 0.0,
+            "band": 0.0,
+            "slope": 0.0,
+            "size": 1.2259261510866328
+          },
+          "started": {
+            "cells": 33,
+            "direction": 0.696969696969697,
+            "band": 0.09090909090909091,
+            "slope": 0.6720526742369234,
+            "size": 0.8549266771265834
+          }
+        },
+        "primary_total": {
+          "generator": -20080.0,
+          "model_a": -16015.0,
+          "model_b_frozen_plan": -16130.0
+        }
+      },
+      "world": {
+        "all": {
+          "cells": 293,
+          "direction": 0.9419795221843004,
+          "band": 0.6825938566552902,
+          "slope": 0.6943879498868577
+        },
+        "primary": {
+          "cells": 33,
+          "direction": 0.9696969696969697,
+          "band": 0.9090909090909091,
+          "slope": 0.5883047271828562,
+          "size": 0.6792838261072446,
+          "runs": 15,
+          "peak_within_1wk": 0.8666666666666667,
+          "gen_peak_week_mean": 7.466666666666667,
+          "model_peak_week_mean": 7.2
+        },
+        "per_quantity": {
+          "backlog": {
+            "cells": 1,
+            "direction": 1.0,
+            "band": 1.0,
+            "slope": 0.539188763249063,
+            "size": 2.0225370781619434
+          },
+          "in_transit": {
+            "cells": 103,
+            "direction": 0.970873786407767,
+            "band": 0.8446601941747572,
+            "slope": 0.8276767972189903,
+            "size": 0.8643385949523087
+          },
+          "on_hand": {
+            "cells": 116,
+            "direction": 0.9137931034482759,
+            "band": 0.5258620689655172,
+            "slope": 0.59206834381764,
+            "size": 0.6792826890268857
+          },
+          "receipts": {
+            "cells": 39,
+            "direction": 0.9743589743589743,
+            "band": 0.8461538461538461,
+            "slope": 0.5886012986934787,
+            "size": 0.6874325909950004
+          },
+          "shipped": {
+            "cells": 1,
+            "direction": 1.0,
+            "band": 1.0,
+            "slope": 0.4938880548997176,
+            "size": 1.9389727062934092
+          },
+          "started": {
+            "cells": 33,
+            "direction": 0.9090909090909091,
+            "band": 0.5151515151515151,
+            "slope": 0.31498580636384216,
+            "size": 0.45069001575196826
+          }
+        },
+        "primary_total": {
+          "generator": -20080.0,
+          "model_a": -14707.788516049584,
+          "model_b_frozen_plan": -14763.063223525882
+        }
+      }
+    }
+  }
+}

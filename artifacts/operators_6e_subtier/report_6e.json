@@ -1,0 +1,465 @@
+{
+  "data_root": "data_subtier",
+  "training": [
+    "seed_0",
+    "seed_1",
+    "seed_2",
+    "seed_3",
+    "seed_4",
+    "seed_5",
+    "seed_6",
+    "seed_7",
+    "seed_8",
+    "seed_9",
+    "seed_10",
+    "seed_11",
+    "seed_12",
+    "seed_13",
+    "seed_14"
+  ],
+  "held_out": [
+    "seed_15",
+    "seed_16",
+    "seed_17",
+    "seed_18",
+    "seed_19"
+  ],
+  "members": 5,
+  "shuffle_seed": 6,
+  "results": {
+    "held-out histories": {
+      "compact-16": {
+        "allocation units": {
+          "mean": 0.8174313198910325,
+          "std": 0.016770202488420496,
+          "ensemble": 0.8025470092519124
+        },
+        "allocation units, rationed": {
+          "mean": 8.824834458718895,
+          "std": 0.18104794518912623,
+          "ensemble": 8.664146246478762
+        },
+        "production units": {
+          "mean": 1.3250023585534723,
+          "std": 0.05770362105360714,
+          "ensemble": 1.3144419394368205
+        },
+        "yield units": {
+          "mean": 1.2918404775997216,
+          "std": 0.0026991129313081908,
+          "ensemble": 1.2909838219464347
+        },
+        "fill units": {
+          "mean": 29.092333247937926,
+          "std": 0.0012474353867378085,
+          "ensemble": 29.092330281669792
+        },
+        "delay log loss": {
+          "mean": 0.6936362981796265,
+          "std": 0.009623414134789064,
+          "ensemble": 0.6784840822219849
+        },
+        "P(late) Brier": {
+          "mean": 0.12880374196412853,
+          "std": 0.0012968372395162216,
+          "ensemble": 0.12691270723517536
+        },
+        "P(late) AUC (higher = better)": {
+          "mean": 0.6480860123483074,
+          "std": 0.01691206390190123,
+          "ensemble": 0.6517883755588673
+        },
+        "rows": {
+          "allocation": 4124,
+          "rationed": 382,
+          "orders": 811
+        }
+      },
+      "features-only": {
+        "allocation units": {
+          "mean": 0.8080311329406845,
+          "std": 0.014441629765068853,
+          "ensemble": 0.801659745050736
+        },
+        "allocation units, rationed": {
+          "mean": 8.723351812165923,
+          "std": 0.15590911296111004,
+          "ensemble": 8.654567509395903
+        },
+        "production units": {
+          "mean": 1.373858829874259,
+          "std": 0.06585294646529896,
+          "ensemble": 1.364956879482297
+        },
+        "yield units": {
+          "mean": 1.3056597750659347,
+          "std": 0.005145252629546329,
+          "ensemble": 1.3050231261663103
+        },
+        "fill units": {
+          "mean": 29.093610300603245,
+          "std": 0.0011104923550358514,
+          "ensemble": 29.093608077372046
+        },
+        "delay log loss": {
+          "mean": 0.6873690247535705,
+          "std": 0.004587470195868344,
+          "ensemble": 0.681395411491394
+        },
+        "P(late) Brier": {
+          "mean": 0.1278757656515161,
+          "std": 0.0004283770162091054,
+          "ensemble": 0.1273429801012357
+        },
+        "P(late) AUC (higher = better)": {
+          "mean": 0.6711603150947413,
+          "std": 0.0021216756490955247,
+          "ensemble": 0.673674685969768
+        },
+        "rows": {
+          "allocation": 4124,
+          "rationed": 382,
+          "orders": 811
+        }
+      }
+    },
+    "held-out, disruption weeks": {
+      "compact-16": {
+        "allocation units": {
+          "mean": 1.566893308384374,
+          "std": 0.019680291792424302,
+          "ensemble": 1.5513256004286646
+        },
+        "allocation units, rationed": {
+          "mean": 13.767442766898117,
+          "std": 0.1729200638219785,
+          "ensemble": 13.630657749599777
+        },
+        "production units": {
+          "mean": 1.3705778517403497,
+          "std": 0.06570486140772797,
+          "ensemble": 1.3607343322865904
+        },
+        "yield units": {
+          "mean": 1.3145171005672125,
+          "std": 0.003946242616400567,
+          "ensemble": 1.3139701209882824
+        },
+        "fill units": {
+          "mean": 51.80045112596042,
+          "std": 0.0031291770814543024,
+          "ensemble": 51.80044944061749
+        },
+        "delay log loss": {
+          "mean": 0.7364619612693787,
+          "std": 0.010727530540840479,
+          "ensemble": 0.7220600247383118
+        },
+        "P(late) Brier": {
+          "mean": 0.14951044765007981,
+          "std": 0.0015233968505829014,
+          "ensemble": 0.14744725821380406
+        },
+        "P(late) AUC (higher = better)": {
+          "mean": 0.6337098087098088,
+          "std": 0.009868049900333409,
+          "ensemble": 0.6389397639397638
+        },
+        "rows": {
+          "allocation": 1687,
+          "rationed": 192,
+          "orders": 345
+        }
+      },
+      "features-only": {
+        "allocation units": {
+          "mean": 1.5383226171367217,
+          "std": 0.012679132390041668,
+          "ensemble": 1.529905191638408
+        },
+        "allocation units, rationed": {
+          "mean": 13.51640757869609,
+          "std": 0.11140466844791717,
+          "ensemble": 13.442448220281221
+        },
+        "production units": {
+          "mean": 1.4298691623010105,
+          "std": 0.07361802561446806,
+          "ensemble": 1.4209931477250295
+        },
+        "yield units": {
+          "mean": 1.3278329973755356,
+          "std": 0.0042288811852215225,
+          "ensemble": 1.327189201915533
+        },
+        "fill units": {
+          "mean": 51.80268723135409,
+          "std": 0.0012961411003035207,
+          "ensemble": 51.802686532511224
+        },
+        "delay log loss": {
+          "mean": 0.7178098678588867,
+          "std": 0.0047730283069426825,
+          "ensemble": 0.7134618163108826
+        },
+        "P(late) Brier": {
+          "mean": 0.14674288739771207,
+          "std": 0.0005368795984144831,
+          "ensemble": 0.14608538002592233
+        },
+        "P(late) AUC (higher = better)": {
+          "mean": 0.6742165242165242,
+          "std": 0.004849393197035631,
+          "ensemble": 0.6772486772486773
+        },
+        "rows": {
+          "allocation": 1687,
+          "rationed": 192,
+          "orders": 345
+        }
+      }
+    },
+    "training histories, validation weeks": {
+      "compact-16": {
+        "allocation units": {
+          "mean": 1.7927018215741253,
+          "std": 0.04083474733215203,
+          "ensemble": 1.7562106814472027
+        },
+        "allocation units, rationed": {
+          "mean": 13.97092029762344,
+          "std": 0.31823418344616167,
+          "ensemble": 13.686536802193624
+        },
+        "production units": {
+          "mean": 1.8111167945822306,
+          "std": 0.08271014271726995,
+          "ensemble": 1.7871926285479196
+        },
+        "yield units": {
+          "mean": 1.7325014684848061,
+          "std": 0.001574438546635476,
+          "ensemble": 1.7313365175429776
+        },
+        "fill units": {
+          "mean": 29.984240103633176,
+          "std": 0.0006271205382655423,
+          "ensemble": 29.9842362635799
+        },
+        "delay log loss": {
+          "mean": 0.5698147773742676,
+          "std": 0.005013095519757439,
+          "ensemble": 0.5588653087615967
+        },
+        "P(late) Brier": {
+          "mean": 0.10451199649703953,
+          "std": 0.0009753695097772348,
+          "ensemble": 0.10207776480835802
+        },
+        "P(late) AUC (higher = better)": {
+          "mean": 0.6552698082354691,
+          "std": 0.009180494398203183,
+          "ensemble": 0.6679054556265794
+        },
+        "rows": {
+          "allocation": 2299,
+          "rationed": 295,
+          "orders": 496
+        }
+      },
+      "features-only": {
+        "allocation units": {
+          "mean": 1.764502541948533,
+          "std": 0.019553953177706897,
+          "ensemble": 1.7464505720011836
+        },
+        "allocation units, rationed": {
+          "mean": 13.7511570981006,
+          "std": 0.15238826561202753,
+          "ensemble": 13.610474118748206
+        },
+        "production units": {
+          "mean": 1.9030362974074122,
+          "std": 0.10568299825780808,
+          "ensemble": 1.8874047559731089
+        },
+        "yield units": {
+          "mean": 1.7368431518912781,
+          "std": 0.003467081572575598,
+          "ensemble": 1.7360218157427205
+        },
+        "fill units": {
+          "mean": 29.988749553719835,
+          "std": 0.0041888153704237666,
+          "ensemble": 29.988748743769623
+        },
+        "delay log loss": {
+          "mean": 0.5909381151199341,
+          "std": 0.005363709709716879,
+          "ensemble": 0.5876676440238953
+        },
+        "P(late) Brier": {
+          "mean": 0.107085184611676,
+          "std": 0.000889851187678607,
+          "ensemble": 0.10654225546772227
+        },
+        "P(late) AUC (higher = better)": {
+          "mean": 0.6484985877805858,
+          "std": 0.009007277376471333,
+          "ensemble": 0.6512932956741488
+        },
+        "rows": {
+          "allocation": 2299,
+          "rationed": 295,
+          "orders": 496
+        }
+      }
+    },
+    "held-out, sub-supplier episode weeks": {
+      "compact-16": {
+        "allocation units": {
+          "mean": 0.7298562690775725,
+          "std": 0.06612705826556169,
+          "ensemble": 0.7254788605957098
+        },
+        "allocation units, rationed": {
+          "mean": 11.67770030524116,
+          "std": 1.058032932248987,
+          "ensemble": 11.607661769531356
+        },
+        "production units": {
+          "mean": 1.1349945592693984,
+          "std": 0.06842738005579249,
+          "ensemble": 1.1256725097385545
+        },
+        "yield units": {
+          "mean": 1.2871535584020115,
+          "std": 0.005866752924501861,
+          "ensemble": 1.2865037093870342
+        },
+        "fill units": {
+          "mean": 34.48730897083878,
+          "std": 0.0008323533889416009,
+          "ensemble": 34.487304273247716
+        },
+        "delay log loss": {
+          "mean": 0.8633365392684936,
+          "std": 0.046821034214666886,
+          "ensemble": 0.8451529741287231
+        },
+        "P(late) Brier": {
+          "mean": 0.19115971089048095,
+          "std": 0.007739845962554572,
+          "ensemble": 0.18944743064548475
+        },
+        "P(late) AUC (higher = better)": {
+          "mean": 0.4950819672131147,
+          "std": 0.05606397771676572,
+          "ensemble": 0.48490077653149266
+        },
+        "rows": {
+          "allocation": 384,
+          "rationed": 24,
+          "orders": 80
+        }
+      },
+      "features-only": {
+        "allocation units": {
+          "mean": 0.6772834985613978,
+          "std": 0.013910758489563562,
+          "ensemble": 0.6724515714837859
+        },
+        "allocation units, rationed": {
+          "mean": 10.836535976982365,
+          "std": 0.222572135833017,
+          "ensemble": 10.759225143740574
+        },
+        "production units": {
+          "mean": 1.2016563442846138,
+          "std": 0.06700385858229706,
+          "ensemble": 1.1871766713447869
+        },
+        "yield units": {
+          "mean": 1.3040206260358294,
+          "std": 0.004869798519235555,
+          "ensemble": 1.3034867281094193
+        },
+        "fill units": {
+          "mean": 34.48791151046753,
+          "std": 0.0004937760647837206,
+          "ensemble": 34.48790840357542
+        },
+        "delay log loss": {
+          "mean": 0.7939087271690368,
+          "std": 0.013817671754186878,
+          "ensemble": 0.7904278039932251
+        },
+        "P(late) Brier": {
+          "mean": 0.1737813452171541,
+          "std": 0.0033852887447387166,
+          "ensemble": 0.17325628275726826
+        },
+        "P(late) AUC (higher = better)": {
+          "mean": 0.6388265746333046,
+          "std": 0.017929905377546903,
+          "ensemble": 0.6471095772217429
+        },
+        "rows": {
+          "allocation": 384,
+          "rationed": 24,
+          "orders": 80
+        }
+      }
+    }
+  },
+  "baselines": {
+    "held-out histories": {
+      "allocation units": 1.3797425166539954,
+      "allocation units, rationed": 14.895440153615386,
+      "production units": 1.700126211719409,
+      "yield units": 1.3153185786295039,
+      "fill units": 29.091245376078916,
+      "delay log loss": 0.7077364902186036,
+      "P(late) Brier": 0.1440197245496932
+    },
+    "held-out, disruption weeks": {
+      "allocation units": 2.176025330461861,
+      "allocation units, rationed": 19.119555898381037,
+      "production units": 1.6919278983800299,
+      "yield units": 1.3389940497554,
+      "fill units": 51.8,
+      "delay log loss": 0.7488788251433761,
+      "P(late) Brier": 0.16514410694944
+    },
+    "training histories, validation weeks": {
+      "allocation units": 2.9832338674395724,
+      "allocation units, rationed": 23.248998851673143,
+      "production units": 2.679922058107932,
+      "yield units": 1.7412503063605431,
+      "fill units": 29.981854838709676,
+      "delay log loss": 0.6129871034559284,
+      "P(late) Brier": 0.11612677981964697
+    },
+    "held-out, sub-supplier episode weeks": {
+      "allocation units": 1.4769938484952843,
+      "allocation units, rationed": 23.631901575924548,
+      "production units": 1.4205066017052534,
+      "yield units": 1.315633141005441,
+      "fill units": 34.4875,
+      "delay log loss": 0.7955285727487718,
+      "P(late) Brier": 0.18201370654605706
+    }
+  },
+  "dr_one_step_held_out": {
+    "allocation error on rationed rows (units)": {
+      "encoder": 8.664146246478762,
+      "no_encoder": 8.654567509395903,
+      "encoder_gain": -0.0011067840273311096
+    },
+    "late-order log loss": {
+      "encoder": 0.6784840822219849,
+      "no_encoder": 0.681395411491394,
+      "encoder_gain": 0.004272598876234067
+    }
+  }
+}

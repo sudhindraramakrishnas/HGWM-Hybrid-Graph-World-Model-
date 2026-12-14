@@ -1,0 +1,13 @@
+week_start,week_end,type,description
+40,44,demand_spike,A +30% (promotion)
+95,101,demand_spike,A & B +25% (new contract)
+150,156,demand_spike,B +40% (seasonal surge)
+180,184,demand_spike,A & B +20%
+60,70,supply_short,S4 motor availability -> 55%
+120,128,supply_short,S1 steel availability -> 70%
+30,40,unreliable,S5 seal shipments unreliable (OTIF ~60%)
+130,140,unreliable,S4 motor shipments unreliable (OTIF ~65%)
+100,115,freight_surge,Freight +22% (carrier capacity tight)
+100,110,fuel_spike,Fuel +30%
+130,208,commodity,Steel price +15% (permanent step)
+75,90,commodity,Copper price +10% (temporary)

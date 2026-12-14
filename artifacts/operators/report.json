@@ -1,0 +1,544 @@
+{
+  "datasets": [
+    "seed_0",
+    "seed_1",
+    "seed_2",
+    "seed_3",
+    "seed_4",
+    "seed_5",
+    "seed_6",
+    "seed_7",
+    "seed_8",
+    "seed_9",
+    "seed_10",
+    "seed_11",
+    "seed_12",
+    "seed_13",
+    "seed_14",
+    "seed_15",
+    "seed_16",
+    "seed_17",
+    "seed_18",
+    "seed_19"
+  ],
+  "train_config": {
+    "hidden": 32,
+    "dropout": 0.3,
+    "lr": 0.003,
+    "weight_decay": 0.001,
+    "batch_graphs": 64,
+    "max_epochs": 200,
+    "patience": 25,
+    "grad_clip": 5.0,
+    "ensemble_members": 5
+  },
+  "baseline_train_loss": {
+    "allocation": 0.007717127446085215,
+    "production": 0.014048674143850803,
+    "yield": 0.013586358167231083,
+    "fill": 0.025351841002702713,
+    "delay": 0.7276952862739563
+  },
+  "variants": {
+    "full-32": {
+      "encoder_weights": 31840,
+      "best_epoch": 56,
+      "seconds": null,
+      "validation_relative_loss": {
+        "allocation": 0.5889451503753662,
+        "production": 0.8222723007202148,
+        "yield": 0.8079873919487,
+        "delay": 0.9224874973297119,
+        "fill": 0.5403695702552795,
+        "total": 3.6820619106292725
+      },
+      "validation_units": {
+        "allocation": {
+          "rows": 3045,
+          "mae_units": 0.7599121543730201,
+          "baseline_proportional_mae_units": 1.620195406383089,
+          "rationed_rows": 375,
+          "rationed_mae_units": 6.170486693508923,
+          "rationed_baseline_mae_units": 13.155986699830683
+        },
+        "production": {
+          "rows": 3043,
+          "mae_units": 1.853145415282273,
+          "baseline_mean_ratio_mae_units": 2.478540426709729
+        },
+        "yield": {
+          "rows": 3043,
+          "mae_units": 1.718195733411352,
+          "baseline_sku_mean_mae_units": 1.7273497582966293
+        },
+        "lead_time": {
+          "orders": 660,
+          "late_share_actual": 0.12575757575757576,
+          "mae_weeks": 0.20606060606060606,
+          "exact_week_share": 0.8272727272727273,
+          "baseline_quote_mae_weeks": 0.1984848484848485,
+          "baseline_quote_exact_share": 0.8393939393939394,
+          "p_late_mean": 0.21496397256851196,
+          "p_late_auc": 0.6306612933536573,
+          "p_late_brier": 0.12235440629411572,
+          "baseline_train_rate_brier": 0.11311748354807333,
+          "log_loss": 0.6712896227836609,
+          "baseline_prior_log_loss": 0.6217628933870474,
+          "fill_mae_units": 16.884985394188853,
+          "fill_baseline_full_mae_units": 32.42121212121212
+        }
+      },
+      "validation_units_seeds_0_4": {
+        "allocation": {
+          "rows": 762,
+          "mae_units": 0.873583311931257,
+          "baseline_proportional_mae_units": 1.9215123241261887,
+          "rationed_rows": 106,
+          "rationed_mae_units": 6.279910223505829,
+          "rationed_baseline_mae_units": 13.81313576400147
+        },
+        "production": {
+          "rows": 762,
+          "mae_units": 1.996391576575482,
+          "baseline_mean_ratio_mae_units": 2.5811066256680726
+        },
+        "yield": {
+          "rows": 762,
+          "mae_units": 1.762200780193324,
+          "baseline_sku_mean_mae_units": 1.7481952244822172
+        },
+        "lead_time": {
+          "orders": 160,
+          "late_share_actual": 0.09375,
+          "mae_weeks": 0.18125,
+          "exact_week_share": 0.85,
+          "baseline_quote_mae_weeks": 0.15,
+          "baseline_quote_exact_share": 0.88125,
+          "p_late_mean": 0.19883482158184052,
+          "p_late_auc": 0.5457471264367816,
+          "p_late_brier": 0.11519428527727302,
+          "baseline_train_rate_brier": 0.0927672980193164,
+          "log_loss": 0.5654787421226501,
+          "baseline_prior_log_loss": 0.522670847295842,
+          "fill_mae_units": 9.596466014534235,
+          "fill_baseline_full_mae_units": 11.50625
+        }
+      }
+    },
+    "compact-32": {
+      "encoder_weights": 9024,
+      "best_epoch": 71,
+      "seconds": null,
+      "validation_relative_loss": {
+        "allocation": 0.5627434253692627,
+        "production": 0.7288662195205688,
+        "yield": 0.8057278990745544,
+        "delay": 0.8669711947441101,
+        "fill": 0.5466229915618896,
+        "total": 3.5109317302703857
+      },
+      "validation_units": {
+        "allocation": {
+          "rows": 3045,
+          "mae_units": 0.7261042011427664,
+          "baseline_proportional_mae_units": 1.620195406383089,
+          "rationed_rows": 375,
+          "rationed_mae_units": 5.895966113279263,
+          "rationed_baseline_mae_units": 13.155986699830683
+        },
+        "production": {
+          "rows": 3043,
+          "mae_units": 1.642637275979584,
+          "baseline_mean_ratio_mae_units": 2.478540426709729
+        },
+        "yield": {
+          "rows": 3043,
+          "mae_units": 1.7133907610908605,
+          "baseline_sku_mean_mae_units": 1.7273497582966293
+        },
+        "lead_time": {
+          "orders": 660,
+          "late_share_actual": 0.12575757575757576,
+          "mae_weeks": 0.20757575757575758,
+          "exact_week_share": 0.8363636363636363,
+          "baseline_quote_mae_weeks": 0.1984848484848485,
+          "baseline_quote_exact_share": 0.8393939393939394,
+          "p_late_mean": 0.1737600564956665,
+          "p_late_auc": 0.6548620826460088,
+          "p_late_brier": 0.11058439300940068,
+          "baseline_train_rate_brier": 0.11311748354807333,
+          "log_loss": 0.6308907270431519,
+          "baseline_prior_log_loss": 0.6217628933870474,
+          "fill_mae_units": 17.080386257352252,
+          "fill_baseline_full_mae_units": 32.42121212121212
+        }
+      },
+      "validation_units_seeds_0_4": {
+        "allocation": {
+          "rows": 762,
+          "mae_units": 0.7495491892084714,
+          "baseline_proportional_mae_units": 1.9215123241261887,
+          "rationed_rows": 106,
+          "rationed_mae_units": 5.388268699781653,
+          "rationed_baseline_mae_units": 13.81313576400147
+        },
+        "production": {
+          "rows": 762,
+          "mae_units": 1.7082819492798151,
+          "baseline_mean_ratio_mae_units": 2.5811066256680726
+        },
+        "yield": {
+          "rows": 762,
+          "mae_units": 1.7442299011811184,
+          "baseline_sku_mean_mae_units": 1.7481952244822172
+        },
+        "lead_time": {
+          "orders": 160,
+          "late_share_actual": 0.09375,
+          "mae_weeks": 0.1875,
+          "exact_week_share": 0.86875,
+          "baseline_quote_mae_weeks": 0.15,
+          "baseline_quote_exact_share": 0.88125,
+          "p_late_mean": 0.15045012533664703,
+          "p_late_auc": 0.6170114942528736,
+          "p_late_brier": 0.09798235941100378,
+          "baseline_train_rate_brier": 0.0927672980193164,
+          "log_loss": 0.5276880264282227,
+          "baseline_prior_log_loss": 0.522670847295842,
+          "fill_mae_units": 9.629404973238707,
+          "fill_baseline_full_mae_units": 11.50625
+        }
+      }
+    },
+    "full-16": {
+      "encoder_weights": 8752,
+      "best_epoch": 45,
+      "seconds": null,
+      "validation_relative_loss": {
+        "allocation": 0.5613210797309875,
+        "production": 0.8442184329032898,
+        "yield": 0.8095670938491821,
+        "delay": 0.813576340675354,
+        "fill": 0.5541653037071228,
+        "total": 3.5828482508659363
+      },
+      "validation_units": {
+        "allocation": {
+          "rows": 3045,
+          "mae_units": 0.7242689498316356,
+          "baseline_proportional_mae_units": 1.620195406383089,
+          "rationed_rows": 375,
+          "rationed_mae_units": 5.881063872632881,
+          "rationed_baseline_mae_units": 13.155986699830683
+        },
+        "production": {
+          "rows": 3043,
+          "mae_units": 1.9026053350417582,
+          "baseline_mean_ratio_mae_units": 2.478540426709729
+        },
+        "yield": {
+          "rows": 3043,
+          "mae_units": 1.7215548515554875,
+          "baseline_sku_mean_mae_units": 1.7273497582966293
+        },
+        "lead_time": {
+          "orders": 660,
+          "late_share_actual": 0.12575757575757576,
+          "mae_weeks": 0.1984848484848485,
+          "exact_week_share": 0.8393939393939394,
+          "baseline_quote_mae_weeks": 0.1984848484848485,
+          "baseline_quote_exact_share": 0.8393939393939394,
+          "p_late_mean": 0.14668291807174683,
+          "p_late_auc": 0.6623373911590905,
+          "p_late_brier": 0.10331348735485296,
+          "baseline_train_rate_brier": 0.11311748354807333,
+          "log_loss": 0.5920357704162598,
+          "baseline_prior_log_loss": 0.6217628933870474,
+          "fill_mae_units": 17.31606410705682,
+          "fill_baseline_full_mae_units": 32.42121212121212
+        }
+      },
+      "validation_units_seeds_0_4": {
+        "allocation": {
+          "rows": 762,
+          "mae_units": 0.779478719663315,
+          "baseline_proportional_mae_units": 1.9215123241261887,
+          "rationed_rows": 106,
+          "rationed_mae_units": 5.6034224941834525,
+          "rationed_baseline_mae_units": 13.81313576400147
+        },
+        "production": {
+          "rows": 762,
+          "mae_units": 2.01371120389678,
+          "baseline_mean_ratio_mae_units": 2.5811066256680726
+        },
+        "yield": {
+          "rows": 762,
+          "mae_units": 1.7484976934009961,
+          "baseline_sku_mean_mae_units": 1.7481952244822172
+        },
+        "lead_time": {
+          "orders": 160,
+          "late_share_actual": 0.09375,
+          "mae_weeks": 0.15,
+          "exact_week_share": 0.88125,
+          "baseline_quote_mae_weeks": 0.15,
+          "baseline_quote_exact_share": 0.88125,
+          "p_late_mean": 0.12880834937095642,
+          "p_late_auc": 0.5448275862068965,
+          "p_late_brier": 0.09169783937453688,
+          "baseline_train_rate_brier": 0.0927672980193164,
+          "log_loss": 0.5182146430015564,
+          "baseline_prior_log_loss": 0.522670847295842,
+          "fill_mae_units": 9.59544247239828,
+          "fill_baseline_full_mae_units": 11.50625
+        }
+      }
+    },
+    "compact-16": {
+      "encoder_weights": 2992,
+      "best_epoch": 137,
+      "seconds": null,
+      "validation_relative_loss": {
+        "allocation": 0.5574892163276672,
+        "production": 0.7076993584632874,
+        "yield": 0.807375431060791,
+        "delay": 0.8561853766441345,
+        "fill": 0.547552764415741,
+        "total": 3.476302146911621
+      },
+      "validation_units": {
+        "allocation": {
+          "rows": 3045,
+          "mae_units": 0.7193247110832158,
+          "baseline_proportional_mae_units": 1.620195406383089,
+          "rationed_rows": 375,
+          "rationed_mae_units": 5.840916653995713,
+          "rationed_baseline_mae_units": 13.155986699830683
+        },
+        "production": {
+          "rows": 3043,
+          "mae_units": 1.5949337689295984,
+          "baseline_mean_ratio_mae_units": 2.478540426709729
+        },
+        "yield": {
+          "rows": 3043,
+          "mae_units": 1.7168940930745729,
+          "baseline_sku_mean_mae_units": 1.7273497582966293
+        },
+        "lead_time": {
+          "orders": 660,
+          "late_share_actual": 0.12575757575757576,
+          "mae_weeks": 0.2196969696969697,
+          "exact_week_share": 0.8242424242424242,
+          "baseline_quote_mae_weeks": 0.1984848484848485,
+          "baseline_quote_exact_share": 0.8393939393939394,
+          "p_late_mean": 0.1902121603488922,
+          "p_late_auc": 0.6560940468981645,
+          "p_late_brier": 0.11145800314680565,
+          "baseline_train_rate_brier": 0.11311748354807333,
+          "log_loss": 0.6230419874191284,
+          "baseline_prior_log_loss": 0.6217628933870474,
+          "fill_mae_units": 17.109440325245714,
+          "fill_baseline_full_mae_units": 32.42121212121212
+        }
+      },
+      "validation_units_seeds_0_4": {
+        "allocation": {
+          "rows": 762,
+          "mae_units": 0.7897241827946283,
+          "baseline_proportional_mae_units": 1.9215123241261887,
+          "rationed_rows": 106,
+          "rationed_mae_units": 5.677073842353837,
+          "rationed_baseline_mae_units": 13.81313576400147
+        },
+        "production": {
+          "rows": 762,
+          "mae_units": 1.6452566531543031,
+          "baseline_mean_ratio_mae_units": 2.5811066256680726
+        },
+        "yield": {
+          "rows": 762,
+          "mae_units": 1.7443922658761342,
+          "baseline_sku_mean_mae_units": 1.7481952244822172
+        },
+        "lead_time": {
+          "orders": 160,
+          "late_share_actual": 0.09375,
+          "mae_weeks": 0.18125,
+          "exact_week_share": 0.85625,
+          "baseline_quote_mae_weeks": 0.15,
+          "baseline_quote_exact_share": 0.88125,
+          "p_late_mean": 0.1694004088640213,
+          "p_late_auc": 0.5397701149425287,
+          "p_late_brier": 0.10401321409444178,
+          "baseline_train_rate_brier": 0.0927672980193164,
+          "log_loss": 0.543906569480896,
+          "baseline_prior_log_loss": 0.522670847295842,
+          "fill_mae_units": 9.709463065862655,
+          "fill_baseline_full_mae_units": 11.50625
+        }
+      }
+    },
+    "features-only": {
+      "encoder_weights": 0,
+      "best_epoch": 99,
+      "seconds": null,
+      "validation_relative_loss": {
+        "allocation": 0.5515710711479187,
+        "production": 0.731434166431427,
+        "yield": 0.811864972114563,
+        "delay": 0.8444969654083252,
+        "fill": 0.5490186810493469,
+        "total": 3.488385856151581
+      },
+      "validation_units": {
+        "allocation": {
+          "rows": 3045,
+          "mae_units": 0.7116886479012386,
+          "baseline_proportional_mae_units": 1.620195406383089,
+          "rationed_rows": 375,
+          "rationed_mae_units": 5.778911820958058,
+          "rationed_baseline_mae_units": 13.155986699830683
+        },
+        "production": {
+          "rows": 3043,
+          "mae_units": 1.6484247075073664,
+          "baseline_mean_ratio_mae_units": 2.478540426709729
+        },
+        "yield": {
+          "rows": 3043,
+          "mae_units": 1.7264414094914897,
+          "baseline_sku_mean_mae_units": 1.7273497582966293
+        },
+        "lead_time": {
+          "orders": 660,
+          "late_share_actual": 0.12575757575757576,
+          "mae_weeks": 0.1984848484848485,
+          "exact_week_share": 0.8393939393939394,
+          "baseline_quote_mae_weeks": 0.1984848484848485,
+          "baseline_quote_exact_share": 0.8393939393939394,
+          "p_late_mean": 0.1811295747756958,
+          "p_late_auc": 0.6437117621264956,
+          "p_late_brier": 0.10588012083748861,
+          "baseline_train_rate_brier": 0.11311748354807333,
+          "log_loss": 0.6145365238189697,
+          "baseline_prior_log_loss": 0.6217628933870474,
+          "fill_mae_units": 17.155245006626302,
+          "fill_baseline_full_mae_units": 32.42121212121212
+        }
+      },
+      "validation_units_seeds_0_4": {
+        "allocation": {
+          "rows": 762,
+          "mae_units": 0.6978788429020545,
+          "baseline_proportional_mae_units": 1.9215123241261887,
+          "rationed_rows": 106,
+          "rationed_mae_units": 5.016827153692128,
+          "rationed_baseline_mae_units": 13.81313576400147
+        },
+        "production": {
+          "rows": 762,
+          "mae_units": 1.7200180146637865,
+          "baseline_mean_ratio_mae_units": 2.5811066256680726
+        },
+        "yield": {
+          "rows": 762,
+          "mae_units": 1.7452567165761481,
+          "baseline_sku_mean_mae_units": 1.7481952244822172
+        },
+        "lead_time": {
+          "orders": 160,
+          "late_share_actual": 0.09375,
+          "mae_weeks": 0.15,
+          "exact_week_share": 0.88125,
+          "baseline_quote_mae_weeks": 0.15,
+          "baseline_quote_exact_share": 0.88125,
+          "p_late_mean": 0.15186162292957306,
+          "p_late_auc": 0.4795402298850575,
+          "p_late_brier": 0.09231854026987207,
+          "baseline_train_rate_brier": 0.0927672980193164,
+          "log_loss": 0.5319247245788574,
+          "baseline_prior_log_loss": 0.522670847295842,
+          "fill_mae_units": 9.604863433539867,
+          "fill_baseline_full_mae_units": 11.50625
+        }
+      }
+    }
+  },
+  "best_variant": "compact-16",
+  "ensemble": {
+    "variant": "compact-16",
+    "spread": {
+      "members": 5,
+      "allocation_std_units_mean": 0.19176532468592244,
+      "allocation_std_units_p95": 1.1831376299526015,
+      "p_late_std_mean": 0.041636060923337936
+    },
+    "validation_units": {
+      "allocation": {
+        "rows": 3045,
+        "mae_units": 0.6754893623075291,
+        "baseline_proportional_mae_units": 1.620195406383089,
+        "rationed_rows": 375,
+        "rationed_mae_units": 5.484973621937136,
+        "rationed_baseline_mae_units": 13.155986699830683
+      },
+      "production": {
+        "rows": 3043,
+        "mae_units": 1.6806950094940394,
+        "baseline_mean_ratio_mae_units": 2.478540426709729
+      },
+      "yield": {
+        "rows": 3043,
+        "mae_units": 1.7157057956218562,
+        "baseline_sku_mean_mae_units": 1.7273497582966293
+      },
+      "lead_time": {
+        "orders": 660,
+        "late_share_actual": 0.12575757575757576,
+        "mae_weeks": 0.2015151515151515,
+        "exact_week_share": 0.8378787878787879,
+        "baseline_quote_mae_weeks": 0.1984848484848485,
+        "baseline_quote_exact_share": 0.8393939393939394,
+        "p_late_mean": 0.16387122869491577,
+        "p_late_auc": 0.6483472886346078,
+        "p_late_brier": 0.10523143566590543,
+        "baseline_train_rate_brier": 0.11311748354807333,
+        "log_loss": 0.6054539084434509,
+        "baseline_prior_log_loss": 0.6217628933870474,
+        "fill_mae_units": 16.930578671079694,
+        "fill_baseline_full_mae_units": 32.42121212121212
+      }
+    }
+  },
+  "trees_reference_5_seeds": {
+    "allocation": {
+      "rows": 762,
+      "rationed_rows": 106,
+      "mae_units": 0.9649377141282672,
+      "baseline_proportional_mae_units": 1.9215123241261887,
+      "rationed_mae_units": 6.936627718544714,
+      "rationed_baseline_mae_units": 13.81313576400147
+    },
+    "production": {
+      "rows": 762,
+      "mae_units": 1.3857899061780534,
+      "baseline_mean_ratio_mae_units": 2.514666144637301
+    },
+    "yield": {
+      "rows": 762,
+      "mae_units": 1.7519136029465276,
+      "baseline_sku_mean_mae_units": 1.750261073978125
+    },
+    "lead_time": {
+      "orders": 160,
+      "mae_weeks": 0.15,
+      "exact_week_share": 0.88125,
+      "baseline_quote_mae_weeks": 0.15,
+      "baseline_quote_exact_share": 0.88125,
+      "fill_mae_units": 9.768989928179284,
+      "fill_baseline_full_mae_units": 11.50625
+    }
+  }
+}

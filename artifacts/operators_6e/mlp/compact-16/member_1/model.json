@@ -1,0 +1,88 @@
+{
+  "in_dims": {
+    "ns": 28,
+    "res": 9,
+    "sup": 11,
+    "dem": 3
+  },
+  "edge_types": [
+    [
+      "ns",
+      "component_of",
+      "ns"
+    ],
+    [
+      "ns",
+      "has_component",
+      "ns"
+    ],
+    [
+      "ns",
+      "consumes",
+      "res"
+    ],
+    [
+      "res",
+      "consumed_by",
+      "ns"
+    ],
+    [
+      "sup",
+      "supplies",
+      "ns"
+    ],
+    [
+      "ns",
+      "supplied_by",
+      "sup"
+    ],
+    [
+      "ns",
+      "serves",
+      "dem"
+    ],
+    [
+      "dem",
+      "served_by",
+      "ns"
+    ]
+  ],
+  "global_dim": 4,
+  "encoder": {
+    "kind": "rgcn",
+    "hidden_dim": 16,
+    "latent_dim": 16,
+    "layers": 2,
+    "dropout": 0.3,
+    "hgt_heads": 2,
+    "use_global": true,
+    "num_bases": 2,
+    "shared_root": true,
+    "output_layer": false
+  },
+  "hidden": 32,
+  "dropout": 0.3,
+  "inputs": "known (6E)",
+  "training_histories": [
+    "seed_0",
+    "seed_1",
+    "seed_2",
+    "seed_3",
+    "seed_4",
+    "seed_5",
+    "seed_6",
+    "seed_7",
+    "seed_8",
+    "seed_9",
+    "seed_10",
+    "seed_11",
+    "seed_12",
+    "seed_13",
+    "seed_14"
+  ],
+  "shuffled_edges": false,
+  "variant": "compact-16",
+  "seed": 1,
+  "best_epoch": 88,
+  "seconds": 166
+}

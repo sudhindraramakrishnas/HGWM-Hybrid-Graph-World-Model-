@@ -1,0 +1,8 @@
+sku,name,type,stage,make_or_buy,line_or_supplier,lead_time_wk,safety_stock,unit_cost
+A,Standard Pump,finished,assembly,make,Line1,1,50,5000
+B,Premium Pump,finished,assembly,make,Line1,1,25,7000
+C,Casting,component,manufacturing,make,Line2,2,130,900
+D,Motor,component,buy,buy,S4,5,165,1500
+E,Seal kit,component,buy,buy,S5,2,105,300
+F,Impeller,component,manufacturing,make,Line2,1,105,600
+G,Steel bar,raw,supplier,buy,S1,4,440,80

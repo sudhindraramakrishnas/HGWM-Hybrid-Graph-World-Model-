@@ -1,0 +1,29 @@
+{
+  "allocation": {
+    "rows": 762,
+    "rationed_rows": 106,
+    "mae_units": 0.9649377141282672,
+    "baseline_proportional_mae_units": 1.9215123241261887,
+    "rationed_mae_units": 6.936627718544714,
+    "rationed_baseline_mae_units": 13.81313576400147
+  },
+  "production": {
+    "rows": 762,
+    "mae_units": 1.3857899061780534,
+    "baseline_mean_ratio_mae_units": 2.514666144637301
+  },
+  "yield": {
+    "rows": 762,
+    "mae_units": 1.7519136029465276,
+    "baseline_sku_mean_mae_units": 1.750261073978125
+  },
+  "lead_time": {
+    "orders": 160,
+    "mae_weeks": 0.15,
+    "exact_week_share": 0.88125,
+    "baseline_quote_mae_weeks": 0.15,
+    "baseline_quote_exact_share": 0.88125,
+    "fill_mae_units": 9.768989928179284,
+    "fill_baseline_full_mae_units": 11.50625
+  }
+}

@@ -1,0 +1,35 @@
+E:\Conda\recon\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  seed_3 s4_delay t0=69: 39s
+  seed_3 s4_delay t0=118: 19s
+  seed_3 s4_delay t0=183: 28s
+seed_3: 89s
+  seed_4 s4_delay t0=88: 35s
+  seed_4 s4_delay t0=99: 28s
+  seed_4 s4_delay t0=185: 28s
+seed_4: 94s
+  seed_5 s4_delay t0=67: 33s
+  seed_5 s4_delay t0=155: 29s
+  seed_5 s4_delay t0=185: 31s
+seed_5: 96s
+  seed_6 s4_delay t0=99: 33s
+  seed_6 s4_delay t0=148: 29s
+  seed_6 s4_delay t0=185: 27s
+seed_6: 92s
+  seed_7 s4_delay t0=40: 34s
+  seed_7 s4_delay t0=71: 28s
+  seed_7 s4_delay t0=199: 34079s
+seed_7: 34144s
+
+s4_delay  (accepted: False)
+  A      primary: dir 0.69 band 0.24 size 0.85 slope 0.46 peak±1 0.63 (699 cells) | all: dir 0.82 band 0.27 (2518 cells) | total gen -14936 model(a) -10929 frozen(b) -28017
+         backlog dir 0.46 band 0.17 size 0.40 (59) | on_hand dir 0.68 band 0.25 size 0.85 (269) | shipped dir 0.55 band 0.17 size 0.50 (58) | started dir 0.78 band 0.25 size 0.90 (313)
+         check (given receipts): size 0.99 gen -4635 model -4039
+  rule   primary: dir 0.64 band 0.10 size 0.92 slope 0.50 peak±1 0.78 (699 cells) | all: dir 0.79 band 0.27 (2518 cells) | total gen -14936 model(a) -11330 frozen(b) -31863
+         backlog dir 0.31 band 0.00 size 0.40 (59) | on_hand dir 0.66 band 0.00 size 0.95 (269) | shipped dir 0.34 band 0.00 size 0.50 (58) | started dir 0.73 band 0.21 size 0.96 (313)
+         check (given receipts): size 1.01 gen -4635 model -4765
+  world  primary: dir 0.77 band 0.62 size 0.67 slope 0.32 peak±1 0.74 (699 cells) | all: dir 0.86 band 0.73 (2518 cells) | total gen -14936 model(a) -9222 frozen(b) -22748
+         backlog dir 0.80 band 0.58 size 0.53 (59) | on_hand dir 0.71 band 0.55 size 0.72 (269) | shipped dir 0.64 band 0.52 size 0.47 (58) | started dir 0.83 band 0.71 size 0.64 (313)
+         check (given receipts): size 0.83 gen -4635 model -4684
+
+Wrote artifacts\whatif_6f7b\whatif_report.json

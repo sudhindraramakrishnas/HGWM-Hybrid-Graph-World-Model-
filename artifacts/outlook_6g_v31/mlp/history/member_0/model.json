@@ -1,0 +1,82 @@
+{
+  "kind": "world",
+  "in_dims": {
+    "ns": 99,
+    "res": 33,
+    "sup": 49,
+    "dem": 3
+  },
+  "n_nodes": {
+    "ns": 33,
+    "res": 4,
+    "sup": 12,
+    "dem": 10
+  },
+  "edge_types": [
+    [
+      "ns",
+      "component_of",
+      "ns"
+    ],
+    [
+      "ns",
+      "has_component",
+      "ns"
+    ],
+    [
+      "ns",
+      "consumes",
+      "res"
+    ],
+    [
+      "res",
+      "consumed_by",
+      "ns"
+    ],
+    [
+      "sup",
+      "supplies",
+      "ns"
+    ],
+    [
+      "ns",
+      "supplied_by",
+      "sup"
+    ],
+    [
+      "ns",
+      "serves",
+      "dem"
+    ],
+    [
+      "dem",
+      "served_by",
+      "ns"
+    ]
+  ],
+  "global_dim": 4,
+  "cond_dims": {
+    "ns": 3,
+    "res": 2,
+    "sup": 1
+  },
+  "world": {
+    "hidden": 16,
+    "layers": 3,
+    "cond_layers": 2,
+    "dropout": 0.3,
+    "node_identity": true,
+    "aux_weight": 0.3,
+    "head_hidden": 32,
+    "head_dropout": 0.3,
+    "latent_dropout": 0.5,
+    "head_activation": "gelu",
+    "outlook": true,
+    "outlook_weight": 1.0,
+    "supplier_attention": true
+  },
+  "variant": "history",
+  "seed": 0,
+  "best_epoch": 68,
+  "seconds": 238
+}

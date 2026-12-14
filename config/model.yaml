@@ -1,0 +1,33 @@
+# World-model settings. Phase 3: the graph encoder (no loss of its own; trained in Phase 7
+# through the operators). Latent size is compared (16 / 32 / 64) in Phase 7 task 7.3.
+encoder:
+  kind: rgcn          # rgcn (default, paper §4.3) | hgt
+  hidden_dim: 32
+  latent_dim: 32      # white paper: 2 layers / 32 dims at pilot scale
+  layers: 2           # multi-hop features carry long-range structure: 1-3 layers, no oversmoothing
+  dropout: 0.1
+  hgt_heads: 2        # only for kind: hgt
+  use_global: true    # broadcast prices / freight / fuel to every node's input
+  # Compact R-GCN (Phase 5R): basis sharing, one shared self-update matrix, no output layer.
+  # 32-d: 31,840 weights full vs 9,024 compact. Phase 7.3 picks the size on validation loss.
+  num_bases: 0        # 0 = one matrix per relation; 2 = mixtures of 2 shared matrices
+  shared_root: false
+  output_layer: true  # false: the last layer's output is z (latent_dim must equal hidden_dim)
+
+scaling:
+  # quantities (stock, flows, capacity, cost) -> sign(x) * log1p(|x|), then standardised;
+  # 0/1 flags stay as they are; everything else is standardised. Fitted on train weeks only.
+  log_quantities: true
+  quantity_threshold: 2.0   # a column whose train values exceed this in absolute value is a quantity
+
+operators:
+  # Encoder + MLP operator heads trained jointly by backprop (Phase 5R; no trees).
+  hidden: 32          # head width
+  dropout: 0.3        # heads and encoder (7.4 overfitting controls)
+  lr: 0.003
+  weight_decay: 0.001
+  batch_graphs: 64    # state graphs per step
+  max_epochs: 200
+  patience: 25        # stop after this many epochs without validation improvement
+  grad_clip: 5.0
+  ensemble_members: 5

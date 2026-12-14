@@ -1,0 +1,81 @@
+Generating seeds 0..19 x 260 weeks -> E:\Supply Chain - SLM\Hybrid Graph World Model\data_subtier
+  seed_0: 49 events | forecast accuracy A 60% B 61% | fill rate 91.4%, lost sales 0.4% | backlog fates {'cancel': 418, 'lump': 239, 'on_time': 2827} | POs early/on-time/late 12%/66%/22% | expedites 21
+  seed_1: 46 events | forecast accuracy A 63% B 61% | fill rate 96.4%, lost sales 0.3% | backlog fates {'cancel': 273, 'lump': 182, 'on_time': 945} | POs early/on-time/late 12%/74%/14% | expedites 23
+  seed_2: 49 events | forecast accuracy A 61% B 60% | fill rate 98.0%, lost sales 0.6% | backlog fates {'cancel': 324, 'lump': 212, 'on_time': 235} | POs early/on-time/late 10%/69%/20% | expedites 20
+  seed_3: 49 events | forecast accuracy A 59% B 61% | fill rate 96.0%, lost sales 0.6% | backlog fates {'cancel': 292, 'lump': 156, 'on_time': 1120} | POs early/on-time/late 15%/70%/15% | expedites 29
+  seed_4: 43 events | forecast accuracy A 61% B 61% | fill rate 94.9%, lost sales 1.0% | backlog fates {'cancel': 527, 'lump': 278, 'on_time': 1102} | POs early/on-time/late 13%/72%/14% | expedites 25
+  seed_5: 49 events | forecast accuracy A 64% B 60% | fill rate 97.2%, lost sales 0.2% | backlog fates {'cancel': 78, 'lump': 181, 'on_time': 822} | POs early/on-time/late 11%/79%/10% | expedites 21
+  seed_6: 52 events | forecast accuracy A 62% B 60% | fill rate 90.9%, lost sales 1.5% | backlog fates {'cancel': 777, 'lump': 287, 'on_time': 2496} | POs early/on-time/late 14%/71%/15% | expedites 27
+  seed_7: 53 events | forecast accuracy A 60% B 59% | fill rate 93.6%, lost sales 1.8% | backlog fates {'cancel': 770, 'lump': 74, 'on_time': 1797} | POs early/on-time/late 10%/75%/15% | expedites 26
+  seed_8: 54 events | forecast accuracy A 60% B 60% | fill rate 95.2%, lost sales 1.8% | backlog fates {'cancel': 757, 'lump': 189, 'on_time': 883} | POs early/on-time/late 13%/66%/20% | expedites 25
+  seed_9: 43 events | forecast accuracy A 59% B 64% | fill rate 96.3%, lost sales 1.3% | backlog fates {'cancel': 508, 'lump': 114, 'on_time': 787} | POs early/on-time/late 10%/79%/10% | expedites 20
+  seed_10: 50 events | forecast accuracy A 57% B 61% | fill rate 97.0%, lost sales 1.4% | backlog fates {'cancel': 617, 'lump': 6, 'on_time': 537} | POs early/on-time/late 16%/69%/15% | expedites 30
+  seed_11: 47 events | forecast accuracy A 62% B 63% | fill rate 95.4%, lost sales 0.9% | backlog fates {'cancel': 531, 'lump': 298, 'on_time': 981} | POs early/on-time/late 8%/73%/19% | expedites 19
+  seed_12: 47 events | forecast accuracy A 59% B 61% | fill rate 94.0%, lost sales 0.9% | backlog fates {'cancel': 394, 'lump': 524, 'on_time': 1377} | POs early/on-time/late 9%/72%/19% | expedites 23
+  seed_13: 46 events | forecast accuracy A 61% B 58% | fill rate 95.8%, lost sales 1.7% | backlog fates {'cancel': 677, 'lump': 162, 'on_time': 798} | POs early/on-time/late 10%/69%/21% | expedites 15
+  seed_14: 48 events | forecast accuracy A 56% B 64% | fill rate 95.3%, lost sales 1.3% | backlog fates {'cancel': 582, 'lump': 245, 'on_time': 1019} | POs early/on-time/late 12%/73%/15% | expedites 19
+  seed_15: 52 events | forecast accuracy A 66% B 58% | fill rate 97.3%, lost sales 1.0% | backlog fates {'cancel': 591, 'lump': 284, 'on_time': 140} | POs early/on-time/late 11%/79%/10% | expedites 21
+  seed_16: 44 events | forecast accuracy A 58% B 61% | fill rate 95.7%, lost sales 0.9% | backlog fates {'cancel': 429, 'lump': 295, 'on_time': 866} | POs early/on-time/late 11%/76%/13% | expedites 21
+  seed_17: 49 events | forecast accuracy A 62% B 64% | fill rate 96.5%, lost sales 0.7% | backlog fates {'cancel': 260, 'lump': 382, 'on_time': 684} | POs early/on-time/late 11%/70%/19% | expedites 18
+  seed_18: 47 events | forecast accuracy A 61% B 61% | fill rate 95.1%, lost sales 1.6% | backlog fates {'cancel': 756, 'lump': 130, 'on_time': 1040} | POs early/on-time/late 15%/66%/19% | expedites 28
+  seed_19: 47 events | forecast accuracy A 57% B 59% | fill rate 96.4%, lost sales 1.5% | backlog fates {'cancel': 609, 'lump': 81, 'on_time': 770} | POs early/on-time/late 11%/76%/13% | expedites 21
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  gnn_edges.csv consistent with master data: True
+  seed_0: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (81 rationed) | lead-time labels 193 (3 censored, 21 expedited) | decisions 259x67
+  seed_1: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (79 rationed) | lead-time labels 199 (4 censored, 23 expedited) | decisions 259x67
+  seed_10: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (47 rationed) | lead-time labels 194 (2 censored, 30 expedited) | decisions 259x67
+  seed_11: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (68 rationed) | lead-time labels 192 (3 censored, 18 expedited) | decisions 259x67
+  seed_12: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (79 rationed) | lead-time labels 190 (4 censored, 23 expedited) | decisions 259x67
+  seed_13: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (69 rationed) | lead-time labels 191 (3 censored, 15 expedited) | decisions 259x67
+  seed_14: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (64 rationed) | lead-time labels 191 (2 censored, 18 expedited) | decisions 259x67
+  seed_15: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (77 rationed) | lead-time labels 194 (5 censored, 21 expedited) | decisions 259x67
+  seed_16: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (73 rationed) | lead-time labels 195 (3 censored, 20 expedited) | decisions 259x67
+  seed_17: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (61 rationed) | lead-time labels 190 (4 censored, 17 expedited) | decisions 259x67
+  seed_18: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (68 rationed) | lead-time labels 201 (5 censored, 27 expedited) | decisions 259x67
+  seed_19: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (50 rationed) | lead-time labels 197 (2 censored, 21 expedited) | decisions 259x67
+  seed_2: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (65 rationed) | lead-time labels 192 (5 censored, 19 expedited) | decisions 259x67
+  seed_3: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (77 rationed) | lead-time labels 193 (4 censored, 29 expedited) | decisions 259x67
+  seed_4: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (93 rationed) | lead-time labels 192 (5 censored, 25 expedited) | decisions 259x67
+  seed_5: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (70 rationed) | lead-time labels 193 (4 censored, 20 expedited) | decisions 259x67
+  seed_6: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (71 rationed) | lead-time labels 194 (3 censored, 27 expedited) | decisions 259x67
+  seed_7: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (91 rationed) | lead-time labels 195 (4 censored, 26 expedited) | decisions 259x67
+  seed_8: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (78 rationed) | lead-time labels 191 (4 censored, 24 expedited) | decisions 259x67
+  seed_9: 259 examples (train 181 / val 39 / test 39) | production labels 1036 (66 rationed) | lead-time labels 190 (4 censored, 20 expedited) | decisions 259x67
+  seed_0: forecast accuracy A 60% B 61% | bias A 1.00 B 1.08 | fill rate 91.4% | supplier OTIF 70% | excess SKU-weeks 21% | peak util Line1 1.00 Line2 1.00
+  seed_1: forecast accuracy A 63% B 61% | bias A 0.95 B 1.08 | fill rate 96.4% | supplier OTIF 82% | excess SKU-weeks 20% | peak util Line1 1.00 Line2 1.00
+  seed_10: forecast accuracy A 57% B 61% | bias A 1.01 B 1.02 | fill rate 97.0% | supplier OTIF 79% | excess SKU-weeks 19% | peak util Line1 1.00 Line2 1.00
+  seed_11: forecast accuracy A 62% B 63% | bias A 1.00 B 1.06 | fill rate 95.4% | supplier OTIF 75% | excess SKU-weeks 20% | peak util Line1 1.00 Line2 1.00
+  seed_12: forecast accuracy A 59% B 61% | bias A 0.95 B 1.01 | fill rate 94.0% | supplier OTIF 77% | excess SKU-weeks 21% | peak util Line1 1.00 Line2 1.00
+  seed_13: forecast accuracy A 61% B 58% | bias A 0.98 B 1.04 | fill rate 95.8% | supplier OTIF 73% | excess SKU-weeks 20% | peak util Line1 1.00 Line2 1.00
+  seed_14: forecast accuracy A 56% B 64% | bias A 1.03 B 1.01 | fill rate 95.3% | supplier OTIF 77% | excess SKU-weeks 19% | peak util Line1 1.00 Line2 1.00
+  seed_15: forecast accuracy A 66% B 58% | bias A 0.97 B 1.06 | fill rate 97.3% | supplier OTIF 83% | excess SKU-weeks 21% | peak util Line1 1.00 Line2 1.00
+  seed_16: forecast accuracy A 58% B 61% | bias A 0.98 B 1.05 | fill rate 95.7% | supplier OTIF 82% | excess SKU-weeks 22% | peak util Line1 1.00 Line2 1.00
+  seed_17: forecast accuracy A 62% B 64% | bias A 0.99 B 1.08 | fill rate 96.5% | supplier OTIF 78% | excess SKU-weeks 22% | peak util Line1 1.00 Line2 1.00
+  seed_18: forecast accuracy A 61% B 61% | bias A 0.96 B 1.02 | fill rate 95.1% | supplier OTIF 73% | excess SKU-weeks 20% | peak util Line1 1.00 Line2 1.00
+  seed_19: forecast accuracy A 57% B 59% | bias A 0.97 B 1.07 | fill rate 96.4% | supplier OTIF 80% | excess SKU-weeks 21% | peak util Line1 1.00 Line2 1.00
+  seed_2: forecast accuracy A 61% B 60% | bias A 0.95 B 1.05 | fill rate 98.0% | supplier OTIF 77% | excess SKU-weeks 19% | peak util Line1 1.00 Line2 1.00
+  seed_3: forecast accuracy A 59% B 61% | bias A 0.98 B 1.03 | fill rate 96.0% | supplier OTIF 79% | excess SKU-weeks 21% | peak util Line1 1.00 Line2 1.00
+  seed_4: forecast accuracy A 61% B 61% | bias A 0.92 B 1.05 | fill rate 94.9% | supplier OTIF 80% | excess SKU-weeks 21% | peak util Line1 1.00 Line2 1.00
+  seed_5: forecast accuracy A 64% B 60% | bias A 0.99 B 1.08 | fill rate 97.2% | supplier OTIF 85% | excess SKU-weeks 22% | peak util Line1 1.00 Line2 1.00
+  seed_6: forecast accuracy A 62% B 60% | bias A 0.96 B 1.07 | fill rate 90.9% | supplier OTIF 78% | excess SKU-weeks 21% | peak util Line1 1.00 Line2 1.00
+  seed_7: forecast accuracy A 60% B 59% | bias A 0.96 B 1.08 | fill rate 93.6% | supplier OTIF 79% | excess SKU-weeks 20% | peak util Line1 1.00 Line2 1.00
+  seed_8: forecast accuracy A 60% B 60% | bias A 1.01 B 1.03 | fill rate 95.2% | supplier OTIF 70% | excess SKU-weeks 20% | peak util Line1 1.00 Line2 1.00
+  seed_9: forecast accuracy A 59% B 64% | bias A 1.00 B 1.02 | fill rate 96.3% | supplier OTIF 83% | excess SKU-weeks 22% | peak util Line1 1.00 Line2 1.00

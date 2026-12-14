@@ -1,0 +1,360 @@
+{
+  "fit_weeks": [
+    1,
+    181
+  ],
+  "columns": {
+    "ns": [
+      "on_hand",
+      "backlog",
+      "forecast",
+      "demand_actual",
+      "yield",
+      "safety_stock",
+      "pipe_k1",
+      "pipe_k2",
+      "pipe_k3",
+      "pipe_k4",
+      "pipe_k5",
+      "pipe_k6",
+      "pipe_k7",
+      "pipe_k8",
+      "pipeline_open_qty",
+      "is_finished",
+      "is_make",
+      "unit_cost",
+      "tier_depth",
+      "lead_time_eff",
+      "n_suppliers",
+      "single_source",
+      "explode_total",
+      "n_demand_streams",
+      "exploded_requirement",
+      "demand_exposure_value",
+      "dist_to_binding",
+      "cover_weeks"
+    ],
+    "res": [
+      "nominal_capacity",
+      "used",
+      "available_capacity",
+      "overtime_capacity",
+      "utilization",
+      "outage_share",
+      "remaining_capacity",
+      "capacity_mdm",
+      "dist_to_binding"
+    ],
+    "sup": [
+      "availability",
+      "otif",
+      "nominal_lt_wk",
+      "quoted_lt_wk",
+      "order_cost",
+      "n_skus_supplied",
+      "open_po_qty",
+      "lt_realised_trailing",
+      "fill_rate_trailing",
+      "otif_realised_trailing",
+      "dist_to_binding"
+    ],
+    "dem": [
+      "forecast",
+      "demand_actual",
+      "dist_to_binding"
+    ],
+    "global": [
+      "price_steel",
+      "price_copper",
+      "freight_index",
+      "fuel_index"
+    ]
+  },
+  "scales": {
+    "ns": [
+      {
+        "kind": "logz",
+        "mean": 5.362734206891114,
+        "std": 1.5073020482489532
+      },
+      {
+        "kind": "logz",
+        "mean": 0.09923569866031508,
+        "std": 0.5841458286717504
+      },
+      {
+        "kind": "logz",
+        "mean": 1.1634302593488133,
+        "std": 1.855175760345264
+      },
+      {
+        "kind": "logz",
+        "mean": 1.1399319445757592,
+        "std": 1.8316991522912864
+      },
+      {
+        "kind": "z",
+        "mean": 0.9856844511229061,
+        "std": 0.0172272105473939
+      },
+      {
+        "kind": "logz",
+        "mean": 5.252416258820001,
+        "std": 0.6654341110521546
+      },
+      {
+        "kind": "logz",
+        "mean": 2.0210991392980913,
+        "std": 2.677891726387483
+      },
+      {
+        "kind": "logz",
+        "mean": 1.9170924640932314,
+        "std": 2.614430981173933
+      },
+      {
+        "kind": "logz",
+        "mean": 1.1011252191831358,
+        "std": 2.245812284117076
+      },
+      {
+        "kind": "logz",
+        "mean": 0.4709739867496961,
+        "std": 1.7159226662124163
+      },
+      {
+        "kind": "logz",
+        "mean": 0.306927654476571,
+        "std": 1.3368616965711224
+      },
+      {
+        "kind": "logz",
+        "mean": 0.02313200729734484,
+        "std": 0.41408495194821543
+      },
+      {
+        "kind": "logz",
+        "mean": 0.015360462215123289,
+        "std": 0.329373917279067
+      },
+      {
+        "kind": "flag",
+        "mean": 0.0,
+        "std": 1.0
+      },
+      {
+        "kind": "logz",
+        "mean": 3.715581141620786,
+        "std": 3.1918175774296786
+      },
+      {
+        "kind": "flag",
+        "mean": 0.0,
+        "std": 1.0
+      },
+      {
+        "kind": "flag",
+        "mean": 0.0,
+        "std": 1.0
+      },
+      {
+        "kind": "logz",
+        "mean": 6.8555354127992025,
+        "std": 1.4418380775488844
+      },
+      {
+        "kind": "z",
+        "mean": 0.8571428571428571,
+        "std": 0.6388765649999398
+      },
+      {
+        "kind": "logz",
+        "mean": 1.195858668748308,
+        "std": 0.39402006934739475
+      },
+      {
+        "kind": "flag",
+        "mean": 0.0,
+        "std": 1.0
+      },
+      {
+        "kind": "flag",
+        "mean": 0.0,
+        "std": 1.0
+      },
+      {
+        "kind": "logz",
+        "mean": 1.1038076664068062,
+        "std": 0.3866575872330396
+      },
+      {
+        "kind": "z",
+        "mean": 1.7142857142857142,
+        "std": 0.45175395145262565
+      },
+      {
+        "kind": "logz",
+        "mean": 4.768994570877028,
+        "std": 0.6536083202235174
+      },
+      {
+        "kind": "logz",
+        "mean": 13.198334971019142,
+        "std": 0.5520174802097081
+      },
+      {
+        "kind": "logz",
+        "mean": 2.0591762343115203,
+        "std": 0.6050751477693154
+      },
+      {
+        "kind": "logz",
+        "mean": 1.6935252643496181,
+        "std": 0.5950559375275541
+      }
+    ],
+    "res": [
+      {
+        "kind": "logz",
+        "mean": 5.889228637665251,
+        "std": 0.4135263152451803
+      },
+      {
+        "kind": "logz",
+        "mean": 4.894043863193885,
+        "std": 1.2596104602708909
+      },
+      {
+        "kind": "logz",
+        "mean": 5.742541529995395,
+        "std": 0.9599811053187609
+      },
+      {
+        "kind": "logz",
+        "mean": 0.21700327094621102,
+        "std": 0.91619746252625
+      },
+      {
+        "kind": "z",
+        "mean": 0.5423311947159722,
+        "std": 0.2674769299869693
+      },
+      {
+        "kind": "z",
+        "mean": 0.03908498987802484,
+        "std": 0.17216331149649713
+      },
+      {
+        "kind": "logz",
+        "mean": 4.781686741079993,
+        "std": 1.1316384919899563
+      },
+      {
+        "kind": "logz",
+        "mean": 5.7657803722572005,
+        "std": 0.36761767073944807
+      },
+      {
+        "kind": "logz",
+        "mean": 1.9589378639331987,
+        "std": 0.8403706724114998
+      }
+    ],
+    "sup": [
+      {
+        "kind": "hidden",
+        "mean": 0.0,
+        "std": 1.0
+      },
+      {
+        "kind": "hidden",
+        "mean": 0.0,
+        "std": 1.0
+      },
+      {
+        "kind": "logz",
+        "mean": 1.4999365567767546,
+        "std": 0.2933782128330228
+      },
+      {
+        "kind": "logz",
+        "mean": 1.5249625802515563,
+        "std": 0.303117278157874
+      },
+      {
+        "kind": "logz",
+        "mean": 7.431238163749152,
+        "std": 0.24064847822423993
+      },
+      {
+        "kind": "flag",
+        "mean": 0.0,
+        "std": 1.0
+      },
+      {
+        "kind": "logz",
+        "mean": 4.870349748106009,
+        "std": 3.21337068219071
+      },
+      {
+        "kind": "logz",
+        "mean": 1.5423080131626308,
+        "std": 0.30569387161342315
+      },
+      {
+        "kind": "z",
+        "mean": 0.9770953266404024,
+        "std": 0.08109279677127608
+      },
+      {
+        "kind": "z",
+        "mean": 0.7878555351821391,
+        "std": 0.3926452084256884
+      },
+      {
+        "kind": "logz",
+        "mean": 2.1724079275315846,
+        "std": 0.3981320088760198
+      }
+    ],
+    "dem": [
+      {
+        "kind": "logz",
+        "mean": 4.072005907720846,
+        "std": 0.4495916291261335
+      },
+      {
+        "kind": "logz",
+        "mean": 3.9897618060151574,
+        "std": 0.6105603254010074
+      },
+      {
+        "kind": "logz",
+        "mean": 2.1066676077509277,
+        "std": 0.5141117270728556
+      }
+    ],
+    "global": [
+      {
+        "kind": "logz",
+        "mean": 4.5302194837035685,
+        "std": 0.09052999441498866
+      },
+      {
+        "kind": "logz",
+        "mean": 6.492657223251157,
+        "std": 0.05922182718245137
+      },
+      {
+        "kind": "logz",
+        "mean": 4.682714336090851,
+        "std": 0.06730849662664945
+      },
+      {
+        "kind": "logz",
+        "mean": 4.680812597719354,
+        "std": 0.06487922962578893
+      }
+    ]
+  }
+}

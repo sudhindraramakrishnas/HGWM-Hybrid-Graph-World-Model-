@@ -1,0 +1,42 @@
+  seed_3: 171s
+  seed_4: 168s
+  seed_5: 165s
+  seed_6: 131s
+  seed_7: 137s
+
+backlog
+  h1: features-only 0.4u 8.9% cov 96% | rule 0.4u 9.8% | world:snapshot_full 0.4u 8.8% cov 96%
+  h4: features-only 1.3u 31.7% cov 96% | rule 1.5u 35.7% | world:snapshot_full 1.3u 32.0% cov 95%
+  h8: features-only 2.3u 53.7% cov 96% | rule 2.2u 52.1% | world:snapshot_full 2.0u 47.3% cov 95%
+
+in_transit
+  h1: features-only 201.8u 12.9% cov 42% | rule 202.1u 12.9% | world:snapshot_full 201.8u 12.9% cov 55%
+  h4: features-only 140.7u 8.7% cov 27% | rule 146.8u 9.1% | world:snapshot_full 137.0u 8.5% cov 58%
+  h8: features-only 143.8u 8.9% cov 38% | rule 144.5u 8.9% | world:snapshot_full 138.7u 8.5% cov 63%
+
+on_hand
+  h1: features-only 136.6u 17.2% cov 8% | rule 139.0u 17.5% | world:snapshot_full 136.3u 17.2% cov 11%
+  h4: features-only 144.7u 18.4% cov 30% | rule 160.5u 20.4% | world:snapshot_full 142.2u 18.1% cov 27%
+  h8: features-only 183.4u 23.2% cov 63% | rule 203.5u 25.7% | world:snapshot_full 177.9u 22.5% cov 55%
+
+receipts
+  h1: features-only 179.9u 38.4% cov 88% | rule 179.9u 38.4% | world:snapshot_full 179.9u 38.4% cov 88%
+  h4: features-only 182.2u 38.9% cov 53% | rule 188.9u 40.3% | world:snapshot_full 181.5u 38.7% cov 62%
+  h8: features-only 173.2u 36.9% cov 55% | rule 175.7u 37.4% | world:snapshot_full 161.9u 34.5% cov 67%
+
+shipped
+  h1: features-only 0.8u 1.7% cov 95% | rule 0.8u 1.8% | world:snapshot_full 0.8u 1.7% cov 95%
+  h4: features-only 1.6u 3.5% cov 95% | rule 1.5u 3.3% | world:snapshot_full 1.4u 3.2% cov 94%
+  h8: features-only 1.9u 4.3% cov 96% | rule 1.6u 3.6% | world:snapshot_full 1.8u 3.9% cov 95%
+
+shipped_cum
+  h1: features-only 0.8u 1.7% cov 95% | rule 0.8u 1.8% | world:snapshot_full 0.8u 1.7% cov 95%
+  h4: features-only 2.7u 1.5% cov 92% | rule 3.0u 1.7% | world:snapshot_full 2.7u 1.5% cov 91%
+  h8: features-only 5.1u 1.4% cov 92% | rule 5.7u 1.6% | world:snapshot_full 4.9u 1.4% cov 90%
+
+started
+  h1: features-only 9.6u 8.8% cov 9% | rule 10.8u 9.9% | world:snapshot_full 9.6u 8.8% cov 12%
+  h4: features-only 11.5u 10.4% cov 22% | rule 11.9u 10.8% | world:snapshot_full 10.9u 9.8% cov 22%
+  h8: features-only 12.0u 10.7% cov 32% | rule 12.8u 11.4% | world:snapshot_full 11.4u 10.2% cov 30%
+
+Wrote artifacts\rollout_6f\backtest_report.json

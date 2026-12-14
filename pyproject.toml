@@ -1,0 +1,23 @@
+[project]
+name = "hgwm"
+version = "0.1.0"
+description = "Hybrid Graph World Model with exploratory planning for supply-chain decision support"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyarrow>=15",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "networkx>=3.2",
+    "torch>=2.2",
+]
+
+[project.optional-dependencies]
+graph = ["torch_geometric>=2.5"]
+dev = ["pytest>=8", "hypothesis>=6.100", "pytest-cov>=5"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

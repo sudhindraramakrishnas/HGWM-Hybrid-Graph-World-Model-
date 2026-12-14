@@ -1,0 +1,13 @@
+# Temporal splits for every dataset (approved 2026-11-19). Never shuffled.
+# Example k uses the state at the close of week k-1, so week 1 is never an example.
+splits:
+  train:      [2, 182]      # ~3.5 years
+  validation: [183, 221]    # ~9 months
+  test:       [222, 260]    # last ~9 months
+holdout_seeds: []           # whole datasets kept out of training (none for now)
+
+# Rolling-origin folds inside train: fit on weeks 2..k, evaluate on k+1..k+horizon.
+rolling_origin:
+  min_train_weeks: 52
+  horizon_weeks: 4
+  step_weeks: 13

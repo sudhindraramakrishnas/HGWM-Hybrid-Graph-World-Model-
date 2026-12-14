@@ -1,0 +1,541 @@
+{
+  "datasets": [
+    "seed_0",
+    "seed_1",
+    "seed_2"
+  ],
+  "starts": [
+    183,
+    186,
+    189,
+    192,
+    195,
+    198,
+    201,
+    204,
+    207,
+    210,
+    213
+  ],
+  "horizon": 8,
+  "samples": 20,
+  "models": "artifacts\\operators_6f_v31",
+  "held_out": false,
+  "members": {
+    "features-only": [
+      "member_0",
+      "member_1",
+      "member_2"
+    ],
+    "world:snapshot_full": [
+      "member_0",
+      "member_1",
+      "member_2"
+    ]
+  },
+  "world": "artifacts/outlook_6g_pretrain",
+  "learned_yield": true,
+  "noise": true,
+  "persistent": {
+    "world:snapshot_full": 0.0
+  },
+  "metrics": {
+    "backlog": {
+      "h1": {
+        "features-only": {
+          "mae_units": 1.8387537705848058,
+          "mae_pct_of_actual": 27.98841071462112,
+          "bias_units": -1.7896782215414184,
+          "band_coverage": 0.9303030303030303,
+          "rows": 330
+        },
+        "rule": {
+          "mae_units": 1.9120697287560922,
+          "mae_pct_of_actual": 29.104382402652693,
+          "bias_units": -1.9092991659855294,
+          "band_coverage": null,
+          "rows": 330
+        },
+        "world:snapshot_full": {
+          "mae_units": 2.2114105822686594,
+          "mae_pct_of_actual": 33.660769933056166,
+          "bias_units": -0.4167253617135083,
+          "band_coverage": 0.9727272727272728,
+          "rows": 330
+        }
+      },
+      "h4": {
+        "features-only": {
+          "mae_units": 4.538532042838432,
+          "mae_pct_of_actual": 56.05222957098364,
+          "bias_units": -2.28974677677389,
+          "band_coverage": 0.9272727272727272,
+          "rows": 330
+        },
+        "rule": {
+          "mae_units": 4.325265536072165,
+          "mae_pct_of_actual": 53.4183243601727,
+          "bias_units": -3.6870864669409347,
+          "band_coverage": null,
+          "rows": 330
+        },
+        "world:snapshot_full": {
+          "mae_units": 3.3773682255918693,
+          "mae_pct_of_actual": 41.71150877415108,
+          "bias_units": -0.15825517526495958,
+          "band_coverage": 0.9636363636363636,
+          "rows": 330
+        }
+      },
+      "h8": {
+        "features-only": {
+          "mae_units": 7.058859100584805,
+          "mae_pct_of_actual": 79.66564648402824,
+          "bias_units": -0.9701503942123023,
+          "band_coverage": 0.9333333333333333,
+          "rows": 330
+        },
+        "rule": {
+          "mae_units": 6.799885435932382,
+          "mae_pct_of_actual": 76.74289308678817,
+          "bias_units": -4.835072909996377,
+          "band_coverage": null,
+          "rows": 330
+        },
+        "world:snapshot_full": {
+          "mae_units": 6.16966203757605,
+          "mae_pct_of_actual": 69.63024871409358,
+          "bias_units": 1.007218047550172,
+          "band_coverage": 0.9545454545454546,
+          "rows": 330
+        }
+      }
+    },
+    "in_transit": {
+      "h1": {
+        "features-only": {
+          "mae_units": 298.07087608458727,
+          "mae_pct_of_actual": 13.884641606349945,
+          "bias_units": 0.8661594370347968,
+          "band_coverage": 0.38866930171277997,
+          "rows": 759
+        },
+        "rule": {
+          "mae_units": 298.24164131558877,
+          "mae_pct_of_actual": 13.892596137374332,
+          "bias_units": 2.0463389022609424,
+          "band_coverage": null,
+          "rows": 759
+        },
+        "world:snapshot_full": {
+          "mae_units": 296.80103116610337,
+          "mae_pct_of_actual": 13.825490099096381,
+          "bias_units": 21.722388365224212,
+          "band_coverage": 0.8300395256916996,
+          "rows": 759
+        }
+      },
+      "h4": {
+        "features-only": {
+          "mae_units": 201.615126473926,
+          "mae_pct_of_actual": 9.336812853195813,
+          "bias_units": 28.71743598060463,
+          "band_coverage": 0.28326745718050067,
+          "rows": 759
+        },
+        "rule": {
+          "mae_units": 230.9860564691089,
+          "mae_pct_of_actual": 10.696983002556124,
+          "bias_units": -92.59326805851019,
+          "band_coverage": null,
+          "rows": 759
+        },
+        "world:snapshot_full": {
+          "mae_units": 192.88575910765388,
+          "mae_pct_of_actual": 8.932555142719817,
+          "bias_units": 5.258152391640637,
+          "band_coverage": 0.8511198945981555,
+          "rows": 759
+        }
+      },
+      "h8": {
+        "features-only": {
+          "mae_units": 224.52495771677084,
+          "mae_pct_of_actual": 11.030896379015696,
+          "bias_units": 176.26133332033942,
+          "band_coverage": 0.4176548089591568,
+          "rows": 759
+        },
+        "rule": {
+          "mae_units": 182.77415309542246,
+          "mae_pct_of_actual": 8.979682098866105,
+          "bias_units": -33.36549322551746,
+          "band_coverage": null,
+          "rows": 759
+        },
+        "world:snapshot_full": {
+          "mae_units": 234.30903523978964,
+          "mae_pct_of_actual": 11.511587463063568,
+          "bias_units": 132.35474765304323,
+          "band_coverage": 0.8313570487483531,
+          "rows": 759
+        }
+      }
+    },
+    "on_hand": {
+      "h1": {
+        "features-only": {
+          "mae_units": 204.37230523682283,
+          "mae_pct_of_actual": 18.262680270828483,
+          "bias_units": 20.63342137697896,
+          "band_coverage": 0.07988980716253444,
+          "rows": 1089
+        },
+        "rule": {
+          "mae_units": 206.90105377191043,
+          "mae_pct_of_actual": 18.48864888202615,
+          "bias_units": 12.737075032413511,
+          "band_coverage": null,
+          "rows": 1089
+        },
+        "world:snapshot_full": {
+          "mae_units": 203.4920302128554,
+          "mae_pct_of_actual": 18.184019019273464,
+          "bias_units": -13.162318652726114,
+          "band_coverage": 0.6345270890725436,
+          "rows": 1089
+        }
+      },
+      "h4": {
+        "features-only": {
+          "mae_units": 212.92016324103898,
+          "mae_pct_of_actual": 19.275552780143986,
+          "bias_units": -18.387523265055965,
+          "band_coverage": 0.30303030303030304,
+          "rows": 1089
+        },
+        "rule": {
+          "mae_units": 246.52629924590997,
+          "mae_pct_of_actual": 22.31789897431473,
+          "bias_units": 6.939416905539603,
+          "band_coverage": null,
+          "rows": 1089
+        },
+        "world:snapshot_full": {
+          "mae_units": 187.1624632035061,
+          "mae_pct_of_actual": 16.943721454209296,
+          "bias_units": 1.0117319675003593,
+          "band_coverage": 0.736455463728191,
+          "rows": 1089
+        }
+      },
+      "h8": {
+        "features-only": {
+          "mae_units": 261.77913855219913,
+          "mae_pct_of_actual": 23.05004963577437,
+          "bias_units": -45.01918374168224,
+          "band_coverage": 0.63544536271809,
+          "rows": 1089
+        },
+        "rule": {
+          "mae_units": 293.36033613239664,
+          "mae_pct_of_actual": 25.830821915058177,
+          "bias_units": -83.47314101626665,
+          "band_coverage": null,
+          "rows": 1089
+        },
+        "world:snapshot_full": {
+          "mae_units": 262.772794443681,
+          "mae_pct_of_actual": 23.137542541993753,
+          "bias_units": -40.296329563746355,
+          "band_coverage": 0.7658402203856749,
+          "rows": 1089
+        }
+      }
+    },
+    "receipts": {
+      "h1": {
+        "features-only": {
+          "mae_units": 275.600790513834,
+          "mae_pct_of_actual": 45.91874366145241,
+          "bias_units": 53.48748353096179,
+          "band_coverage": 0.841897233201581,
+          "rows": 759
+        },
+        "rule": {
+          "mae_units": 275.600790513834,
+          "mae_pct_of_actual": 45.91874366145241,
+          "bias_units": 53.48748353096179,
+          "band_coverage": null,
+          "rows": 759
+        },
+        "world:snapshot_full": {
+          "mae_units": 275.03846563968375,
+          "mae_pct_of_actual": 45.82505288610151,
+          "bias_units": -25.59864737611016,
+          "band_coverage": 0.9235836627140975,
+          "rows": 759
+        }
+      },
+      "h4": {
+        "features-only": {
+          "mae_units": 279.0916512025173,
+          "mae_pct_of_actual": 45.15064311471269,
+          "bias_units": -34.36412708081218,
+          "band_coverage": 0.48616600790513836,
+          "rows": 759
+        },
+        "rule": {
+          "mae_units": 313.39677420080653,
+          "mae_pct_of_actual": 50.70042706141395,
+          "bias_units": 64.50043985045477,
+          "band_coverage": null,
+          "rows": 759
+        },
+        "world:snapshot_full": {
+          "mae_units": 263.9206546903683,
+          "mae_pct_of_actual": 42.6963230149776,
+          "bias_units": 0.3042213591323399,
+          "band_coverage": 0.8656126482213439,
+          "rows": 759
+        }
+      },
+      "h8": {
+        "features-only": {
+          "mae_units": 277.91904254193065,
+          "mae_pct_of_actual": 39.09506545901004,
+          "bias_units": -40.81855382219921,
+          "band_coverage": 0.5362318840579711,
+          "rows": 759
+        },
+        "rule": {
+          "mae_units": 289.00671970766234,
+          "mae_pct_of_actual": 40.6547767354234,
+          "bias_units": -52.49300921278995,
+          "band_coverage": null,
+          "rows": 759
+        },
+        "world:snapshot_full": {
+          "mae_units": 320.3398476152758,
+          "mae_pct_of_actual": 45.062429681330705,
+          "bias_units": -59.94997385418931,
+          "band_coverage": 0.8642951251646904,
+          "rows": 759
+        }
+      }
+    },
+    "shipped": {
+      "h1": {
+        "features-only": {
+          "mae_units": 2.191612164337127,
+          "mae_pct_of_actual": 3.322607682414903,
+          "bias_units": 2.1395031960391684,
+          "band_coverage": 0.9181818181818182,
+          "rows": 330
+        },
+        "rule": {
+          "mae_units": 2.3116957971321606,
+          "mae_pct_of_actual": 3.504661244331387,
+          "bias_units": 2.3089252343615976,
+          "band_coverage": null,
+          "rows": 330
+        },
+        "world:snapshot_full": {
+          "mae_units": 2.563340297290002,
+          "mae_pct_of_actual": 3.886168503265037,
+          "bias_units": 0.6448305744885447,
+          "band_coverage": 0.9666666666666667,
+          "rows": 330
+        }
+      },
+      "h4": {
+        "features-only": {
+          "mae_units": 4.276040857812661,
+          "mae_pct_of_actual": 6.481230401792109,
+          "bias_units": 0.1393719382529207,
+          "band_coverage": 0.9090909090909091,
+          "rows": 330
+        },
+        "rule": {
+          "mae_units": 4.1171278650709775,
+          "mae_pct_of_actual": 6.24036466780003,
+          "bias_units": 0.9030952306167884,
+          "band_coverage": null,
+          "rows": 330
+        },
+        "world:snapshot_full": {
+          "mae_units": 3.95269231292144,
+          "mae_pct_of_actual": 5.991128344957171,
+          "bias_units": -0.37328532352154475,
+          "band_coverage": 0.9363636363636364,
+          "rows": 330
+        }
+      },
+      "h8": {
+        "features-only": {
+          "mae_units": 5.408548134118837,
+          "mae_pct_of_actual": 8.82962740803016,
+          "bias_units": 0.09319911807293003,
+          "band_coverage": 0.9272727272727272,
+          "rows": 330
+        },
+        "rule": {
+          "mae_units": 5.216440157678107,
+          "mae_pct_of_actual": 8.516005006598276,
+          "bias_units": 1.3230846484170449,
+          "band_coverage": null,
+          "rows": 330
+        },
+        "world:snapshot_full": {
+          "mae_units": 5.6128167236139355,
+          "mae_pct_of_actual": 9.16310239830117,
+          "bias_units": -0.07231684685869309,
+          "band_coverage": 0.9484848484848485,
+          "rows": 330
+        }
+      }
+    },
+    "shipped_cum": {
+      "h1": {
+        "features-only": {
+          "mae_units": 2.191612164337127,
+          "mae_pct_of_actual": 3.322607682414903,
+          "bias_units": 2.1395031960391684,
+          "band_coverage": 0.9181818181818182,
+          "rows": 330
+        },
+        "rule": {
+          "mae_units": 2.3116957971321606,
+          "mae_pct_of_actual": 3.504661244331387,
+          "bias_units": 2.3089252343615976,
+          "band_coverage": null,
+          "rows": 330
+        },
+        "world:snapshot_full": {
+          "mae_units": 2.563340297290002,
+          "mae_pct_of_actual": 3.886168503265037,
+          "bias_units": 0.6448305744885447,
+          "band_coverage": 0.9666666666666667,
+          "rows": 330
+        }
+      },
+      "h4": {
+        "features-only": {
+          "mae_units": 6.375318947628724,
+          "mae_pct_of_actual": 2.5111964247812444,
+          "bias_units": 4.7071222773525605,
+          "band_coverage": 0.8818181818181818,
+          "rows": 330
+        },
+        "rule": {
+          "mae_units": 6.521228642709075,
+          "mae_pct_of_actual": 2.5686692991012006,
+          "bias_units": 6.296300356600121,
+          "band_coverage": null,
+          "rows": 330
+        },
+        "world:snapshot_full": {
+          "mae_units": 5.321025025538955,
+          "mae_pct_of_actual": 2.0959169462846954,
+          "bias_units": 1.974688449253915,
+          "band_coverage": 0.9272727272727272,
+          "rows": 330
+        }
+      },
+      "h8": {
+        "features-only": {
+          "mae_units": 9.649891327907111,
+          "mae_pct_of_actual": 1.9135794694012205,
+          "bias_units": 4.126741498576808,
+          "band_coverage": 0.8878787878787879,
+          "rows": 330
+        },
+        "rule": {
+          "mae_units": 11.265175750477278,
+          "mae_pct_of_actual": 2.233891377923433,
+          "bias_units": 10.26893812958228,
+          "band_coverage": null,
+          "rows": 330
+        },
+        "world:snapshot_full": {
+          "mae_units": 8.460784099909095,
+          "mae_pct_of_actual": 1.6777787643888145,
+          "bias_units": 0.8224192324168829,
+          "band_coverage": 0.9393939393939394,
+          "rows": 330
+        }
+      }
+    },
+    "started": {
+      "h1": {
+        "features-only": {
+          "mae_units": 13.191926918397959,
+          "mae_pct_of_actual": 9.348275043279754,
+          "bias_units": 5.008405536601967,
+          "band_coverage": 0.06397306397306397,
+          "rows": 594
+        },
+        "rule": {
+          "mae_units": 14.186610642462641,
+          "mae_pct_of_actual": 10.053143793019588,
+          "bias_units": 7.653449156226934,
+          "band_coverage": null,
+          "rows": 594
+        },
+        "world:snapshot_full": {
+          "mae_units": 13.368490327753886,
+          "mae_pct_of_actual": 9.473394241062486,
+          "bias_units": -1.5478596436835739,
+          "band_coverage": 0.7558922558922558,
+          "rows": 594
+        }
+      },
+      "h4": {
+        "features-only": {
+          "mae_units": 16.343456405748476,
+          "mae_pct_of_actual": 11.70514493358243,
+          "bias_units": -1.7370314173757266,
+          "band_coverage": 0.23737373737373738,
+          "rows": 594
+        },
+        "rule": {
+          "mae_units": 19.075984303222256,
+          "mae_pct_of_actual": 13.662174969391618,
+          "bias_units": 7.968754113923508,
+          "band_coverage": null,
+          "rows": 594
+        },
+        "world:snapshot_full": {
+          "mae_units": 16.537701157751126,
+          "mae_pct_of_actual": 11.844262566862197,
+          "bias_units": -2.603769100063442,
+          "band_coverage": 0.7861952861952862,
+          "rows": 594
+        }
+      },
+      "h8": {
+        "features-only": {
+          "mae_units": 17.05636006516314,
+          "mae_pct_of_actual": 11.142798247664977,
+          "bias_units": -3.9080297445789287,
+          "band_coverage": 0.35858585858585856,
+          "rows": 594
+        },
+        "rule": {
+          "mae_units": 17.88829006366185,
+          "mae_pct_of_actual": 11.686292175679842,
+          "bias_units": 6.510906269894744,
+          "band_coverage": null,
+          "rows": 594
+        },
+        "world:snapshot_full": {
+          "mae_units": 16.642051938960282,
+          "mae_pct_of_actual": 10.872133706988702,
+          "bias_units": -4.6468237348953645,
+          "band_coverage": 0.7811447811447811,
+          "rows": 594
+        }
+      }
+    }
+  }
+}

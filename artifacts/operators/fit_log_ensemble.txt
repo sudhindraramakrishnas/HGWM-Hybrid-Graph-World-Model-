@@ -1,0 +1,11 @@
+Datasets 20 | train rows: allocation 13546, production 13487, yield 13487, lead_time 2548
+  full-32 seed 0 (loaded): best epoch 56, Nones, encoder weights 31840, validation (1.0 = baseline) allocation 0.589, production 0.822, yield 0.808, delay 0.922, fill 0.540, total 3.682
+  compact-32 seed 0 (loaded): best epoch 71, Nones, encoder weights 9024, validation (1.0 = baseline) allocation 0.563, production 0.729, yield 0.806, delay 0.867, fill 0.547, total 3.511
+  full-16 seed 0 (loaded): best epoch 45, Nones, encoder weights 8752, validation (1.0 = baseline) allocation 0.561, production 0.844, yield 0.810, delay 0.814, fill 0.554, total 3.583
+  compact-16 seed 0 (loaded): best epoch 137, Nones, encoder weights 2992, validation (1.0 = baseline) allocation 0.557, production 0.708, yield 0.807, delay 0.856, fill 0.548, total 3.476
+  features-only seed 0 (loaded): best epoch 99, Nones, encoder weights 0, validation (1.0 = baseline) allocation 0.552, production 0.731, yield 0.812, delay 0.844, fill 0.549, total 3.488
+  compact-16 seed 1 (trained): best epoch 85, 227s, encoder weights 2992, validation (1.0 = baseline) allocation 0.554, production 0.844, yield 0.806, delay 0.837, fill 0.547, total 3.588
+  compact-16 seed 2 (trained): best epoch 116, 271s, encoder weights 2992, validation (1.0 = baseline) allocation 0.544, production 0.742, yield 0.808, delay 0.864, fill 0.549, total 3.507
+  compact-16 seed 3 (trained): best epoch 126, 254s, encoder weights 2992, validation (1.0 = baseline) allocation 0.500, production 0.745, yield 0.807, delay 0.854, fill 0.538, total 3.445
+  compact-16 seed 4 (trained): best epoch 65, 174s, encoder weights 2992, validation (1.0 = baseline) allocation 0.539, production 0.748, yield 0.808, delay 0.837, fill 0.539, total 3.470
+Wrote E:\Supply Chain - SLM\Hybrid Graph World Model\artifacts\operators\report.json
