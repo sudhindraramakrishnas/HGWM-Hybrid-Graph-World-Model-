@@ -28,6 +28,8 @@ OUT = ROOT / "docs" / "E1_report.pdf"
 SHARED, SEPARATE = A / "e1_closed_loop_shared_draws", A / "e1_closed_loop"
 HGWM_DIR = "artifacts/outlook_6g_pretrain_late_only/mlp/snapshot_full"
 FO_DIR = "artifacts/operators_6f_v31_late_only/mlp/features-only"
+FREEZE_COMMIT = "99958dc"  # Vizuara repository commit holding the frozen code and weights
+REPO_URL = "github.com/sudhindraramakrishnas/HGWM-Hybrid-Graph-World-Model-"
 WEEKS = (1, 4, 8, 13)
 QTY = {"on_hand": "Stock", "in_transit": "In transit", "receipts": "Receipts", "started": "Production started",
        "backlog": "Backlog"}
@@ -110,8 +112,8 @@ def front() -> list:
     s = [p("E1: closed-loop check of the logged policy (P00)", ss["Title"]),
          p("HGWM bootcamp project, ranking unseen planning policies with a world model. Draft, 22 December 2026.", SMALL),
          p("Model versions in every table: HGWM <b>a067df8ab97e</b>, features-only <b>998253cc00b5</b> (content hashes "
-           "of the five copies and their extra files, from each run's run_manifest.json). The git commit is named once "
-           "the model is frozen in the repository, before the E2 run.", SMALL),
+           "of the five copies and their extra files, from each run's run_manifest.json). Frozen in git commit "
+           f"<b>{FREEZE_COMMIT}</b> ({REPO_URL}), with the code and the weights.", SMALL),
          p("Summary", H1)]
     s += bullets([
         "<b>Main observations</b> are in section 4.5, after the result tables.",
@@ -193,8 +195,8 @@ def network() -> list:
 
 def code() -> list:
     s = [p("1.2 Code: key folders", H2),
-         p("All code is in the project folder (the git repository is the Vizuara subfolder; this week's changes are "
-           "copied there at the freeze). Python package <b>src/hgwm</b>:", BODY)]
+         p(f"All code, the frozen weights and the result files are in the git repository (commit {FREEZE_COMMIT}); "
+           "paths below are relative to it. Python package <b>src/hgwm</b>:", BODY)]
     s += table([
         ["Folder", "What it does", "Key files"],
         ["src/hgwm/datagen", "The synthetic generator: the true system. Demand, suppliers, lines, the planner "
@@ -252,8 +254,8 @@ def data_and_models() -> list:
                     ["../../scaler_world.json, condition_scaler.json", "input scalers, fitted on the training weeks"]],
                    [64, 100])[0]]
     s += [highlight(inner, "#257de0", "#f2f7fd"), Spacer(1, 4),
-          p("Not yet in the git repository: the freeze commit will hold the code; whether the weights go in the "
-            "repository or a release download is still to decide.", SMALL)]
+          p(f"In the git repository at commit {FREEZE_COMMIT}: code, weights and the files next to the copies. "
+            "The datasets are not; scripts/gen_synthetic.py re-makes them (same seed, same data).", SMALL)]
     return s
 
 
@@ -729,7 +731,7 @@ def status() -> list:
     s += bullets([
         "<b>40 policies:</b> only P00 has run. Running all 40 on both sides is the same run E2 needs (true and model "
         "cost per policy and start), so it runs once, after the model is frozen: about 10 hours.",
-        "<b>Freeze:</b> the code goes into the repository and the commit is named in every table from E2 onward.",
+        f"<b>Freeze:</b> done, commit {FREEZE_COMMIT}; it is named in every table from E2 onward.",
         "<b>E2 first table</b> (Kendall tau with bootstrap interval, value error, regret, rank error against distance) "
         "and the stress condition by 4 January.",
         "<b>Ask:</b> could the fully learned baseline come as 5 copies, so E3's copy disagreement is comparable?"])
@@ -739,7 +741,7 @@ def status() -> list:
 def files() -> list:
     s = [p("8. Where everything is", H1)]
     s += table([
-        ["What", "Path (relative to the project folder)"],
+        ["What", "Path (relative to the repository)"],
         ["HGWM, 5 frozen copies", HGWM_DIR + "/member_0 ... member_4"],
         ["Features-only, 5 frozen copies", FO_DIR + "/member_0 ... member_4"],
         ["E1, same draws (main result)", "artifacts/e1_closed_loop_shared_draws/: closed_loop_table.csv, "
@@ -749,8 +751,9 @@ def files() -> list:
         ["Random-draws test (same vs separate, 20 paths)", "artifacts/e1_draws_test/: draws_test.csv, draws_test_by_start.csv, "
                                                      "open_orders_test.csv"],
         ["P00 test", "artifacts/e1_p00_test/: p00_summary.csv, p00_by_dataset.csv, p00_mismatches.csv"],
-        ["Run parts (merged above)", "artifacts/_e1_parts10 (models, same draws), _e1_parts9 (models, separate draws), "
-                                     "_e1_parts8 (floors with P00's decisions given), _e1_parts6 (closed-loop floors)"],
+        ["Run parts (merged above; project folder only, not in the repository)",
+         "artifacts/_e1_parts10 (models, same draws), _e1_parts9 (models, separate draws), "
+         "_e1_parts8 (floors with P00's decisions given), _e1_parts6 (closed-loop floors)"],
         ["Backlog diagnosis", "artifacts/backlog_diagnosis/: chain.csv, spread.csv, swaps.csv, fixes.csv, reactions.csv"],
         ["Training scores", "artifacts/model_card/operator_metrics.csv, training_curves.csv, "
                             "artifacts/delay_refit/scores.csv, artifacts/lateness/fit.csv"],

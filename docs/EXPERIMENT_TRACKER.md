@@ -45,7 +45,7 @@ Status values: Not started, In progress, Sent, Done, Waiting.
 - Model: one frozen version from E2 onward. Name the commit in every table.
 - Training data: datasets 0 to 2 only. Test weeks 222 to 260 stay untouched.
 
-**Frozen model commit:** _to be filled in before E2_
+**Frozen model commit:** `99958dc` (22 Dec 2026): HGWM a067df8ab97e, features-only 998253cc00b5, 5 copies each.
 
 ---
 
