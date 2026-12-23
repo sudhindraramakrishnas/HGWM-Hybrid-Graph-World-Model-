@@ -25,6 +25,7 @@ Python env: `E:\Conda\recon`.
 | 0f | Patterns that build up over time (data v3.1) | A | `[~]` built; verdict to record |
 | 6F | World encoder: rich z_t (history, decisions), conditioned on the plan; on `data_large` | A | `[~]` approved, in progress (6F.8, 6F.8b, 6F.7 done) |
 | 6G | History-driven learned operators: supplier risk, common causes, demand, backlog, lines, planner behaviour, plan reliability | A | `[~]` approved, in progress |
+| S | Bootcamp study E1–E5: ranking unseen policies (Sreedath) | — | `[~]` E1 done 2026-12-22, model frozen (commit `99958dc`); E2 next |
 | 7 | Operator training | A | `[ ]` |
 | 8 | Exogenous generators | B | `[ ]` |
 | 10 | Behavior prior (built before 9) | B | `[ ]` |
@@ -66,11 +67,11 @@ Milestones: **A** world model works · **B** planner recommends · **C** natural
 **Housekeeping**
 12. Full test suite across all folders not re-run since 6F.8 (datagen 119, transition and scenario
     tests pass).
-13. Git: the folder is still not a repository.
+13. ~~Git~~ — the repository is the `Vizuara/` subfolder (public GitHub); freeze commit `99958dc`.
 
 **Not started**
-14. Closed-loop rule policy in the rollout (the planner's response; Phase 6 notes call it 7.2, but
-    Phase 7 lists 7.2 as baselines — to be added as its own task), then action comparison (Phase 9).
+14. ~~Closed-loop rule policy in the rollout~~ — built for the study (E1, 2026-12-22): the generator's
+    planner runs on each predicted path (`src/hgwm/policy/`). Action comparison (Phase 9) still open.
 15. Phase 7 training: 7.1 multi-week rollout training, 7.2 baselines, 7.3 encoder size, 7.4 overfitting
     controls, 7.5 encoder value re-check; 7.6 / 7.7 largely covered by 6F.8b (residual bands, sampled
     open orders) — confirm and close.
@@ -2119,6 +2120,55 @@ DG3 revised: start now, in parallel with 6F (6F's best settings: dropout 0.5 on 
 **Acceptance:** each operator beats its baseline on seeds 3–7, and the history version beats the
 snapshot-only version on at least G1, G2, G3 and G4; risk outlook panel in the viewer.
 
+## Study S — Ranking unseen policies (bootcamp, Sreedath) `[~]` — E1 done 2026-12-22
+
+Detailed checklist: `Vizuara/docs/EXPERIMENT_TRACKER.md`. Report: `docs/E1_report.pdf` (13 pages).
+Fixed for every experiment: 13-week horizon; 30 held-out starts (6 per dataset, seeds 3–7, weeks 31–208);
+one cost J on both sides; paired random numbers with the same 4 draws in every copy (`draws: shared`);
+recorded demand for E1–E4; one frozen model from E2 on.
+
+**Frozen model** `[x]` — commit `99958dc` (2026-12-22), 438 tests pass (1 skipped).
+- HGWM `artifacts/outlook_6g_pretrain_late_only/mlp/snapshot_full` (version a067df8ab97e), features-only
+  `artifacts/operators_6f_v31_late_only/mlp/features-only` (998253cc00b5), 5 copies each, seeds 0–2 only.
+- Changes since §13.2 (report section 2): supplier-delay head retrained with early = on time; orders open at
+  the start get the delay operator; expedites placed before the start move arrival earlier; late in-house
+  lots and linked supplier delays (new, learned); customers' shortage rule on both sides; planner on
+  predicted paths. Leak test: no true delivery date reaches the models.
+
+**E1 — closed-loop check of the logged policy (P00)** `[x]` (40-policy run moves to E2)
+- S.1 `[x]` P00 test: production plans, safety-stock boosts and expedites match the log 100%; order
+  mismatches all from actual parts use differing from plan (`artifacts/e1_p00_test/`).
+- S.2 `[x]` HGWM, features-only, fixed rule and the floor, closed loop, same and separate draws
+  (`artifacts/e1_closed_loop_shared_draws/`, `artifacts/e1_closed_loop/`).
+- S.3 `[x]` Report with architecture, training, operator loss and accuracy, results and observations.
+- Results (HGWM closed loop, error % weeks 1/4/8/13): stock 11.8/16.4/22.3/28.9, in transit
+  8.8/13.6/20.3/25.3, receipts 19.7/31.4/58.1/71.6, production started 13.7/18.3/15.8/21.2, backlog
+  18.2/38.8/62.2/59.5. Floor backlog at week 8: 49.9.
+- Verdict: HGWM lowest of the three models in 14 of 15 cells from week 4 (small lead over features-only,
+  1–9 points, holds with same draws). Stock, in transit and receipts close to the floor; production starts
+  4.6 points above it at weeks 1 and 4. **Backlog is the main gap**: 24% too low at week 8 (floor 14%).
+  p10–p90 band holds the truth 76% of the time (target 80%).
+- S.4 `[!]` Sent to Sreedath? Email drafted 2026-12-23 (report + git commit); confirm when sent.
+- S.5 `[!]` Inputs needed from Sreedath: cost J question (report section 6: leave out purchase spend
+  and end value, or full profit); confirm lost sale 150%, backlog penalty 5%, overtime 150, stress
+  condition; fully learned baseline as 5 copies?
+- S.6 `[ ]` Policy CSV (P00 + 39 policies, `docs/policies_e1.csv`): confirm it was sent on 17 Dec.
+
+**Next**
+- S.7 `[ ]` E2: all 40 policies (P00 + 39) on both sides (about 10 h overnight, `scripts/e2_rank_policies.py`), then
+  Kendall tau with bootstrap interval, value error, regret, rank error against distance, CSV
+  (`scripts/e2_score.py`). Due 4 Jan.
+- S.8 `[ ]` Stress condition (solar +60% in weeks 2–5, unannounced). Due 4 Jan.
+- S.9 `[ ]` E3 warning signal, E4 allocation, demand model, E5 shortages; E2 with the fully learned
+  baseline. Due 18 Jan. Paper around 1 Feb (ICLR 2027 workshop).
+
+**Open offers (not approved)**
+- Add HGWM error minus the floor with P00's decisions given (`_e1_parts8`) to report 4.1.
+- Per-epoch accuracy logging and re-run of the 10 curve trainings.
+- Rename "closed loop" to "closed policy" in the report's table headers.
+- Delete older run folders in `Vizuara/artifacts/` (rollout_6f_val_oo, _p0.0, _p0.5, rollout_6e_E,
+  rollout_6e_subtier).
+
 ## Phase 7 — Training `[ ]`
 - 7.1 `train/losses.py`, `train/train_operators.py`, `scripts/train_wm.py` — supervised one-step, then scheduled multi-step rollout; temporal splits only.
 - 7.2 Baselines: persistence, nominal (coded simulator), features-only.
@@ -2195,7 +2245,7 @@ snapshot-only version on at least G1, G2, G3 and G4; risk outlook panel in the v
 2. Planner cost parameters and business limits (Phase 9).
 3. GPU availability for SLM fine-tuning (Phase 12).
 4. Experiment tracking: MLflow or W&B (Phase 7).
-5. Git: folder is not a repository yet — initialise one before Phase 1?
+5. ~~Git~~ — done: `Vizuara/` is the repository (public GitHub); this folder stays the working copy.
 6. ~~Operators: MLP only (no trees)~~ — decided 2026-11-20 (Phase 5R): the encoder must train end-to-end;
    this deviates from the guide's "LightGBM at pilot scale".
 7. ~~Phase 6E decisions DA1, DA2, DC1, DR~~ — approved as recommended 2026-11-20.

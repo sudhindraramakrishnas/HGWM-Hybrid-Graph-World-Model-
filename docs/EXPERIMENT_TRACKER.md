@@ -11,10 +11,10 @@ away from past practice, and does copy disagreement warn before it breaks?
 
 | Due | Work | Owner | Status |
 |---|---|---|---|
-| 17 Dec | Policy list: `docs/policies_e1.xlsx` | Sudhi | In progress (draft for review) |
-| 21 Dec | E1: closed-loop policies and check | Sudhi | Done: P00 check, `docs/E1_report.pdf` (40 policies run with E2) |
+| 17 Dec | Policy list: `docs/policies_e1.csv` (P00 + 39 policies) | Sudhi | Done (confirm it was sent) |
+| 21 Dec | E1: closed-loop policies and check | Sudhi | Done 22 Dec, report ready to send (other 39 policies run with E2) |
 | 22 Dec | Five model copies trained, one version frozen (*prep*) | Sudhi | Done (commit below) |
-| 4 Jan | E2: ranking, first table | Sudhi | In progress (code done, not run) |
+| 4 Jan | E2: ranking, first table | Sudhi | In progress (code done, model frozen; run next, about 10 h) |
 | 4 Jan | Stress condition | Sudhi | In progress (code done, not run) |
 | 11 Jan | Fully learned baseline delivered | Sreedath's team | Waiting |
 | 18 Jan | E3: warning signal | Sudhi | Not started |
@@ -52,13 +52,13 @@ Status values: Not started, In progress, Sent, Done, Waiting.
 ## By 17 December: policy list
 
 - [x] Keep a copy of the tracking list in `docs/`
-- [ ] Define about 40 policies over:
+- [x] Define about 40 policies over (`docs/policies_e1.csv`: P00 + 39 policies):
   - safety stock, 0.5 to 2 times today's
   - order size, 0.5 to 2 times EOQ
   - review every 1, 2 or 4 weeks
   - expedite trigger, 0 to 3 weeks of cover
   - allocation rule: logged priority, proportional, tenders first, oldest backlog first
-- [ ] **Send:** the policy list as a CSV, one row per policy with its settings
+- [ ] **Send:** the policy list as a CSV, one row per policy with its settings (file ready; confirm it was sent)
 
 ## 15 to 21 December: E1, closed-loop policies
 
@@ -79,9 +79,32 @@ Status values: Not started, In progress, Sent, Done, Waiting.
   inputs equal the logged training inputs
 - [x] Run the logged policy (P00) weekly on the **predicted** state (HGWM, features-only, fixed rule) and on
   the **true** state in the generator (`scripts/e1_closed_loop_check.py`)
-- [ ] Run the other 40 policies on both sides: the same run as E2, after the freeze (`scripts/e2_rank_policies.py`)
-- [x] **Send:** closed-loop check: the logged policy run closed loop, its errors next to the section 13.2 errors
-  (`docs/E1_report.pdf`, results in `artifacts/e1_closed_loop_shared_draws/`)
+- [ ] Run the other 39 policies on both sides: the same run as E2, after the freeze (`scripts/e2_rank_policies.py`)
+- [x] Checks added for E1: the P00 test (the policy code reproduces the logged decisions,
+  `artifacts/e1_p00_test/`); same vs separate draws (`artifacts/e1_draws_test/`); leak test, no true delivery
+  date reaches the models (`tests/operators/test_no_future_deliveries.py`)
+- [x] Operator and rollout changes found by the check, fitted on datasets 0 to 2 only (E1 report section 2):
+  supplier-delay head retrained with early = on time; orders open at the start get the delay operator;
+  expedites placed before the start move arrival earlier; late in-house lots and linked supplier delays
+- [ ] **Send:** closed-loop check: the logged policy run closed loop, its errors next to the section 13.2 errors
+  (`docs/E1_report.pdf`, results in `artifacts/e1_closed_loop_shared_draws/`). Report ready, email drafted.
+- [ ] Questions for Sreedath, sent with the report: cost J (report section 6: leave out purchase spend and
+  end value, or full profit with sales revenue); confirm lost sale, backlog penalty, overtime and the stress
+  condition (section 5); could the fully learned baseline come as 5 copies?
+
+E1 result (HGWM closed loop, same draws, error % at weeks 1 / 4 / 8 / 13; floor = the generator with fresh luck):
+
+| Quantity | HGWM | Features-only | Fixed rule | Floor |
+|---|---|---|---|---|
+| Stock | 11.8 / 16.4 / 22.3 / 28.9 | 12.6 / 17.2 / 23.6 / 32.2 | 12.5 / 19.4 / 24.9 / 29.4 | 11.3 / 14.9 / 22.0 / 26.3 |
+| In transit | 8.8 / 13.6 / 20.3 / 25.3 | 8.6 / 13.8 / 21.7 / 27.0 | 8.1 / 15.6 / 21.5 / 26.5 | 7.7 / 13.0 / 20.7 / 23.5 |
+| Receipts | 19.7 / 31.4 / 58.1 / 71.6 | 21.8 / 35.0 / 64.3 / 80.7 | 20.7 / 35.8 / 64.9 / 75.3 | 20.9 / 37.3 / 58.3 / 68.1 |
+| Production started | 13.7 / 18.3 / 15.8 / 21.2 | 11.2 / 19.1 / 17.3 / 23.7 | 13.6 / 20.5 / 16.2 / 23.2 | 9.1 / 13.7 / 15.6 / 18.5 |
+| Backlog | 18.2 / 38.8 / 62.2 / 59.5 | 18.3 / 41.4 / 60.9 / 63.4 | 17.8 / 43.2 / 76.5 / 79.5 | 30.5 / 33.3 / 49.9 / 69.3 |
+
+Source: `artifacts/e1_closed_loop_shared_draws/closed_loop_table.csv`. HGWM is lowest of the three models in 14
+of 15 cells from week 4 (lead over features-only 1 to 9 points, with same draws). Stock, in transit and
+receipts are close to the floor; backlog is the main gap (24% too low at week 8, floor 14%).
 
 ## Before 22 December: freeze the model (*prep*)
 
@@ -181,4 +204,4 @@ Post each table on the portal with one line on what surprised you, then record i
 
 | Date sent | Experiment | Model commit | File | What surprised us |
 |---|---|---|---|---|
-| | | | | |
+| *(to send)* | E1: closed-loop check of P00 | `99958dc` | `docs/E1_report.pdf`, `artifacts/e1_closed_loop_shared_draws/closed_loop_table.csv` | Backlog is the one clear gap (62% vs the floor's 50% at week 8): the model predicts too little backlog. With separate draws features-only beats HGWM at week 13, so the draws setting can flip the ranking. |
