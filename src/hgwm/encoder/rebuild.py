@@ -143,6 +143,11 @@ def rebuild_features(ctx: RebuildContext, state: RolloutState) -> tuple[dict[str
         d = ctx.dist_to_line[t]                                                   # [n_t, R]
         hops = torch.where(binding.unsqueeze(-2), d, torch.full_like(d, float("inf"))).min(-1).values
         rows[t][..., ctx.col(t, "dist_to_binding")] = hops.clamp(max=ctx.no_binding_distance)
+    for t, cols in getattr(state, "overrides", {}).items():        # E1: the planner's values
+        names = ctx.feature_names[t]
+        for c, v in cols.items():
+            if c in names:
+                rows[t][..., names.index(c)] = v
     return rows, g
 
 

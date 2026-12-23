@@ -1,0 +1,51 @@
+# E1-E2: closed-loop policy evaluation (generator vs world models). Read by scripts/e2_rank_policies.py.
+# Values marked "proposed" are not yet confirmed with the mentor; change them here only.
+
+policies: docs/policies_e1.xlsx        # tab Policies (falls back to Vizuara/docs/policies_e1.xlsx)
+generator_config: config/data_gen_large.yaml
+calibration: config/shakti_calibration.yaml
+data_root: data_large
+
+horizon_weeks: 13
+datasets: [seed_3, seed_4, seed_5, seed_6, seed_7]   # scoring only (never trained on)
+# start weeks: first + shift x dataset position + step x j, j = 0..per_dataset-1
+# 5 datasets x 6 = 30 starts in weeks 31..208, so every run ends by week 221 (test weeks untouched)
+start_weeks: {first: 31, shift: 7, step: 29, per_dataset: 6, last_allowed: 208}
+
+cost:                                  # J, the same on both sides (hgwm.policy.cost)
+  backlog_rate_per_week: 0.05          # proposed: 5% of unit value per backlogged unit-week
+  backlog_rate_checks: [0.02, 0.10]    # ranking re-scored with these too
+  lost_sale_rate: 1.5                  # proposed: 150% of unit value per cancelled unit (above unit cost)
+  # overtime: generator config sop.overtime.cost_per_unit (150 per unit)
+  # holding rate comes from the generator config (inventory.holding_rate_per_year)
+
+conditions:
+  normal: null
+  solar_tender:                        # proposed stress: an unannounced large early tender
+    group: solar
+    uplift: 0.6                        # +60% on solar pumps
+    first_week: 2                      # weeks 2..5 of the horizon
+    last_week: 5
+
+models:
+  hgwm:
+    kind: world
+    dir: artifacts/outlook_6g_pretrain_late_only   # delay operator retrained 21 Dec (early = on time)
+    variant: snapshot_full
+    noise: true                        # calibrated bands (residual pools)
+    open_orders: operator              # orders open at the start: delay operator (21 Dec); else past outcomes
+    lateness: true                     # late in-house lots + linked supplier delays (22 Dec, lateness.json)
+  features_only:
+    kind: operators
+    dir: artifacts/operators_6f_v31_late_only      # delay operator retrained 21 Dec
+    variant: features-only
+    learned_yield: true
+    open_orders: operator              # else: open orders arrive on their promised week
+    lateness: true                     # late in-house lots + linked supplier delays (22 Dec, lateness.json)
+  fixed_rule:
+    kind: rule
+copies: 5                              # ensemble members per learned model (fewer trained: reused, flagged)
+draws: shared                          # every copy the same random numbers (Sreedath, 17 Dec)
+paths_per_copy: 4                      # sampled paths per copy (E2 budget; 20 for E1 / E3)
+allocation_mode: learned               # learned: head for logged_priority, rule arithmetic otherwise
+train_last_week: 182                   # constant yield fitted on weeks <= this

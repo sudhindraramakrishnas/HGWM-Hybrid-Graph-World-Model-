@@ -19,6 +19,7 @@ from typing import Mapping
 from hgwm.datagen.calendar import Timeline
 from hgwm.datagen.config import GeneratorConfig
 from hgwm.datagen.customers import ship_finished
+from hgwm.datagen.decisions import decision_features
 from hgwm.datagen.exogenous import Exogenous
 from hgwm.datagen.make import produce_lines
 from hgwm.datagen.planning import (
@@ -68,7 +69,9 @@ def run(ctx: SimContext) -> SimResult:
     return SimResult(logs=dict(logs), initial_safety_stock=ss_week1)
 
 
-def step(state: SimState, t: int, ctx: SimContext) -> tuple[SimState, dict[str, list[tuple]]]:
+def step(state: SimState, t: int, ctx: SimContext,
+         decisions: list | None = None) -> tuple[SimState, dict[str, list[tuple]]]:
+    """One week. `decisions` (E2, optional): receives what the order step looked at (no effect on the run)."""
     opening = state.on_hand
     logs: dict[str, list[tuple]] = defaultdict(list)
     state = delay_open_orders(state, t, ctx)          # what-if delivery delays (no-op without them)
@@ -90,8 +93,15 @@ def step(state: SimState, t: int, ctx: SimContext) -> tuple[SimState, dict[str, 
             logs["allocation"].extend(out.allocation_rows)
             logs["production_orders"].extend(out.order_rows)
             logs["capacity"].append(out.capacity_row)
+    if decisions is not None:
+        decided_on = state
     state, po_rows = place_orders(state, t, ctx)
     state, ship = ship_finished(state, t, ctx)
+    if decisions is not None:
+        ordered = {r[1]: r[3] for r in po_rows}
+        done = {r[1] for r in logs["expedites"]}
+        decisions += [{"week": t, "sku": s, **f}
+                      for s, f in decision_features(decided_on, t, ctx, ordered, done).items()]
     state = start_boost(state, ship.short_skus | limited, t, ctx)
     if is_cycle_week(ctx, t):                       # monthly S&OP, before this week's planning
         state, sop = run_sop(state, t, ctx)

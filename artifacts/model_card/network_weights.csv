@@ -1,0 +1,24 @@
+block,part,formula,weights
+one message-passing layer,root update (one per node type),4 x (16x16+16),1088
+one message-passing layer,"message, one per relation type",8 x 16x16,2048
+one message-passing layer,"combine sum|mean|max, one per relation",8 x 48x16,6144
+one message-passing layer,LayerNorm (one per node type),4 x (16+16),128
+one message-passing layer,total,,9408
+stage 1: memory encoder,"input layers (items, lines, suppliers, demand)","65x16+16, 27x16+16, 59x16+16, 7x16+16",2592
+stage 1: memory encoder,node identity vectors,59 nodes x 16,944
+stage 1: memory encoder,message-passing layers,"3 x 9,408",28224
+stage 1: memory encoder,total,,31760
+stage 2: condition layer,input layers (z + week t+1 + global),"27x16+16, 22x16+16, 21x16+16, 20x16+16",1504
+stage 2: condition layer,message-passing layers,"2 x 9,408",18816
+stage 2: condition layer,total,,20320
+after the GNN,supplier attention,"16x48+48 (Q,K,V), 16x16+16 (out), 16+16 (LayerNorm)",1120
+after the GNN,item readout LayerNorm,32+32,64
+operator heads,Allocation,"38x32+32, 32x1+1",1281
+operator heads,Production,"40x32+32, 32x1+1",1345
+operator heads,Yield,"38x32+32, 32x1+1",1281
+operator heads,Delay + fill,"41x32+32, 32x6+6",1542
+operator heads,total,,5449
+training only,outlook heads,,7733
+training only,auxiliary heads,,85
+HGWM,total (one copy),,66531
+features-only,"operator heads (same four heads, hand-made features)",,5449

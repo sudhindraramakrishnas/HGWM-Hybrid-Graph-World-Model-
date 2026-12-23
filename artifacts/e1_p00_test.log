@@ -1,0 +1,23 @@
+  seed_3: 135s
+  seed_4: 137s
+  seed_5: 128s
+  seed_6: 120s
+  seed_7: 123s
+
+P00 against the log, 5 datasets x weeks 32-221
+                           decisions  match  only_in_log  only_in_p00  unexplained  different_value  match_pct
+decision                                                                                                      
+production plan                24941  24941            0            0            0                0     100.00
+safety stock boost              5793   5793            0            0            0                0     100.00
+expedite                         506    506            0            0            0                0     100.00
+expedite (promised dates)        531    483           23           25            0                0      90.96
+order                           5226   3275            0          498            0             1453      62.67
+order (actual use known)        4728   4728            0            0            0                0     100.00
+
+Causes
+decision                   cause                        
+expedite (promised dates)  true arrival date not known        48
+order                      actual use differed from plan    1951
+
+S&OP expedites in the log (replayed a week later by design): 383
+Wrote E:\Supply Chain - SLM\Hybrid Graph World Model\artifacts\e1_p00_test

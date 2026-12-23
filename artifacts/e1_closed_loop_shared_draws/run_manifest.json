@@ -1,0 +1,81 @@
+{
+  "policy": "P00",
+  "horizon": 13,
+  "copies": 5,
+  "paths_per_copy": 4,
+  "draws": "shared",
+  "starts": {
+    "seed_3": [
+      31,
+      60,
+      89,
+      118,
+      147,
+      176
+    ],
+    "seed_6": [
+      52,
+      81,
+      110,
+      139,
+      168,
+      197
+    ],
+    "seed_4": [
+      38,
+      67,
+      96,
+      125,
+      154,
+      183
+    ],
+    "seed_7": [
+      59,
+      88,
+      117,
+      146,
+      175,
+      204
+    ],
+    "seed_5": [
+      45,
+      74,
+      103,
+      132,
+      161,
+      190
+    ]
+  },
+  "models": {
+    "hgwm": {
+      "version": "a067df8ab97e",
+      "trained": 5,
+      "used": 5
+    },
+    "features_only": {
+      "version": "998253cc00b5",
+      "trained": 5,
+      "used": 5
+    },
+    "fixed_rule": {
+      "version": "fixed",
+      "trained": 0,
+      "used": 1
+    }
+  },
+  "best_possible_paths": 20,
+  "best_possible": "new luck after the start and a new fate for open orders (fair floor)",
+  "parts": [
+    "artifacts\\_e1_parts10\\a",
+    "artifacts\\_e1_parts10\\b1",
+    "artifacts\\_e1_parts10\\b2",
+    "artifacts\\_e1_parts10\\c",
+    "artifacts\\_e1_parts8\\a",
+    "artifacts\\_e1_parts8\\b1",
+    "artifacts\\_e1_parts8\\b2",
+    "artifacts\\_e1_parts8\\c",
+    "artifacts\\_e1_parts6\\a",
+    "artifacts\\_e1_parts6\\b",
+    "artifacts\\_e1_parts6\\c"
+  ]
+}

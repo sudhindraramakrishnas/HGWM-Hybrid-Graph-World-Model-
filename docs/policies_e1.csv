@@ -1,0 +1,41 @@
+policy_id,family,safety_stock_mult,order_size_mult,review_weeks,expedite_rule,expedite_cover_weeks,allocation_rule,settings_changed,in_e4,description
+P00,baseline,1,1,1,logged,,logged_priority,0,yes,Logged policy: the rules that produced the training history
+P01,safety_stock,0.5,1,1,logged,,logged_priority,1,yes,Safety stock 0.5x
+P02,safety_stock,0.75,1,1,logged,,logged_priority,1,yes,Safety stock 0.75x
+P03,safety_stock,1.25,1,1,logged,,logged_priority,1,no,Safety stock 1.25x
+P04,safety_stock,1.5,1,1,logged,,logged_priority,1,no,Safety stock 1.5x
+P05,safety_stock,2,1,1,logged,,logged_priority,1,no,Safety stock 2.0x
+P06,order_size,1,0.5,1,logged,,logged_priority,1,no,Order size 0.5x EOQ
+P07,order_size,1,0.75,1,logged,,logged_priority,1,no,Order size 0.75x EOQ
+P08,order_size,1,1.5,1,logged,,logged_priority,1,no,Order size 1.5x EOQ
+P09,order_size,1,2,1,logged,,logged_priority,1,no,Order size 2.0x EOQ
+P10,review,1,1,2,logged,,logged_priority,1,no,Orders placed every 2 weeks
+P11,review,1,1,4,logged,,logged_priority,1,no,Orders placed every 4 weeks
+P12,expedite,1,1,1,cover,0,logged_priority,1,no,Expedite below 0 weeks of cover
+P13,expedite,1,1,1,cover,1,logged_priority,1,no,Expedite below 1 weeks of cover
+P14,expedite,1,1,1,cover,2,logged_priority,1,no,Expedite below 2 weeks of cover
+P15,expedite,1,1,1,cover,3,logged_priority,1,no,Expedite below 3 weeks of cover
+P16,allocation,1,1,1,logged,,proportional,1,yes,Allocation proportional to need
+P17,allocation,1,1,1,logged,,tenders_first,1,yes,Allocation tenders (solar) first
+P18,allocation,1,1,1,logged,,oldest_backlog_first,1,yes,Allocation oldest backlog first
+P19,allocation,0.5,1,1,logged,,proportional,2,yes,"Safety stock 0.5x, allocation proportional to need"
+P20,allocation,0.5,1,1,logged,,tenders_first,2,yes,"Safety stock 0.5x, allocation tenders (solar) first"
+P21,allocation,0.5,1,1,logged,,oldest_backlog_first,2,yes,"Safety stock 0.5x, allocation oldest backlog first"
+P22,allocation,0.75,1,1,logged,,proportional,2,yes,"Safety stock 0.75x, allocation proportional to need"
+P23,allocation,0.75,1,1,logged,,tenders_first,2,yes,"Safety stock 0.75x, allocation tenders (solar) first"
+P24,allocation,0.75,1,1,logged,,oldest_backlog_first,2,yes,"Safety stock 0.75x, allocation oldest backlog first"
+P25,allocation,0.5,1,4,logged,,logged_priority,2,yes,"Safety stock 0.5x, orders every 4 weeks, allocation by logged priority"
+P26,allocation,0.5,1,4,logged,,proportional,3,yes,"Safety stock 0.5x, orders every 4 weeks, allocation proportional to need"
+P27,allocation,0.5,1,4,logged,,tenders_first,3,yes,"Safety stock 0.5x, orders every 4 weeks, allocation tenders (solar) first"
+P28,allocation,0.5,1,4,logged,,oldest_backlog_first,3,yes,"Safety stock 0.5x, orders every 4 weeks, allocation oldest backlog first"
+P29,combined,0.75,0.75,1,logged,,logged_priority,2,no,Slightly lean
+P30,combined,1.25,1.5,1,logged,,logged_priority,2,no,Slightly generous
+P31,combined,1.25,1,2,logged,,logged_priority,2,no,"Slightly generous, fortnightly orders"
+P32,combined,1.5,0.75,1,cover,1,logged_priority,3,no,"More stock, smaller orders, light expediting"
+P33,combined,0.75,1.5,2,cover,2,logged_priority,4,no,"Lean stock, larger fortnightly orders, active expediting"
+P34,combined,1.5,1.5,2,cover,1,proportional,5,no,"Generous, fortnightly, proportional allocation"
+P35,combined,0.5,0.5,4,cover,0,proportional,5,no,"Leanest: low stock, small monthly orders"
+P36,combined,2,2,1,cover,3,tenders_first,4,no,"Most generous: high stock, large orders, heavy expediting"
+P37,combined,2,0.5,2,cover,0,oldest_backlog_first,5,no,"High stock, small orders, rare expediting"
+P38,combined,0.5,2,1,cover,3,oldest_backlog_first,4,no,"Low stock, large orders, heavy expediting"
+P39,combined,2,2,4,cover,0,logged_priority,4,no,"High stock, large monthly orders, rare expediting"

@@ -1,0 +1,7 @@
+decision,decisions,match,only_in_log,only_in_p00,unexplained,different_value,match_pct
+production plan,24941,24941,0,0,0,0,100.0
+safety stock boost,5793,5793,0,0,0,0,100.0
+expedite,506,506,0,0,0,0,100.0
+expedite (promised dates),531,483,23,25,0,0,90.96
+order,5226,3275,0,498,0,1453,62.67
+order (actual use known),4728,4728,0,0,0,0,100.0

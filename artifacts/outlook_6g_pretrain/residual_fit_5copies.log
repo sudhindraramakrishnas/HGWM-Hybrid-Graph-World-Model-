@@ -1,0 +1,10 @@
+E:\Conda\recon\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+E:\Supply Chain - SLM\Hybrid Graph World Model\src\hgwm\operators\train.py:114: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  sku_pos=torch.from_numpy(sku_pos.to_numpy()).long(),
+  allocation rows  10050 | residual mean +0.0011 sd 0.0610 | bin sd [0.154, 0.116, 0.0]
+  production rows   9895 | residual mean -0.0019 sd 0.0144 | bin sd [0.016, 0.015, 0.011, 0.011, 0.012, 0.012, 0.014, 0.015, 0.016, 0.015]
+  yield      rows   9895 | residual mean +0.0005 sd 0.0162 | bin sd [0.024, 0.018, 0.016, 0.014, 0.012, 0.012, 0.014, 0.015, 0.017, 0.018]
+  fill       rows   3270 | residual mean -0.0201 sd 0.0775 | bin sd [0.081, 0.083, 0.076]
+  open POs   rows   1962 | late 22.4% | mean delay +0.21 wk | short 9.6%
+Wrote E:\Supply Chain - SLM\Hybrid Graph World Model\artifacts\outlook_6g_pretrain\mlp\snapshot_full\residuals.json

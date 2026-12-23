@@ -83,7 +83,7 @@ def world_spec(rich, wcfg: WorldConfig) -> dict:
             "cond_dims": {t: len(c) for t, c in COND_COLUMNS.items()}, "world": wcfg.to_dict()}
 
 
-def train_member(variant, spec, data, tcfg, seed, out: Path, reuse: bool):
+def train_member(variant, spec, data, tcfg, seed, out: Path, reuse: bool, curves: bool = False):
     if reuse and (out / META_FILE).exists():
         model, meta = load_operator_model(out)
         return model, meta["best_epoch"], meta.get("seconds"), "loaded"
@@ -93,9 +93,10 @@ def train_member(variant, spec, data, tcfg, seed, out: Path, reuse: bool):
     else:
         model = build_operator_model(spec["in_dims"], [tuple(e) for e in spec["edge_types"]], spec["global_dim"],
                                      None, tcfg.hidden, tcfg.dropout, spec["feature_set"], False)
-    res = train_operator_model(model, data, tcfg, seed=seed)
+    res = train_operator_model(model, data, tcfg, seed=seed, track_train=curves)
     save_operator_model(res.model, out, {**spec, "variant": variant, "seed": seed, "best_epoch": res.best_epoch,
                                          "seconds": round(res.seconds)})
+    (out / "history.json").write_text(json.dumps(res.history, indent=1), encoding="utf-8")
     return res.model, res.best_epoch, round(res.seconds), "trained"
 
 
@@ -108,6 +109,7 @@ def main(argv=None) -> int:
     ap.add_argument("--members", type=int, default=3)
     ap.add_argument("--rebuild-tables", action="store_true")
     ap.add_argument("--reuse", action="store_true", help="load saved members instead of retraining")
+    ap.add_argument("--curves", action="store_true", help="also score the train split each epoch (history.json)")
     ap.add_argument("--quick", action="store_true", help="3 epochs, 1 copy (smoke run)")
     ap.add_argument("--world", nargs="*", default=[], help="WorldConfig overrides, e.g. node_identity=false latent_dropout=0.5")
     args = ap.parse_args(argv)
@@ -152,7 +154,7 @@ def main(argv=None) -> int:
         preds = {s: [] for s in {sp for sp, _ in slices.values()}}
         for k in range(members):
             model, best, secs, how = train_member(v, specs[v], d, wcfg_train if v == WORLD else tcfg, k,
-                                                  out / "mlp" / v / f"member_{k}", args.reuse)
+                                                  out / "mlp" / v / f"member_{k}", args.reuse, args.curves)
             val = evaluate(model, d, "validation")
             weights = parameter_count(model) if v == WORLD else 0
             print(f"  {v} member {k} ({how}): best epoch {best}, {secs}s, weights {weights}, validation "

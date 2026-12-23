@@ -103,6 +103,9 @@ class WorldInputs:
             out[t] = rows
         for c, v in self._state_columns(state).items():
             out[NS][..., self.columns[NS].index(c)] = v
+        for t, cols in state.overrides.items():         # E1: the planner's own plans, per path
+            for c, v in cols.items():
+                out[t][..., self.columns[t].index(c)] = v
         return out, g
 
     def _state_columns(self, state: RolloutState) -> dict[str, Tensor]:
@@ -138,7 +141,9 @@ class WorldInputs:
                else exo.node_rows[RES][:, rc.col(RES, "available_capacity")]).to(DTYPE)
         outage = (exo.known_outage if exo.known_outage is not None
                   else exo.node_rows[RES][:, rc.col(RES, "outage_share")]).to(DTYPE)
-        cond = {NS: torch.stack([plan, actions.ordered.to(DTYPE), forecast], dim=-1),
+        ordered = actions.ordered.to(DTYPE)
+        shape = torch.broadcast_shapes(plan.shape, ordered.shape)       # [N] or [B, N] (per path, E1)
+        cond = {NS: torch.stack([plan.expand(shape), ordered.expand(shape), forecast.expand(shape)], dim=-1),
                 RES: torch.stack([cap, outage], dim=-1),
                 SUP: sup[:, rc.col(SUP, "quoted_lt_wk")].unsqueeze(-1)}
         return cond, exo.global_row.to(DTYPE)
@@ -159,7 +164,7 @@ class WorldInputs:
         x, g = self.scaled_rows(state)
         b = int(np.prod(state.batch)) if state.batch else 1
         cond, cg = self.raw_conditions(actions, exo)
-        cond_scaled = {t: torch.from_numpy(self.cond_scaler.cond(t, v.numpy())).expand(b, *v.shape)
+        cond_scaled = {t: torch.from_numpy(self.cond_scaler.cond(t, v.numpy())).expand(b, *v.shape[-2:])
                        for t, v in cond.items() if t in COND_COLUMNS}
         cap = cond[RES][:, 0]
         phys = self.physics(actions.plan, available, cap).reshape(b, self.rc.net.n, len(PHYSICS))

@@ -41,7 +41,7 @@ class WeekExogenous:
     node_rows: Mapping[str, Tensor]     # node type -> [n_t, F] raw feature rows of the week
     global_row: Tensor                  # [G]
     demand: Tensor                      # [F] finished-goods demand
-    fate_split: Tensor                  # [F, 3] on_time / cancel / lump share of a shortfall
+    fate_split: Tensor                  # [F, 3] (or [B, F, 3] per path) on_time / cancel / lump share
     lump_release_in: Tensor             # [F] weeks until a new lump is released
     patience: Tensor                    # [F] weeks a cancel-fate lot waits
     known_capacity: Tensor | None = None   # [R] capacity expected at the start (None: the actual)
@@ -50,9 +50,14 @@ class WeekExogenous:
 
 @dataclass(frozen=True)
 class WeekActions:
-    plan: Tensor                        # [N] production plan (made SKUs)
-    ordered: Tensor                     # [N] purchase orders placed (bought SKUs)
-    expedites: tuple[tuple[int, int], ...] = ()   # (SKU index, start week of the order)
+    """plan / ordered may be [N] (same for every path) or [B, N] (one decision per path, E1).
+    An expedite (SKU index, start week) applies to every path; (SKU index, start week, path) to one.
+    `granted` [B, M] (optional): share of each made item's plan a fixed allocation rule grants;
+    when given it replaces the learned / proportional allocation."""
+    plan: Tensor                        # [..., N] production plan (made SKUs)
+    ordered: Tensor                     # [..., N] purchase orders placed (bought SKUs)
+    expedites: tuple[tuple[int, ...], ...] = ()   # (SKU index, start week of the order[, path])
+    granted: Tensor | None = None
 
 
 class Policy(Protocol):

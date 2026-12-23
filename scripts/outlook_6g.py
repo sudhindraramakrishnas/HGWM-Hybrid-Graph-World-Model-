@@ -49,7 +49,7 @@ from hgwm.encoder.outlook_state import history_columns, with_outlook_state  # no
 from hgwm.encoder.rich_state import with_rich_state  # noqa: E402
 from hgwm.encoder.pretrain import PretrainConfig, pretrain_encoder  # noqa: E402
 from hgwm.encoder.world import WorldConfig, build_world_model  # noqa: E402
-from hgwm.operators.model import save_operator_model  # noqa: E402
+from hgwm.operators.model import load_operator_model, save_operator_model  # noqa: E402
 from hgwm.graph.schema import NS, RES, SUP, load_schema  # noqa: E402
 from hgwm.operators.conditions import ConditionScaler, attach_world, build_conditions, physics_bank  # noqa: E402
 from hgwm.operators.evaluate import average_predictions, unit_metrics  # noqa: E402
@@ -169,25 +169,34 @@ def score_outlook(bank, rows, preds: dict, mask_extra: dict | None = None) -> di
 
 
 def pretrained_member(v, spec, data, bank, feature_names, tcfg, k, out: Path, finetune: str, reuse: bool,
-                      quick: bool):
-    """6F.4b: pre-train the encoder (cached per variant and copy), then fine-tune with the heads."""
+                      quick: bool, curves: bool = False):
+    """6F.4b: pre-train the encoder (cached per variant and copy), then fine-tune with the heads.
+    With `reuse`, a saved fine-tuned copy is loaded as it is (adding copies keeps the old ones)."""
+    saved = out / "mlp" / f"{v}_{finetune}" / f"member_{k}"
+    if reuse and (saved / "model.json").exists():
+        model, meta = load_operator_model(saved)
+        return model, meta["best_epoch"], meta.get("seconds"), "loaded", {"loaded": str(saved)}
     model = build_world_model(spec["in_dims"], spec["n_nodes"], [tuple(e) for e in spec["edge_types"]],
                               spec["global_dim"], spec["cond_dims"], WorldConfig(**spec["world"]))
     cache = out / "pretrain" / v / f"member_{k}.pt"
+    pre_history: list = []
     if reuse and cache.exists():
         model.load_state_dict(torch.load(cache, weights_only=True))
         pre = {"loaded": str(cache)}
     else:
         pcfg = PretrainConfig(max_epochs=3) if quick else PretrainConfig()
         pre = pretrain_encoder(model, bank, feature_names, data.graphs("train"), data.graphs("validation"), pcfg, seed=k)
+        pre_history = pre.get("history", [])
         cache.parent.mkdir(parents=True, exist_ok=True)
         torch.save(model.state_dict(), cache)
         pre = {k2: v2 for k2, v2 in pre.items() if k2 != "history"}
     print(f"  {v} member {k} pre-training: {pre}", flush=True)
     ft = tcfg.model_copy(update={"encoder_lr_scale": 0.0 if finetune == "frozen" else 0.1})
-    res = train_operator_model(model, data, ft, seed=k)
-    save_operator_model(res.model, out / "mlp" / f"{v}_{finetune}" / f"member_{k}",
-                        {**spec, "variant": v, "finetune": finetune, "seed": k, "best_epoch": res.best_epoch})
+    res = train_operator_model(model, data, ft, seed=k, track_train=curves)
+    save_operator_model(res.model, saved, {**spec, "variant": v, "finetune": finetune, "seed": k,
+                                           "best_epoch": res.best_epoch})
+    (saved / "history.json").write_text(json.dumps({"pretrain": pre_history, "finetune": res.history}, indent=1),
+                                        encoding="utf-8")
     return res.model, res.best_epoch, round(res.seconds), f"pre-trained + {finetune} fine-tune", pre
 
 
@@ -200,6 +209,7 @@ def main(argv=None) -> int:
     ap.add_argument("--variants", nargs="*", default=[HISTORY_V, SNAPSHOT_V])
     ap.add_argument("--members", type=int, default=1)
     ap.add_argument("--reuse", action="store_true")
+    ap.add_argument("--curves", action="store_true", help="also score the train split each epoch (history.json)")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--inputs", choices=("raw", "compact"), default="raw",
                     help="history inputs: raw 8-week lags (6G.2) or compact summaries (6G.6)")
@@ -245,7 +255,8 @@ def main(argv=None) -> int:
         for k in range(1 if args.quick else args.members):
             if args.pretrain:
                 model, best, secs, how, pre = pretrained_member(v, spec, data, banks[v], first.feature_names, tcfg, k,
-                                                                out, args.finetune, args.reuse, args.quick)
+                                                                out, args.finetune, args.reuse, args.quick,
+                                                                args.curves)
                 report.setdefault("pretraining", {}).setdefault(v, []).append(pre)
             else:
                 model, best, secs, how = train_member(v, spec, data, tcfg, k, out / "mlp" / v / f"member_{k}",

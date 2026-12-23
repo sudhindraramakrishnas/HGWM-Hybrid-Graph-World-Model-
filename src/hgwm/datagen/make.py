@@ -12,6 +12,7 @@ from typing import Mapping
 import numpy as np
 
 from hgwm.datagen.planning import take_plan
+from hgwm.datagen.policy_rules import allocation_weights
 from hgwm.datagen.state import (SimContext, SimState, WipLot, add_counts, frozen, overtime_units,
                                  priority_factor)
 
@@ -49,6 +50,8 @@ def produce_lines(state: SimState, t: int, lines: tuple[str, ...],
         state, plan = take_plan(state, t, line, ctx)
         runnable, cut = _fit_capacity(plan, cap)            # an unplanned stoppage cuts the frozen plan
         priority = {p: float(ctx.exo.priority[p][i]) * priority_factor(state, p, t) for p in ctx.net.makes[line]}
+        if ctx.policy is not None and ctx.policy.allocation_rule != "logged_priority":
+            priority = policy_weights(state, t, ctx, runnable, priority)
         prep[line] = (overtime, cap, plan, runnable, cut, priority)
     group_runnable = {p: q for line in lines for p, q in prep[line][3].items()}
     group_priority = {p: w for line in lines for p, w in prep[line][5].items()}
@@ -99,6 +102,17 @@ def produce_lines(state: SimState, t: int, lines: tuple[str, ...],
         wear = dict(state.line_wear)                    # H5 off: no wear state
     return (replace(state, on_hand=on_hand, wip=state.wip + tuple(lots_all), line_wear=MappingProxyType(wear)),
             tuple(outcomes))
+
+
+def policy_weights(state: SimState, t: int, ctx: SimContext, plan: Mapping[str, int],
+                   logged: Mapping[str, float]) -> dict[str, float]:
+    """E1: the policy's rationing weights for one line's products."""
+    oldest = {}
+    for lot in state.backlog_lots:
+        oldest[lot.sku] = max(oldest.get(lot.sku, 0), t - lot.created_week)
+    solar = frozenset(ctx.cfg.groups.get("solar", ()))
+    return allocation_weights(ctx.policy.allocation_rule, dict(plan), dict(logged), solar, oldest,
+                              frozenset(ctx.net.finished))
 
 
 def _fit_capacity(plan: Mapping[str, int], cap: int) -> tuple[dict[str, int], dict[str, bool]]:

@@ -10,6 +10,7 @@ import numpy as np
 from hgwm.datagen.calendar import Timeline
 from hgwm.datagen.config import GeneratorConfig
 from hgwm.datagen.exogenous import Exogenous
+from hgwm.datagen.policy_rules import PolicyRule
 from hgwm.graph.features import bom_explode
 
 
@@ -106,6 +107,8 @@ class SimContext:
     # Diagnostics only (Phase 6E ceiling): called with (kind, record) for every supplier
     # response and line week. It never changes what is generated.
     trace: Callable[[str, dict], None] | None = None
+    # E1 (policy evaluation): the planning policy's knobs; None = the logged rules, unchanged
+    policy: "PolicyRule | None" = None
 
 
 def overtime_units(state: "SimState", line: str, t: int) -> int:

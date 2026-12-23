@@ -27,6 +27,11 @@ def _b(v: Tensor, batch: tuple[int, ...]) -> Tensor:
     return v.to(DTYPE).expand(*batch, *v.shape)
 
 
+def _bn(v: Tensor, batch: tuple[int, ...], dims: int) -> Tensor:
+    """Expand a value whose own shape has `dims` dims, given unbatched or already per path."""
+    return v.to(DTYPE).expand(*batch, *v.shape[v.dim() - dims:])
+
+
 def expedite_moves(state: RolloutState, actions: WeekActions, week: int) -> tuple[Tensor, Tensor]:
     """Pipeline moves [..., N, L] (after this week's advance) and the book slots they come from.
 
@@ -36,9 +41,16 @@ def expedite_moves(state: RolloutState, actions: WeekActions, week: int) -> tupl
     """
     book, horizon = state.book, state.wm.horizon
     mask = torch.zeros_like(book.exists)
-    for sku, placed in actions.expedites:
+    for item in actions.expedites:
+        sku, placed = item[0], item[1]
         s = placed - book.base_week
-        if 0 <= s < book.slots:
+        if not 0 <= s < book.slots:
+            continue
+        if len(item) > 2:                                   # one path only
+            p = item[2]
+            ok = book.exists[p, sku, s] & (book.arrival[p, sku, s] >= week + 2)
+            mask[p, sku, s] = mask[p, sku, s] | ok
+        else:
             ok = book.exists[..., sku, s] & (book.arrival[..., sku, s] >= week + 2)
             mask[..., sku, s] = mask[..., sku, s] | ok
     ahead = (book.arrival - week - 1).clamp(0, horizon - 1).long()
@@ -57,8 +69,8 @@ def world_model_step(state: RolloutState, actions: WeekActions, exo: WeekExogeno
     moves, exp_mask = expedite_moves(state, actions, k)
 
     x = WeekInputs(started=out.started, yield_frac=out.yield_frac, wip_lead=out.wip_lead,
-                   ordered=_b(actions.ordered, b), fill_ratio=out.fill, order_lead=out.order_lead,
-                   expedite_moves=moves, demand=_b(exo.demand, b), fate_split=_b(exo.fate_split, b),
+                   ordered=_bn(actions.ordered, b, 1), fill_ratio=out.fill, order_lead=out.order_lead,
+                   expedite_moves=moves, demand=_b(exo.demand, b), fate_split=_bn(exo.fate_split, b, 2),
                    lump_release_in=_b(exo.lump_release_in, b), patience=exo.patience.to(DTYPE),
                    whole_units=out.whole_units)
     wm, flows = bookkeeping_step(state.wm, x, net)
@@ -74,5 +86,6 @@ def world_model_step(state: RolloutState, actions: WeekActions, exo: WeekExogeno
     trailing = trailing_supplier(book, k, rc.trailing_window, rc.supplier_matrix, rc.po_rows, state.trailing)
     used = out.started @ net.line_of.to(DTYPE)
     nxt = RolloutState(week=k, wm=wm, book=book, trailing=trailing, used=used,
-                       yield_week=out.yield_feature, observed=exo)
+                       yield_week=out.yield_feature, observed=exo,
+                       line_memory=out.line_memory, supplier_patch=out.supplier_patch)
     return nxt, flows, out

@@ -291,8 +291,10 @@ class TrainResult:
 
 
 def train_operator_model(model: OperatorModel, data: TrainingData, cfg: TrainConfig = DEFAULT_TRAIN,
-                         seed: int = 0, log=None) -> TrainResult:
-    """Adam(W) on the summed losses; stop early on the validation total; restore the best weights."""
+                         seed: int = 0, log=None, track_train: bool = False) -> TrainResult:
+    """Adam(W) on the summed losses; stop early on the validation total; restore the best weights.
+    `track_train`: also score the train split each epoch, as validation is (learning curves only;
+    no effect on the weights)."""
     torch.manual_seed(seed)
     gen = torch.Generator().manual_seed(seed)
     set_head_normalization(model, data)
@@ -322,6 +324,8 @@ def train_operator_model(model: OperatorModel, data: TrainingData, cfg: TrainCon
             running.append(float(loss))
         val = evaluate(model, data, "validation")
         history.append({"epoch": epoch, "train_total": float(np.mean(running)), **{f"val_{k}": v for k, v in val.items()}})
+        if track_train:
+            history[-1].update({f"train_{k}": v for k, v in evaluate(model, data, "train").items()})
         if log is not None:
             log(history[-1])
         if val["total"] < best - 1e-4:

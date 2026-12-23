@@ -27,14 +27,16 @@ from hgwm.graph.schema import NS, RES, SUP
 from hgwm.graph.snapshots import GraphTensors
 from hgwm.operators.apply import run_lead_time, run_production_chain
 from hgwm.operators.features import OperatorContext
-from hgwm.operators.heads import delay_mode, sample_delay
+from hgwm.operators.heads import DELAY_CLASSES, delay_mode, sample_delay
 from hgwm.operators.known import RECORD_FEATURES, supplier_record_book
+from hgwm.operators.lateness import Lateness, shift_late
 from hgwm.operators.model import OperatorModel
 from hgwm.transition.inputs import WeekActions, WeekExogenous
 from hgwm.transition.replay import HistoryReplay
 from hgwm.transition.rollout_state import RolloutState
 
 DTYPE = torch.float64
+FIRST_LATE = DELAY_CLASSES.index(1)
 
 
 @dataclass(frozen=True)
@@ -46,6 +48,8 @@ class Outcomes:
     fill: Tensor                # [..., N] share of this week's orders that will arrive
     order_lead: Tensor          # [..., N] weeks until this week's orders arrive (before expedites)
     whole_units: bool = False
+    line_memory: Tensor | None = None       # lateness state after the week (rollout_state)
+    supplier_patch: Tensor | None = None
 
 
 class WeekOperators(Protocol):
@@ -92,6 +96,19 @@ def _b(v: Tensor, batch: tuple[int, ...]) -> Tensor:
     return v.to(DTYPE).expand(*batch, *v.shape)
 
 
+def _bn(v: Tensor, batch: tuple[int, ...], dims: int) -> Tensor:
+    """Expand a value whose own shape has `dims` dims, given unbatched or already per path."""
+    return v.to(DTYPE).expand(*batch, *v.shape[v.dim() - dims:])
+
+
+def rule_allocation(actions: WeekActions, default):
+    """E1: a policy's fixed allocation rule (actions.granted) replaces the allocation operator."""
+    if actions.granted is None:
+        return default
+    granted = actions.granted
+    return lambda f: granted.to(f.dtype).expand(f.shape[:-1])
+
+
 class _Fixed:
     """Shared by the rule and model operators."""
 
@@ -100,6 +117,42 @@ class _Fixed:
         net = rc.net
         self.constant_yield = torch.where(net.is_make, constant_yield.to(DTYPE), torch.ones(net.n, dtype=DTYPE))
         self.wip_lead = rc.lead_eff.clamp(1, horizon)
+        self.lateness, self.copy = None, 0
+
+    def with_lateness(self, lateness: Lateness, copy: int):
+        """Late lots and linked supplier delays; the start state must be prepared (lateness_start)."""
+        self.lateness, self.copy = lateness, copy
+        return self
+
+    def _lots(self, out: Outcomes, state: RolloutState, capacity: Tensor, generator) -> Outcomes:
+        """Lots started this week that finish late, and the lines' memory after the week."""
+        lots = self.lateness.lots if self.lateness is not None else None
+        if lots is None:
+            return replace(out, line_memory=state.line_memory)
+        if state.line_memory is None:
+            raise ValueError("late lots need the lines' memory in the start state (lateness_start)")
+        line_of = self.rc.net.line_of.to(DTYPE)                                       # [N, R]
+        busy = lots.busy((out.started @ line_of) / capacity.clamp_min(1.0))
+        p = lots.probability(busy, state.line_memory, self.copy) @ line_of.T
+        late = torch.rand(p.shape, generator=generator, dtype=DTYPE) < p
+        lead = out.wip_lead + lots.extra_weeks * (late & self.rc.net.is_component_make).to(DTYPE)
+        return replace(out, wip_lead=lead.clamp(max=self.horizon), line_memory=lots.advance(state.line_memory, busy))
+
+    def _delay(self, probs: Tensor, z: Tensor | None, generator) -> Tensor:
+        """Sampled delay class of this week's orders [..., n_bought]; `z` per supplier [..., n_sup]."""
+        if self.lateness is not None:
+            probs = shift_late(probs, self.lateness.late_shift, FIRST_LATE)
+        if z is None:
+            return sample_delay(probs, generator)
+        sup = self.rc.supplier_matrix[self.ctx.bought].argmax(-1)
+        return sample_delay(probs, u=self.lateness.patches.uniform(z[..., sup], generator).to(probs.dtype))
+
+    def _patch(self, state: RolloutState, generator) -> Tensor | None:
+        if self.lateness is None or self.lateness.patches is None:
+            return state.supplier_patch
+        if state.supplier_patch is None:
+            raise ValueError("linked delays need the suppliers' patches in the start state (lateness_start)")
+        return self.lateness.patches.advance(state.supplier_patch, generator)
 
     def _finish(self, batch, chain, lead_time, fill) -> Outcomes:
         net = self.rc.net
@@ -116,8 +169,9 @@ class _Fixed:
 class RuleOperators(_Fixed):
     def __call__(self, state, actions, exo, available) -> Outcomes:
         b, v = state.batch, WeekValues.of(exo, self.rc)
-        chain = run_production_chain(_b(actions.plan, b), available, _b(v.capacity, b), _b(v.known_outage, b),
-                                     self.ctx, yield_fn=self._const_yield_fn(),
+        chain = run_production_chain(_bn(actions.plan, b, 1), available, _b(v.capacity, b), _b(v.known_outage, b),
+                                     self.ctx, allocation_fn=rule_allocation(actions, None),
+                                     yield_fn=self._const_yield_fn(),
                                      feature_capacity=_b(v.known_capacity, b))
         lead = torch.where(self.rc.net.is_make, torch.ones(self.rc.net.n, dtype=DTYPE), v.quote.round().clamp_min(1))
         return self._finish(b, chain, _b(lead, b), torch.ones(*b, self.rc.net.n, dtype=DTYPE))
@@ -164,17 +218,21 @@ class ModelOperators(_Fixed):
         z = self.encode(state)
         z_made, z_bought = z[..., self.ctx.made, :], z[..., self.ctx.bought, :]
         yield_fn = heads.bind("yield_", z_made) if self.learned_yield else self._const_yield_fn()
-        chain = run_production_chain(_b(actions.plan, b), available, _b(v.capacity, b), _b(v.known_outage, b),
-                                     self.ctx, heads.bind("allocation", z_made), heads.bind("production", z_made),
+        chain = run_production_chain(_bn(actions.plan, b, 1), available, _b(v.capacity, b), _b(v.known_outage, b),
+                                     self.ctx, rule_allocation(actions, heads.bind("allocation", z_made)),
+                                     heads.bind("production", z_made),
                                      yield_fn, feature_capacity=_b(v.known_capacity, b))
+
+        patch = self._patch(state, self.generator) if self.sample else None
 
         def delay_fn(f):
             probs = heads.lead_time(z_bought, f)[0]
-            return sample_delay(probs, self.generator) if self.sample else delay_mode(probs)
-        out = run_lead_time(_b(actions.ordered, b), _b(v.quote, b), self.record(state),
+            return self._delay(probs, patch, self.generator) if self.sample else delay_mode(probs)
+        out = run_lead_time(_bn(actions.ordered, b, 1), _b(v.quote, b), self.record(state),
                             _b(v.requirement, b), _b(v.freight, b).unsqueeze(-1), _b(v.fuel, b).unsqueeze(-1),
                             self.ctx, delay_fn, lambda f: heads.lead_time(z_bought, f)[1])
-        done = self._finish(b, chain, out.lead_time, out.fill)
+        done = replace(self._finish(b, chain, out.lead_time, out.fill), supplier_patch=patch)
+        done = self._lots(done, state, v.capacity, self.generator) if self.sample else done
         return replace(done, yield_feature=done.yield_frac) if self.learned_yield else done
 
 

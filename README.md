@@ -31,6 +31,7 @@ The full build and experiment log, with every acceptance rule and result, is in 
 | `encoder/` | L2 | GNN world encoder (relation-specific message passing, plan conditioning, history inputs) |
 | `operators/` | L2 | Learned operator heads (allocation, production, yield, supplier delay and fill), training and evaluation |
 | `transition/` | L1–L2 | World-model step: fixed bookkeeping, re-encoding, batched multi-week rollouts, ensembles, P10–P90 bands. Also `RuleOperators` (fixed-rule baseline) and `OracleOperators` (replays history exactly). |
+| `policy/` | Study | Closed-loop policy evaluation (E1–E2): the policy's planner on each predicted path, cost J, distance from past practice, ranking scores |
 | `scenarios/` | Test bed | What-if scenarios: applies a change to the inputs, re-runs the generator for the true effect |
 | `diagnostics/` | — | Realism checks and the best-possible-score (ceiling) analysis |
 | `ui/` | — | Export for the network viewer |
@@ -93,6 +94,8 @@ Each script's docstring gives its exact commands, inputs and outputs.
 | `fit_residuals.py` | Residual pools that calibrate the rollout bands | §13.4 |
 | `backtest_rollout.py` | Multi-week rollouts (1–8 weeks) from actual states, scored on history; HGWM vs features-only vs fixed rule | §13.2, §13.4 |
 | `whatif_6f7.py` | What-if tests against the true generator (direct effect 6F.7, knock-on 6F.7b) | §13.5 |
+| `e2_rank_policies.py` | E1–E2: every policy in `docs/policies_e1.xlsx` from every start week, on the generator and each model, closed loop; settings in `config/policy_eval.yaml` | study |
+| `e2_score.py` | E2 scores: Kendall tau (bootstrap interval), value error, regret, rank error against distance from past practice | study |
 
 ## Results already in `artifacts/`
 
@@ -105,10 +108,14 @@ per ensemble copy).
 | `operators/` | Learned operators on the 7-item network; 5 vs 20 training histories |
 | `operators_6e`, `operators_6e_E`, `operators_6e_subtier` | Encoder-value tests A–E on the 7-item network (G3) |
 | `operators_6f`, `operators_6f_v31` | World encoder on the large network, data v3.0 and v3.1 |
-| `outlook_6g*` | History-driven operator variants. **`outlook_6g_pretrain/mlp/snapshot_full/` is the current world model** used by the rollout bands and what-if tests. |
+| `outlook_6g*` | History-driven operator variants. `outlook_6g_pretrain/mlp/snapshot_full/` is the world model of the rollout bands and what-if tests. |
 | `rollout*` | Back-tests. `rollout_6f_bands` is the held-out report with calibrated bands. |
 | `whatif_6f7`, `whatif_6f7b` | What-if results: direct effects (pass) and knock-on (not accepted: direction 0.77, band 0.62) |
 | `diagnostics/` | Realism reports and ceiling tables |
+| `outlook_6g_pretrain_late_only/`, `operators_6f_v31_late_only/` | **Frozen models for E1 onward** (5 copies each): HGWM and features-only, supplier-delay head retrained with early = on time |
+| `e1_closed_loop_shared_draws/`, `e1_closed_loop/` | E1 closed-loop check of the logged policy, same and separate draws (`scripts/e1_closed_loop_check.py`) |
+| `e1_p00_test/`, `e1_draws_test/` | E1 checks: P00 reproduces the logged decisions; same vs separate draws |
+| `model_card/`, `delay_refit/`, `lateness/`, `backlog_diagnosis/`, `node_id_probe/` | Figures and tables of the E1 report (`docs/E1_report.pdf`) |
 
 Derived data (graph tensors, panels, triples, KPIs, splits) is not included; the build scripts recreate
 it from the generated datasets.
@@ -119,14 +126,16 @@ Built: the generator, the L0 pipeline, the L2 world model (encoder, learned head
 re-encoding, ensembles, bands), the fixed-rule and features-only baselines, and the back-test and
 what-if harnesses.
 
-Not built yet, and needed for experiments E1–E5:
+Built for E1–E2 (`src/hgwm/policy/`, `src/hgwm/datagen/policy_*.py`):
 
-- a policy interface (state → orders, expedites, allocation rule);
-- closed-loop rollouts, where the policy acts each week on the predicted state (rollouts currently
-  replay the logged decisions);
-- the same policies inside the generator, with paired random numbers;
-- one shared cost function, an allocation switch (learned vs fixed rule), per-copy cost logging, and a
-  hook for the fully learned baseline.
+- policies as settings on the generator's own planning rules, used by both sides;
+- the generator branching from saved start weeks, with paired random numbers;
+- closed-loop rollouts: each week the policy's planner decides from the predicted state, including
+  production plans, the plan of record the model reads, and the customers' reaction to a shortage;
+- one shared cost function J, an allocation switch (learned head vs fixed rule), per-copy cost logging,
+  the stress condition, the distance measure and the ranking scores.
+
+Not built yet: the hook for the fully learned baseline, the demand model (E5), the MRP comparison (E5).
 
 The planner (L4), MIP refinement (L3) and language layer (L5) in the white paper are specified but not
 built, and are outside this study.

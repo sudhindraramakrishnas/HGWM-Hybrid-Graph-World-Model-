@@ -156,7 +156,7 @@ def test_known_only_start_hides_future_delays(world):
     full, known = world.state_at(t), world.state_at(t, known_only=True)
     torch.testing.assert_close(known.wm.on_hand, full.wm.on_hand)
     open_ = known.book.open_at(t)
-    expected = known.book.promised.clamp(min=t + 1)
+    expected = (known.book.promised - world.expedited_by(t)).clamp(min=t + 1)
     assert torch.equal(known.book.arrival[open_], expected[open_])
     assert torch.equal(known.book.delivered[open_], known.book.qty[open_])
     torch.testing.assert_close(known.book.physical(t, known.wm.horizon), known.wm.pipeline)

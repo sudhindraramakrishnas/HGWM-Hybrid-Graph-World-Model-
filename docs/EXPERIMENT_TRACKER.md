@@ -12,10 +12,10 @@ away from past practice, and does copy disagreement warn before it breaks?
 | Due | Work | Owner | Status |
 |---|---|---|---|
 | 17 Dec | Policy list: `docs/policies_e1.xlsx` | Sudhi | In progress (draft for review) |
-| 21 Dec | E1: closed-loop policies and check | Sudhi | Not started |
-| 22 Dec | Five model copies trained, one version frozen (*prep*) | Sudhi | Not started |
-| 4 Jan | E2: ranking, first table | Sudhi | Not started |
-| 4 Jan | Stress condition | Sudhi | Not started |
+| 21 Dec | E1: closed-loop policies and check | Sudhi | Done: P00 check, `docs/E1_report.pdf` (40 policies run with E2) |
+| 22 Dec | Five model copies trained, one version frozen (*prep*) | Sudhi | Done (commit below) |
+| 4 Jan | E2: ranking, first table | Sudhi | In progress (code done, not run) |
+| 4 Jan | Stress condition | Sudhi | In progress (code done, not run) |
 | 11 Jan | Fully learned baseline delivered | Sreedath's team | Waiting |
 | 18 Jan | E3: warning signal | Sudhi | Not started |
 | 18 Jan | E4: allocation, learned vs fixed | Sudhi | Not started |
@@ -30,8 +30,16 @@ Status values: Not started, In progress, Sent, Done, Waiting.
 
 - Horizon: 13 weeks.
 - Start weeks: held out, from datasets 3 to 7.
-- Cost: one function J (white paper, section 4), the same on the generator and model sides.
-- Random numbers: paired, so every policy faces the same demand, delays and events.
+- Cost: one function J, the same on the generator and model sides (`src/hgwm/policy/cost.py`): holding,
+  ordering, expediting, overtime, backlog penalty, lost sales. Left out: purchase spend and the
+  end-of-horizon value of stock and open orders (open question, E1 report section 6).
+  - Backlog penalty: 5% of unit value per unit-week, checked at 2% and 10%. *To confirm with Sreedath.*
+  - Lost sale: 150% of unit value per cancelled unit (above unit cost). *To confirm with Sreedath.*
+  - Overtime: 150 per overtime unit (generator setting). *To confirm with Sreedath.*
+- Stress condition: solar pumps' demand +60% in weeks 2 to 5 of the horizon, not announced (forecasts
+  unchanged). *To confirm with Sreedath.* All settings: `config/policy_eval.yaml`.
+- Random numbers: paired, so every policy faces the same demand, delays and events; the same 4 draws in
+  every model copy (`draws: shared`).
 - Demand: the actual recorded demand on both sides for E1 to E4, so any gap is the world model's own error and
   not a forecast error. Policies only ever see the forecast. E5 uses the demand model.
 - Model: one frozen version from E2 onward. Name the commit in every table.
@@ -54,23 +62,34 @@ Status values: Not started, In progress, Sent, Done, Waiting.
 
 ## 15 to 21 December: E1, closed-loop policies
 
-- [ ] *Prep:* write the policies as functions: week's state in; orders, expedites and allocation rule out
-- [ ] *Prep:* add the allocation rule to the weekly actions (today the learned head decides it)
-- [ ] *Prep:* make the generator's planner replaceable from the start week onward
-- [ ] *Prep:* write J once and use it on both sides; choose and record the backlog penalty
-- [ ] *Prep:* fix customer behaviour after a shortage. Today the model takes it from history and assumes every
-  customer waits if history had no shortage that week. Use the generator's rule (wait, lump or cancel) with
-  the same random draws, so lean policies are costed correctly
-- [ ] Run each policy weekly on the **predicted** state in HGWM
-- [ ] Run each policy weekly on the **true** state in the generator
-- [ ] **Send:** closed-loop check: the logged policy run closed loop, its errors next to the section 13.2 errors
+- [x] *Prep:* write the policies as functions: the policy settings drive the generator's own planning rules
+  (`src/hgwm/datagen/policy_rules.py`); both sides use the same rules
+- [x] *Prep:* add the allocation rule to the weekly actions: a fixed rule gives each plan's granted share
+  (`WeekActions.granted`); with the logged rule HGWM keeps its learned head
+- [x] *Prep:* make the generator's planner replaceable from the start week onward: one logged run saves the
+  state at each start week, then 13 policy weeks (`src/hgwm/datagen/policy_run.py`)
+- [x] *Prep:* model-side production planning: the generator's planner runs on each predicted path and feeds
+  the model its own plan of record (`src/hgwm/policy/planner.py`). Monthly S&OP decisions are copied from the
+  logged run, the same for every policy
+- [x] *Prep:* write J once and use it on both sides (`src/hgwm/policy/cost.py`); backlog penalty proposed above
+- [x] *Prep:* fix customer behaviour after a shortage: the model now uses the generator's rule (wait, lump or
+  cancel) with the same random draws and each path's own shortage memory
+- [x] Checks (`tests/policy/`): the generator is unchanged without a policy (files byte-identical); from the
+  same start both sides decide the same first-week orders and plans; on the true state the planner's plan
+  inputs equal the logged training inputs
+- [x] Run the logged policy (P00) weekly on the **predicted** state (HGWM, features-only, fixed rule) and on
+  the **true** state in the generator (`scripts/e1_closed_loop_check.py`)
+- [ ] Run the other 40 policies on both sides: the same run as E2, after the freeze (`scripts/e2_rank_policies.py`)
+- [x] **Send:** closed-loop check: the logged policy run closed loop, its errors next to the section 13.2 errors
+  (`docs/E1_report.pdf`, results in `artifacts/e1_closed_loop_shared_draws/`)
 
 ## Before 22 December: freeze the model (*prep*)
 
-- [ ] Train 2 more copies of the current world model (3 exist, the plan uses 5)
-- [ ] Freeze one version and record its commit above
-- [ ] Log each copy's cost per policy (needed for E3)
-- [ ] Log the state and action features (needed for the E2 distance measure)
+- [x] Train 2 more copies of the current world model (3 exist, the plan uses 5)
+- [x] Freeze one version and record its commit above
+- [x] Log each copy's cost per policy (needed for E3): `costs.csv` has one row per path; copy = path // paths
+- [x] Log the state and action features (needed for the E2 distance measure): cover, order size, open orders
+  and expedite per part and week (`src/hgwm/datagen/decisions.py`)
 
 ## 22 December to 4 January: E2, ranking
 
@@ -84,6 +103,11 @@ Status values: Not started, In progress, Sent, Done, Waiting.
   - regret of the top pick
 - [ ] **Send:** plot of rank error against distance from past practice
 - [ ] **Send:** CSV, one row per policy and start week: true cost, model cost per copy, distance
+- Code: `scripts/e2_rank_policies.py` (runs), `scripts/e2_score.py` (tau with bootstrap interval, value error,
+  regret, rank error against distance, backlog-rate checks). Start weeks: 6 per dataset, 30 in all, weeks 31
+  to 208. Distance: nearest logged decision of datasets 0 to 2, on standardised decision features.
+- Estimated run time with 5 copies x 4 paths: about 6 h for HGWM, 3 h features-only, under 1 h fixed rule and
+  generator (both conditions). Can run as parallel jobs, one per dataset.
 
 ## By 4 January: stress condition
 

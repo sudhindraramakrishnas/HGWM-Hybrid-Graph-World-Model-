@@ -19,6 +19,8 @@ All tensors may carry leading batch dimensions [...] (ensemble members x samples
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from types import MappingProxyType
+from typing import Mapping
 
 import torch
 from torch import Tensor
@@ -112,6 +114,12 @@ class RolloutState:
     used: Tensor                # [..., R] capacity used in `week`
     yield_week: Tensor          # [..., N] yield feature of `week`
     observed: WeekExogenous     # exogenous values of `week` (unbatched)
+    # E1 closed loop: node type -> {column: [..., n_t]} values the planner set for this state
+    # (its plans in force and safety stock); they replace the observed / logged-plan columns
+    overrides: Mapping[str, Mapping[str, Tensor]] = MappingProxyType({})
+    # lateness (hgwm.operators.lateness), None when not used
+    line_memory: Tensor | None = None      # [..., R] how busy each line has been
+    supplier_patch: Tensor | None = None   # [..., n_sup] each supplier's hidden good / bad patch
 
     @property
     def batch(self) -> tuple[int, ...]:

@@ -20,12 +20,12 @@ from torch import Tensor
 
 from hgwm.encoder.rebuild import RebuildContext
 from hgwm.operators.apply import run_lead_time, run_production_chain
-from hgwm.operators.heads import delay_mode, sample_delay
+from hgwm.operators.heads import delay_mode
 from hgwm.operators.known import supplier_record_book
 from hgwm.transition.inputs import WeekActions, WeekExogenous
 from hgwm.transition.residuals import ResidualPools
 from hgwm.transition.rollout_state import DTYPE, RolloutState
-from hgwm.transition.week_operators import Outcomes, WeekValues, _b, _Fixed
+from hgwm.transition.week_operators import Outcomes, WeekValues, _b, _bn, _Fixed, rule_allocation
 from hgwm.transition.world_inputs import WorldInputs
 
 
@@ -73,19 +73,23 @@ class WorldOperators(_Fixed):
         b, v, heads, net = state.batch, WeekValues.of(exo, self.rc), self.model.heads, self.rc.net
         lat = self.encode(state, actions, exo, available)
         lat_made, lat_bought = lat[..., self.ctx.made, :], lat[..., self.ctx.bought, :]
-        chain = run_production_chain(_b(actions.plan, b), available, _b(v.capacity, b), _b(v.known_outage, b),
-                                     self.ctx, lambda f: self._noisy("allocation", heads.allocation(lat_made, f)),
+        chain = run_production_chain(_bn(actions.plan, b, 1), available, _b(v.capacity, b), _b(v.known_outage, b),
+                                     self.ctx, rule_allocation(actions, lambda f: self._noisy(
+                                         "allocation", heads.allocation(lat_made, f))),
                                      lambda f: self._noisy("production", heads.production(lat_made, f)),
                                      lambda f: self._noisy("yield", heads.yield_(lat_made, f)),
                                      feature_capacity=_b(v.known_capacity, b))
 
+        patch = self._patch(state, self.generator) if self.sample else None
+
         def delay_fn(f):
             probs = heads.lead_time(lat_bought, f)[0]
-            return sample_delay(probs, self.generator) if self.sample else delay_mode(probs)
-        out = run_lead_time(_b(actions.ordered, b), _b(v.quote, b), self.record(state),
+            return self._delay(probs, patch, self.generator) if self.sample else delay_mode(probs)
+        out = run_lead_time(_bn(actions.ordered, b, 1), _b(v.quote, b), self.record(state),
                             _b(v.requirement, b), _b(v.freight, b).unsqueeze(-1), _b(v.fuel, b).unsqueeze(-1),
                             self.ctx, delay_fn, lambda f: self._noisy("fill", heads.lead_time(lat_bought, f)[1]))
         y = torch.ones(*b, net.n, dtype=DTYPE).index_copy(-1, self.ctx.made, chain.yield_frac.to(DTYPE))
-        return Outcomes(started=chain.started.to(DTYPE), yield_frac=y, yield_feature=y,
+        done = Outcomes(started=chain.started.to(DTYPE), yield_frac=y, yield_feature=y,
                         wip_lead=_b(self.wip_lead, b), fill=out.fill.to(DTYPE),
-                        order_lead=out.lead_time.clamp(1, self.horizon).to(DTYPE))
+                        order_lead=out.lead_time.clamp(1, self.horizon).to(DTYPE), supplier_patch=patch)
+        return self._lots(done, state, v.capacity, self.generator) if self.sample else done

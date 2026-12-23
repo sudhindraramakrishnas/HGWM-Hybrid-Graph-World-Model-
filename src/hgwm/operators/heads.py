@@ -141,10 +141,14 @@ def p_late(probs: Tensor) -> Tensor:
     return probs[..., DELAY_CLASSES.index(1):].sum(-1)
 
 
-def sample_delay(probs: Tensor, generator: torch.Generator | None = None) -> Tensor:
-    """One Monte Carlo draw of the delay per row (Phase 6 rollouts)."""
-    flat = probs.reshape(-1, probs.shape[-1])
-    idx = torch.multinomial(flat, 1, generator=generator).reshape(probs.shape[:-1])
+def sample_delay(probs: Tensor, generator: torch.Generator | None = None, u: Tensor | None = None) -> Tensor:
+    """One Monte Carlo draw of the delay per row (Phase 6 rollouts). Inverse CDF on one uniform per
+    row, so two models given the same generator seed draw with the same luck (E2 copies).
+    `u`: the uniforms to use (linked delays, hgwm.operators.lateness)."""
+    if u is None:
+        u = torch.rand(probs.shape[:-1], generator=generator, dtype=probs.dtype, device=probs.device)
+    cdf = probs.cumsum(-1) / probs.sum(-1, keepdim=True)
+    idx = (cdf < u.unsqueeze(-1)).sum(-1).clamp(max=probs.shape[-1] - 1)
     return _values(probs)[idx]
 
 

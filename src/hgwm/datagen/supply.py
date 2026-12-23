@@ -13,7 +13,7 @@ week (so nothing before it changes), new orders when they are placed.
 from __future__ import annotations
 
 from dataclasses import replace
-from typing import Mapping
+from typing import Mapping, Sequence
 
 from hgwm.datagen.planning import eoq, mean_requirement, requirement, round_up, safety_stock
 from hgwm.datagen.state import PurchaseOrder, SimContext, SimState, add_counts
@@ -63,14 +63,20 @@ def expedite_orders(state: SimState, t: int, ctx: SimContext) -> tuple[SimState,
     spec = ctx.cfg.operations.expedite
     i = ctx.tl.index(t)
     open_pos, rows = state.open_pos, []
+    cover_rule = ctx.policy is not None and ctx.policy.expedite_rule == "cover"
     for s in ctx.net.bought:
-        need = spec.lookahead_weeks * requirement(ctx, s, i - 1, i, state)
+        weekly = requirement(ctx, s, i - 1, i, state)
+        need = spec.lookahead_weeks * weekly
         incoming = sum(po.qty_ordered for po in open_pos if po.sku == s and po.promised_week <= t + 1)
-        if state.on_hand[s] + incoming - need >= spec.trigger_ss_fraction * safety_stock(state, s, t, ctx):
+        projected = state.on_hand[s] + incoming - need
+        if cover_rule:                       # E1: weeks of cover below the policy's threshold, always acts
+            if weekly <= 0 or projected / weekly >= ctx.policy.expedite_cover_weeks:
+                continue
+        elif projected >= spec.trigger_ss_fraction * safety_stock(state, s, t, ctx):
             continue
         candidates = [po for po in open_pos if po.sku == s and not po.expedited
                       and po.arrival_week >= t + 2]
-        if not candidates or ctx.exo.po[s].expedite_u[i] >= spec.probability:
+        if not candidates or (not cover_rule and ctx.exo.po[s].expedite_u[i] >= spec.probability):
             continue
         target = min(candidates, key=lambda po: (po.arrival_week, po.week_placed))
         moved = replace(target, arrival_week=target.arrival_week - 1, expedited=True)
@@ -82,20 +88,54 @@ def expedite_orders(state: SimState, t: int, ctx: SimContext) -> tuple[SimState,
     return replace(state, open_pos=open_pos), rows
 
 
-def place_orders(state: SimState, t: int, ctx: SimContext) -> tuple[SimState, list[tuple]]:
+def replay_sop_expedites(state: SimState, t: int, ctx: SimContext,
+                         skus: Sequence[str]) -> tuple[SimState, list[tuple]]:
+    """E1: the logged monthly S&OP expedites, replayed by part at the start of the week after the
+    cycle (both simulators; a rollout cannot pull an order into the current week). Each part's
+    next open, not yet expedited order arriving in t+2 or later comes one week earlier."""
+    spec = ctx.cfg.operations.expedite
+    open_pos, rows = state.open_pos, []
+    for s in skus:
+        candidates = [po for po in open_pos if po.sku == s and not po.expedited and po.arrival_week >= t + 2]
+        if not candidates:
+            continue
+        target = min(candidates, key=lambda po: (po.arrival_week, po.week_placed))
+        moved = replace(target, arrival_week=target.arrival_week - 1, expedited=True)
+        cost = round(target.qty_ordered * ctx.cfg.network.skus[s].unit_cost * spec.cost_rate + spec.fixed_cost, 2)
+        rows.append((t, s, target.supplier, target.promised_week, target.qty_ordered,
+                     target.arrival_week, moved.arrival_week, cost, target.po_id, "sop"))
+        open_pos = tuple(moved if po is target else po for po in open_pos)
+    return replace(state, open_pos=open_pos), rows
+
+
+def order_quantities(state: SimState, t: int, ctx: SimContext) -> dict[str, tuple[int, int, float]]:
+    """(s,S) decisions: sku -> (quantity, quote, usual order size) for the parts to order now."""
+    if ctx.policy is not None and not ctx.policy.orders_this_week(t):
+        return {}
     i = ctx.tl.index(t)
-    new_pos, rows = [], []
+    out = {}
     for s in ctx.net.bought:
-        sup = ctx.net.supplier_of[s]
-        quote = int(ctx.exo.quoted_lt[sup][i])
+        quote = int(ctx.exo.quoted_lt[ctx.net.supplier_of[s]][i])
         weekly = mean_requirement(ctx, s, i - 1, i, quote, state)
         reorder_point = safety_stock(state, s, t, ctx) + quote * weekly
         position = state.on_hand[s] + sum(po.qty_ordered for po in state.open_pos if po.sku == s)
         if position >= reorder_point:
             continue
         lot = ctx.cfg.operations.lots[s]
-        usual = eoq(ctx, s, weekly)
-        qty = round_up(reorder_point + usual - position, lot.multiple, lot.moq)
+        size = eoq(ctx, s, weekly)                       # the policy's order size
+        usual = eoq(ctx, s, weekly, scaled=False)        # today's: big orders still run late
+        out[s] = (round_up(reorder_point + size - position, lot.multiple, lot.moq), quote, usual)
+    return out
+
+
+def place_orders(state: SimState, t: int, ctx: SimContext,
+                 decide_on: SimState | None = None) -> tuple[SimState, list[tuple]]:
+    """Place this week's orders. `decide_on` (E1): the view the quantities are decided on
+    (default: `state` itself)."""
+    i = ctx.tl.index(t)
+    new_pos, rows = [], []
+    for s, (qty, quote, usual) in order_quantities(decide_on or state, t, ctx).items():
+        sup = ctx.net.supplier_of[s]
         po = _supplier_response(ctx, s, sup, t, i, qty, quote, usual)
         new_pos.append(po)
         rows.append((t, s, sup, qty, po.promised_week, po.po_id))

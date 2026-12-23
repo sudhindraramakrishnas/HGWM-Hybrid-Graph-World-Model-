@@ -95,18 +95,33 @@ class HistoryWorld:
         known_only=False: the full actual state, including when open orders and lots WILL
         arrive (what the replay knows; used to check a rollout against history).
         known_only=True: only what a planner knew at the close of `week` - open purchase
-        orders are expected on their promised week (overdue: next week) in full, open lots on
+        orders are expected on their promised week (one week earlier if the planner has
+        already expedited them; overdue: next week) in full, open lots on
         their planned completion. The back-test starts from this, so it does not see the
         future delays of orders already placed.
         """
         wm, _ = self.actual(week)
         book = self._book(week)
         if known_only:
-            book, wm = _expected_arrivals(book, wm, week)
+            book, wm = _expected_arrivals(book, wm, week, self.expedited_by(week))
         trailing = torch.stack([self._row(SUP, week, c) for c in TRAILING], dim=-1)
         return RolloutState(week=week, wm=wm, book=book, trailing=trailing,
                             used=self._row(RES, week, "used"), yield_week=self._row(NS, week, "yield"),
                             observed=self.exogenous(week))
+
+    def expedited_by(self, week: int) -> torch.Tensor:
+        """[N, slots] weeks gained by expedites up to the close of `week`, on the slots of the order
+        book at `week`. Only the fact of the expedite is read, never its arrival columns (they
+        hold the true arrival week, which a planner does not know)."""
+        base = week - LOOKBACK
+        out = torch.zeros(self.net.n, LOOKBACK + 1, dtype=DTYPE)
+        ex = self.ds.table("tx_expedites")
+        placed = self.ds.table("tx_purchase_orders").set_index(PO_ID)["week_placed"]
+        for r in ex[ex["week"] <= week].itertuples(index=False):
+            slot = int(placed[getattr(r, PO_ID)]) - base
+            if 0 <= slot <= LOOKBACK:
+                out[self.net.index(r.sku), slot] += 1
+        return out
 
     def _book(self, week: int) -> OrderBook:
         base, net = week - LOOKBACK, self.net
@@ -129,11 +144,12 @@ class HistoryWorld:
         return book
 
 
-def _expected_arrivals(book: OrderBook, wm: WMState, week: int) -> tuple[OrderBook, WMState]:
-    """Replace the physical future of open orders / lots by the planner's expectation."""
+def _expected_arrivals(book: OrderBook, wm: WMState, week: int, gained: torch.Tensor) -> tuple[OrderBook, WMState]:
+    """Replace the physical future of open orders / lots by the planner's expectation
+    (`gained` [N, slots]: weeks gained by expedites already made)."""
     open_ = book.open_at(week)
     expected = OrderBook(book.base_week, book.qty, torch.where(open_, book.qty, book.delivered),
-                         book.promised, torch.where(open_, book.promised.clamp(min=week + 1), book.arrival),
+                         book.promised, torch.where(open_, (book.promised - gained).clamp(min=week + 1), book.arrival),
                          book.exists)
     return expected, WMState(wm.on_hand, expected.physical(week, wm.horizon), wm.backlog)
 

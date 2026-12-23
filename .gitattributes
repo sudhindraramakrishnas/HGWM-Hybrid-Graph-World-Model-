@@ -1,0 +1,7 @@
+# Binary files: never convert line endings
+*.pdf binary
+*.png binary
+*.pt binary
+*.parquet binary
+*.xlsx binary
+*.zip binary

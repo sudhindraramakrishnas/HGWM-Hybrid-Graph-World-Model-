@@ -1,0 +1,69 @@
+E:\Conda\recon\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Training ['seed_0', 'seed_1', 'seed_2'] | scoring ['seed_3', 'seed_4', 'seed_5', 'seed_6', 'seed_7'] | scored weeks 1070 | episode cells 1179, G2 cells 238
+E:\Supply Chain - SLM\Hybrid Graph World Model\src\hgwm\operators\train.py:114: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  sku_pos=torch.from_numpy(sku_pos.to_numpy()).long(),
+  snapshot member 0 (loaded): best epoch 209, Nones
+  snapshot member 1 (loaded): best epoch 269, Nones
+  snapshot member 2 (loaded): best epoch 142, Nones
+  snapshot member 3 pre-training: {'best_epoch': 58, 'validation': 0.42406171560287476, 'epochs': 78, 'seconds': 183, 'target_columns': {'ns': 36, 'res': 12, 'sup': 11, 'dem': 1}}
+E:\Supply Chain - SLM\Hybrid Graph World Model\src\hgwm\operators\train.py:322: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  running.append(float(loss))
+  snapshot member 3 (pre-trained + full fine-tune): best epoch 270, 747s
+  snapshot member 4 pre-training: {'best_epoch': 49, 'validation': 0.4847424328327179, 'epochs': 69, 'seconds': 106, 'target_columns': {'ns': 36, 'res': 12, 'sup': 11, 'dem': 1}}
+  snapshot member 4 (pre-trained + full fine-tune): best epoch 228, 725s
+
+== Outlook, held-out seeds: loss relative to the history rule (1.0 = rule; lower is better)
+column | group | n | snapshot | constant | forecast | MAE/Brier snapshot / rule
+dem_l1        | G3 | 10700 | 0.912 | 0.948 | 0.948 | 0.410 / 0.448
+dem_4w        | G3 | 10700 | 0.852 | 0.917 | 0.915 | 0.303 / 0.351
+disp_cancel   | G4 |   545 | 0.678 | 0.721 |   -   | 0.222 / 0.271
+disp_lump     | G4 |   545 | 0.799 | 0.852 |   -   | 0.122 / 0.157
+bl_cleared    | G4 |   902 | 0.468 | 0.716 |   -   | 0.271 / 0.446
+lot_late      | G5 |  8556 | 0.709 | 0.858 |   -   | 0.083 / 0.092
+ss_boost      | G6 | 35310 | 0.474 | 3.187 |   -   | 0.016 / 0.032
+sop_raise     | G6 |  9850 | 0.433 | 0.438 |   -   | 0.155 / 0.273
+sop_trim      | G6 |  9850 | 0.524 | 0.622 |   -   | 0.011 / 0.022
+sop_realloc   | G6 |  9850 | 0.605 | 0.619 |   -   | 0.008 / 0.017
+sop_expedite  | G6 | 14775 | 0.455 | 0.514 |   -   | 0.090 / 0.162
+attain        | G7 | 33495 | 0.516 | 0.618 |   -   | 0.194 / 0.295
+line_attain   | G5 |  4280 | 0.484 | 0.724 |   -   | 0.065 / 0.091
+sop_overtime  | G6 |  3940 | 0.544 | 0.547 |   -   | 0.071 / 0.123
+late_share    | G1 | 12249 | 0.671 | 0.799 |   -   | 0.158 / 0.183
+delay         | G1 | 12249 | 0.716 | 0.855 |   -   | 0.322 / 0.400
+short_share   | G1 | 12249 | 0.792 | 0.830 |   -   | 0.109 / 0.111
+
+== all suppliers, windows in sub-supplier episode weeks (+4 after) - late_share (n = 1162, actual mean 0.285)
+  snapshot  loss vs rule 0.777  MAE 0.276  mean predicted 0.152
+  rule      loss vs rule 1.000  MAE 0.299  mean predicted 0.120
+  constant  loss vs rule 0.865  MAE 0.304  mean predicted 0.130
+
+== all suppliers, windows in sub-supplier episode weeks (+4 after) - delay (n = 1162, actual mean 0.220)
+  snapshot  loss vs rule 0.736  MAE 0.489  mean predicted 0.032
+  rule      loss vs rule 1.000  MAE 0.582  mean predicted -0.066
+  constant  loss vs rule 0.822  MAE 0.481  mean predicted -0.006
+
+== all suppliers, windows in sub-supplier episode weeks (+4 after) - short_share (n = 1162, actual mean 0.209)
+  snapshot  loss vs rule 0.846  MAE 0.229  mean predicted 0.076
+  rule      loss vs rule 1.000  MAE 0.251  mean predicted 0.129
+  constant  loss vs rule 0.876  MAE 0.231  mean predicted 0.065
+
+== G2: follower suppliers, before their own record shows the episode - late_share (n = 234, actual mean 0.144)
+  snapshot  loss vs rule 0.712  MAE 0.175  mean predicted 0.109
+  rule      loss vs rule 1.000  MAE 0.174  mean predicted 0.076
+  constant  loss vs rule 0.842  MAE 0.208  mean predicted 0.130
+
+== G2: follower suppliers, before their own record shows the episode - delay (n = 234, actual mean -0.012)
+  snapshot  loss vs rule 0.645  MAE 0.303  mean predicted -0.018
+  rule      loss vs rule 1.000  MAE 0.403  mean predicted -0.147
+  constant  loss vs rule 0.730  MAE 0.288  mean predicted -0.006
+
+== G2: follower suppliers, before their own record shows the episode - short_share (n = 234, actual mean 0.053)
+  snapshot  loss vs rule 0.446  MAE 0.100  mean predicted 0.067
+  rule      loss vs rule 1.000  MAE 0.109  mean predicted 0.097
+  constant  loss vs rule 0.433  MAE 0.103  mean predicted 0.065
+
+== 6F operators, held-out seeds (ensemble)
+  snapshot  allocation units 1.493 | allocation units, rationed 8.924 | production units 1.203 | yield units 1.371 | fill units 38.559 | delay log loss 0.625 | P(late) Brier 0.114 | P(late) AUC 0.734
+Wrote artifacts\outlook_6g_pretrain\report_6g.json

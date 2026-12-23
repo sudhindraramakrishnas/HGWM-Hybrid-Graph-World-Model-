@@ -87,7 +87,8 @@ def review_safety_stock(state: SimState, t: int, ctx: SimContext) -> SimState:
 def safety_stock(state: SimState, sku: str, t: int, ctx: SimContext) -> int:
     """Effective safety stock, including any post-shortage over-reaction."""
     boost = ctx.cfg.inventory.overreaction.boost if t <= state.boost_until.get(sku, -10 ** 9) else 0.0
-    return int(math.ceil(state.ss_base[sku] * (1 + boost)))
+    mult = ctx.policy.safety_stock_mult if ctx.policy is not None and sku in ctx.net.bought else 1.0
+    return int(math.ceil(state.ss_base[sku] * (1 + boost) * mult))
 
 
 def start_boost(state: SimState, skus, t: int, ctx: SimContext) -> SimState:
@@ -109,12 +110,15 @@ def round_up(qty: float, multiple: int, minimum: int = 0) -> int:
     return max(minimum, int(math.ceil(qty / multiple)) * multiple)
 
 
-def eoq(ctx: SimContext, sku: str, weekly_req: float) -> float:
+def eoq(ctx: SimContext, sku: str, weekly_req: float, scaled: bool = True) -> float:
+    """Economic order quantity. `scaled`: times the policy's order_size_mult (E1); False gives
+    today's EOQ, which the supplier judges an order's size against (_supplier_response)."""
     inv = ctx.cfg.inventory
     order_cost = ctx.cfg.network.suppliers[ctx.net.supplier_of[sku]].order_cost
     unit_cost = ctx.cfg.network.skus[sku].unit_cost
     annual = 52.0 * max(weekly_req, 0.0)
-    return math.sqrt(2 * annual * order_cost / (inv.holding_rate_per_year * unit_cost)) if annual > 0 else 0.0
+    mult = ctx.policy.order_size_mult if scaled and ctx.policy is not None else 1.0
+    return mult * math.sqrt(2 * annual * order_cost / (inv.holding_rate_per_year * unit_cost)) if annual > 0 else 0.0
 
 
 def cap_to_capacity(plan: dict[str, int], cap: int, batches) -> dict[str, int]:
