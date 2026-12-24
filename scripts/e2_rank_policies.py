@@ -10,7 +10,8 @@ For each start week, condition and policy:
   models      13 closed-loop weeks from the actual state at the start: each week the same policy
               rules decide from the model's predicted state (hgwm.policy.planner)
 Writes (per dataset, appended):
-  costs.csv           one row per (dataset, start, condition, policy, model, path): J and its parts
+  costs.csv           one row per (dataset, start, condition, policy, model, path): J and its parts, plus
+                      purchase_spend, end_stock_value, end_open_order_value (not in J; for rescoring)
   generator_records.parquet   the generator's item-weeks (decision features for the distance measure)
   run_manifest.json   settings, model files' hash, timings
 """
@@ -197,7 +198,7 @@ def run_dataset(name: str, starts: list[int], args, cfg: dict, gen_cfg, calib, p
 
 
 def _costs(records: pd.DataFrame, prices, cc: CostConfig, tag: dict, overtime: pd.DataFrame) -> list[dict]:
-    per_path = total_cost(records, prices, cc, by=("path",), overtime=overtime)
+    per_path = total_cost(records, prices, cc, by=("path",), overtime=overtime, end_values=True)
     return [{**tag, **r} for r in per_path.to_dict("records")]
 
 

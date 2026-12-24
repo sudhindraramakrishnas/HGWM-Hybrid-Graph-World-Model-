@@ -70,6 +70,27 @@ def test_overtime_is_charged_once_per_path():
     assert CostConfig(holding_rate_per_year=0.26).lost_sale_rate > 1     # above the unit cost
 
 
+def test_end_values_are_saved_but_not_in_j():
+    """Purchase spend and the end value of stock and open orders: columns for rescoring, not part of J."""
+    def row(path, week, sku, on_hand, ordered, in_transit):
+        return {"path": path, "week": week, "sku": sku, "on_hand": on_hand, "backlog": 0, "cancelled": 0,
+                "n_orders": int(ordered > 0), "expedite_cost": 0.0, "ordered": ordered, "in_transit": in_transit}
+    rec = pd.DataFrame([row(0, 1, "P", 5, 20, 20), row(0, 2, "P", 8, 10, 12), row(0, 2, "A", 3, 0, 1),
+                        row(1, 1, "P", 9, 0, 0), row(1, 2, "P", 4, 0, 0), row(1, 2, "A", 0, 0, 0)])
+    prices = pd.DataFrame({"unit_cost": [100.0, 10.0], "order_cost": [0.0, 0.0]}, index=pd.Index(["A", "P"], name="sku"))
+    cc = CostConfig(holding_rate_per_year=0.0)
+    tot = total_cost(rec, prices, cc).set_index("path")
+    assert tot.loc[0, "purchase_spend"] == pytest.approx((20 + 10) * 10)          # every week's orders
+    assert tot.loc[0, "end_stock_value"] == pytest.approx(8 * 10 + 3 * 100)      # last week only
+    assert tot.loc[0, "end_open_order_value"] == pytest.approx(12 * 10 + 1 * 100)
+    assert list(tot.loc[1, ["purchase_spend", "end_stock_value", "end_open_order_value"]]) == [0.0, 40.0, 0.0]
+    assert (tot["J"] == 0).all()                                                  # not added to J
+    bare = rec.drop(columns=["ordered", "in_transit"])
+    with pytest.raises(ValueError):
+        total_cost(bare, prices, cc, end_values=True)
+    assert "purchase_spend" not in total_cost(bare, prices, cc).columns
+
+
 def _costs(model_j: dict, gen_j: dict) -> pd.DataFrame:
     rows = []
     for model, js in (("m", model_j), ("generator", gen_j)):
